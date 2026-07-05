@@ -1,0 +1,65 @@
+"""
+src/pipeline.py
+================
+Point d'entrée UNIQUE pour poser une question au système RAG complet.
+Ce module relie tout ce qui a été construit :
+
+    question utilisateur
+        -> retrieval hybride (dense + BM25)      [retrieval.py]
+        -> génération de la réponse par le LLM    [generation.py]
+        -> association des figures pertinentes    [figure_matching.py]
+        -> retour d'un résultat complet
+
+C'est CE module que l'interface Streamlit (app.py) appelle.
+"""
+
+from src.retrieval import hybrid_search
+from src.generation import generate_answer
+from src.figure_matching import match_figures_to_chunks
+
+
+def answer_question(question: str) -> dict:
+    """
+    Fonction "tout-en-un" : pose une question, retourne une réponse complète.
+
+    Retourne :
+        {
+            "question": "...",
+            "answer": "réponse générée par le LLM",
+            "sources": [chunks utilisés avec leur score],
+            "figures": [chemins des figures pertinentes],
+        }
+    """
+    # 1. Retrouver les chunks les plus pertinents
+    retrieved_chunks = hybrid_search(question)
+
+    if not retrieved_chunks:
+        return {
+            "question": question,
+            "answer": "Aucun document indexé ne semble correspondre à cette question. "
+                      "Avez-vous lancé scripts/ingest.py ?",
+            "sources": [],
+            "figures": [],
+        }
+
+    # 2. Générer la réponse avec le LLM à partir de ces chunks
+    answer = generate_answer(question, retrieved_chunks)
+
+    # 3. Trouver les figures associées aux mêmes pages/documents
+    figures = match_figures_to_chunks(retrieved_chunks)
+
+    return {
+        "question": question,
+        "answer": answer,
+        "sources": retrieved_chunks,
+        "figures": figures,
+    }
+
+
+if __name__ == "__main__":
+    import sys
+    q = sys.argv[1] if len(sys.argv) > 1 else "Quelle est la définition du paramètre S11 ?"
+    result = answer_question(q)
+    print("QUESTION:", result["question"])
+    print("\nRÉPONSE:\n", result["answer"])
+    print(f"\n{len(result['sources'])} sources utilisées, {len(result['figures'])} figures associées.")

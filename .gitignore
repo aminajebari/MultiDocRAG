@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+vector_store/
+outputs/figures/*.png
+outputs/figures/*.jpg
+data/pdfs/*.pdf
+.env
+.DS_Store

@@ -1,0 +1,46 @@
+# ============================================================
+# requirements.txt — Système RAG Multimodal
+# Installation : pip install -r requirements.txt
+# ============================================================
+
+# --- Extraction PDF (texte, tableaux, métadonnées) ---
+PyMuPDF>=1.24.11          # alias "fitz" : extraction texte + rendu pages + images
+pdfplumber==0.11.4        # extraction fine des tableaux et de la mise en page
+
+# --- Traitement d'images / détection de figures ---
+opencv-python==4.10.0.84  # détection de contours = repérage des figures/schémas
+Pillow==10.4.0            # manipulation d'images (crop, sauvegarde)
+
+# --- Embeddings sémantiques ---
+sentence-transformers==3.1.1   # génère les vecteurs (BGE-M3, E5-large, MiniLM...)
+torch>=2.6.0                   # backend nécessaire à sentence-transformers
+
+# --- Base vectorielle ---
+chromadb>=0.5.5         # base vectorielle locale, sans Docker (plus simple que Qdrant)
+
+# --- Retrieval hybride (sparse) ---
+rank-bm25==0.2.2          # BM25 pour la recherche par mots-clés (sparse)
+
+# --- Orchestration RAG ---
+
+
+# --- LLM (génération) ---
+# Option légère recommandée : Ollama (serveur local, pas besoin de GPU puissant)
+ollama==0.3.3
+# Alternative si vous voulez charger Mistral-7B vous-même (nécessite GPU >= 16 Go VRAM) :
+# transformers==4.44.2
+# accelerate==0.34.2
+
+# --- Interface de démonstration ---
+streamlit==1.38.0
+
+# --- Évaluation ---
+# (version non figée : ragas 0.1.x est incompatible avec langchain 0.3.x,
+#  on laisse pip choisir une version récente compatible)
+ragas>=0.2.0
+datasets==2.21.0
+
+# --- Divers ---
+python-dotenv>=1.0.1      # gestion des variables d'environnement (clés API, chemins)
+numpy
+tqdm==4.66.5
