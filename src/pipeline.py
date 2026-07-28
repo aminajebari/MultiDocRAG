@@ -16,6 +16,7 @@ C'est CE module que l'interface Streamlit (app.py) appelle.
 from src.retrieval import hybrid_search
 from src.generation import generate_answer
 from src.figure_matching import match_figures_to_chunks
+from src.query_rewrite import rewrite_query
 
 
 def answer_question(question: str) -> dict:
@@ -24,14 +25,18 @@ def answer_question(question: str) -> dict:
 
     Retourne :
         {
-            "question": "...",
+            "question": "...",              (question originale, telle que posée)
             "answer": "réponse générée par le LLM",
             "sources": [chunks utilisés avec leur score],
             "figures": [chemins des figures pertinentes],
         }
     """
+    # 0. Corriger/clarifier la question (fautes d'orthographe, formulation maladroite)
+    #    avant de chercher — améliore la pertinence du retrieval sans changer le sens.
+    corrected_question = rewrite_query(question)
+
     # 1. Retrouver les chunks les plus pertinents
-    retrieved_chunks = hybrid_search(question)
+    retrieved_chunks = hybrid_search(corrected_question)
 
     if not retrieved_chunks:
         return {
@@ -43,7 +48,7 @@ def answer_question(question: str) -> dict:
         }
 
     # 2. Générer la réponse avec le LLM à partir de ces chunks
-    answer = generate_answer(question, retrieved_chunks)
+    answer = generate_answer(corrected_question, retrieved_chunks)
 
     # 3. Trouver les figures associées aux mêmes pages/documents
     figures = match_figures_to_chunks(retrieved_chunks)

@@ -46,6 +46,32 @@ def dense_search(query: str, top_k: int = TOP_K_DENSE) -> list[dict]:
     return hits
 
 
+def dense_search_filtered(query: str, chunk_type: str, top_k: int = TOP_K_DENSE) -> list[dict]:
+    """
+    Recherche vectorielle limitée à un TYPE de chunk précis (ex: "figure_caption").
+    Utilisé pour retrouver une figure à partir de sa description en langage naturel,
+    sans chercher parmi le texte normal ou les tableaux.
+    """
+    collection = get_collection()
+    query_vector = embed_query(query)
+
+    results = collection.query(
+        query_embeddings=[query_vector],
+        n_results=top_k,
+        where={"type": chunk_type},
+    )
+
+    hits = []
+    for i in range(len(results["ids"][0])):
+        hits.append({
+            "chunk_id": results["ids"][0][i],
+            "text": results["documents"][0][i],
+            "metadata": results["metadatas"][0][i],
+            "dense_score": 1 - results["distances"][0][i],
+        })
+    return hits
+
+
 def sparse_search(query: str, top_k: int = TOP_K_SPARSE) -> list[dict]:
     """Recherche par mots-clés (BM25) sur l'ensemble des chunks indexés."""
     ids, docs, metas = get_all_documents_for_bm25()

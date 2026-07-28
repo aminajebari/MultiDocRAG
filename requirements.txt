@@ -4,25 +4,31 @@
 # ============================================================
 
 # --- Extraction PDF (texte, tableaux, métadonnées) ---
-PyMuPDF>=1.24.11          # alias "fitz" : extraction texte + rendu pages + images
+PyMuPDF>=1.24.11          # alias "fitz" : extraction texte + rendu pages + images (>=1.24.11 = wheel Python 3.13)
 pdfplumber==0.11.4        # extraction fine des tableaux et de la mise en page
 
 # --- Traitement d'images / détection de figures ---
 opencv-python==4.10.0.84  # détection de contours = repérage des figures/schémas
 Pillow==10.4.0            # manipulation d'images (crop, sauvegarde)
+pytesseract               # OCR de SECOURS uniquement pour les figures (voir config.py OCR_FALLBACK_ENABLED)
+                           # nécessite aussi d'installer le binaire Tesseract-OCR séparément (voir README)
 
 # --- Embeddings sémantiques ---
 sentence-transformers==3.1.1   # génère les vecteurs (BGE-M3, E5-large, MiniLM...)
-torch>=2.6.0                   # backend nécessaire à sentence-transformers
+torch>=2.6.0                    # backend nécessaire à sentence-transformers (>=2.6.0 = wheel Python 3.13)
 
 # --- Base vectorielle ---
-chromadb>=0.5.5         # base vectorielle locale, sans Docker (plus simple que Qdrant)
+chromadb>=0.5.5           # base vectorielle locale, sans Docker (plus simple que Qdrant) — non figé pour compat Python 3.13
 
 # --- Retrieval hybride (sparse) ---
 rank-bm25==0.2.2          # BM25 pour la recherche par mots-clés (sparse)
 
 # --- Orchestration RAG ---
-
+# NOTE : langchain/langchain-community ne sont PAS utilisés par le code de ce projet
+# (le pipeline appelle directement fitz, pdfplumber, chromadb, rank_bm25, ollama).
+# Ils sont volontairement retirés ici car langchain==0.3.1 bloque numpy>=2.0 sur
+# Python 3.13, ce qui casse l'installation. Si vous voulez migrer vers LangChain
+# plus tard, réinstallez une version récente (ex: pip install "langchain>=0.3.20").
 
 # --- LLM (génération) ---
 # Option légère recommandée : Ollama (serveur local, pas besoin de GPU puissant)
@@ -41,6 +47,6 @@ ragas>=0.2.0
 datasets==2.21.0
 
 # --- Divers ---
-python-dotenv>=1.0.1      # gestion des variables d'environnement (clés API, chemins)
-numpy
+python-dotenv==1.0.1      # gestion des variables d'environnement (clés API, chemins)
+numpy==2.1.3                # version forcée en 2.x (compatible Python 3.13) — si conflit, voir README section dépannage
 tqdm==4.66.5

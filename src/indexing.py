@@ -27,9 +27,19 @@ def get_collection():
     Ouvre (ou crée si elle n'existe pas encore) la collection Chroma.
     PersistentClient = les données sont sauvegardées sur disque dans
     VECTOR_STORE_DIR et survivent au redémarrage du programme.
+
+    IMPORTANT : on force explicitement la distance COSINUS ("hnsw:space": "cosine").
+    Par défaut, ChromaDB utilise la distance L2 (euclidienne), qui n'a pas une
+    échelle 0-1 interprétable comme un score de similarité. Nos calculs de score
+    (dense_score = 1 - distance, dans retrieval.py) supposent une distance cosinus ;
+    sans ce paramètre, les scores obtenus n'ont aucun sens (ils peuvent même être
+    négatifs), ce qui rend tout seuil de confiance inutilisable.
     """
     client = chromadb.PersistentClient(path=str(VECTOR_STORE_DIR))
-    collection = client.get_or_create_collection(name=COLLECTION_NAME)
+    collection = client.get_or_create_collection(
+        name=COLLECTION_NAME,
+        metadata={"hnsw:space": "cosine"},
+    )
     return collection
 
 
@@ -49,10 +59,19 @@ def index_chunks(chunks: list[dict]) -> None:
 
     texts = [c["text"] for c in chunks]
     ids = [c["chunk_id"] for c in chunks]
-    metadatas = [
-        {"source": c["source"], "page_number": c["page_number"], "type": c["type"]}
-        for c in chunks
-    ]
+    metadatas = []
+    for c in chunks:
+        meta = {"source": c["source"], "page_number": c["page_number"], "type": c["type"]}
+        # Les chunks de type "figure_caption" (voir scripts/caption_figures.py) portent
+        # aussi le chemin de l'image associée, pour pouvoir la retrouver directement
+        # sans avoir à la déduire (voir src/figure_search.py).
+        if "figure_path" in c:
+            meta["figure_path"] = c["figure_path"]
+        if "original_caption" in c:
+            meta["original_caption"] = c["original_caption"]
+        if "text_in_figure" in c:
+            meta["text_in_figure"] = c["text_in_figure"]
+        metadatas.append(meta)
 
     print(f"Génération des embeddings pour {len(chunks)} chunks...")
     vectors = embed_texts(texts)
