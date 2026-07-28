@@ -87,19 +87,6 @@ Vérifiez que le serveur tourne (il se lance normalement tout seul) :
 ollama list
 ```
 
-> 💡 Si votre machine n'a pas assez de RAM/GPU pour Mistral-7B, vous pouvez utiliser
-> un modèle encore plus léger : `ollama pull mistral:7b-instruct-q4_0` (version quantifiée,
-> plus rapide, un peu moins précise) et adapter `LLM_MODEL_NAME` dans `config.py`.
-
-### 2.5. (Optionnel) Utiliser Qdrant au lieu de ChromaDB
-Si votre encadrant préfère Qdrant :
-```bash
-docker run -p 6333:6333 qdrant/qdrant
-```
-puis remplacez le contenu de `src/indexing.py` par l'équivalent `qdrant-client`
-(la logique reste la même : ajouter des vecteurs, puis les interroger).
-
----
 
 ## 3. Utilisation
 
@@ -177,11 +164,3 @@ app.py (Streamlit)      →  affiche tout à l'utilisateur
 ```
 
 ---
-
-## 5. Pistes d'amélioration (pour la suite du stage)
-
-- Remplacer le matching de figures "par page" (heuristique simple) par un matching
-  basé sur l'embedding des légendes de figures (plus précis).
-- Ajouter un cache pour éviter de ré-indexer un PDF déjà traité.
-- Ajouter une étape de reranking (ex: cross-encoder) après le retrieval hybride.
-- Dockeriser l'ensemble de l'application pour faciliter le déploiement.
