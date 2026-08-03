@@ -1,0 +1,27 @@
+[
+  {
+    "type": "figure",
+    "question": "Montre-moi et donne-moi une analyse du diagramme de rayonnement horizontal normalisé",
+    "ground_truth": "Le diagramme de rayonnement horizontal normalisé (page 539, IEC 62232) montre une distribution symétrique du gain en dB autour de 0°. Le gain maximal est atteint à 0° avec 17,0 dBi. Les zones de perte (rayonnement nul) sont situées aux angles de -90° et 90°."
+  },
+  {
+    "type": "figure",
+    "question": "Quelle figure montre la height reference ?",
+    "ground_truth": "La référence de hauteur est indiquée dans la Figure C.3, page 220, du document IEC 62232."
+  },
+  {
+    "type": "figure",
+    "question": "Donne-moi la figure qui montre l'exemple d'isosurface de frontière de conformité",
+    "ground_truth": "Figure 2, page 46 du document IEC 62232, montre un exemple de frontière de conformité (compliance boundary) en isosurface."
+  },
+  {
+    "type": "table",
+    "question": "Décrire le processus de l'Exposure metrics validity for evaluation points in each source region",
+    "ground_truth": "Table 3 - Exposure metrics validity for evaluation points in each source region. Exposure metric class 1: SAR up to 6 GHz and power density above 6 GHz. Exposure metric class 2: Electric field strength and magnetic field strength, or power density (source region I); Electric field strength, or magnetic field strength, or plane wave equivalent power density (source regions II et III)."
+  },
+  {
+    "type": "table",
+    "question": "Décrire le processus d'évaluation de l'exposition RF sur site selon l'IEC 62232.",
+    "ground_truth": "Le processus comprend les phases suivantes, avec leurs étapes et actions : Détermination de l'objectif de l'évaluation (5.2) - conformité du produit, conformité de l'installation, ou évaluation de l'exposition RF sur site ; Processus d'évaluation de l'exposition RF (Article 6) ; Détermination de la méthode d'évaluation (7.2) - évaluation simplifiée ou méthode par mesurage/calcul ; Mesurage (8.2) ; Calcul (8.3) ; Appréciation reposant sur l'approche fondée sur la réelle maximale (8.4) ; Extrapolation (Article B.8) ; Sommation (8.5) ; Incertitude (Article 9) ; Activité de rapport (Article 10) - préparation du rapport final."
+  }
+]

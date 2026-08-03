@@ -1,30 +1,18 @@
 """
 src/figure_search.py
 ======================
-Permet de poser une question sur une figure SANS la désigner explicitement
-(pas de chemin de fichier, pas de numéro de page), en la décrivant simplement
-en langage naturel — ex :
-    "montre-moi la figure qui visualise Labd en fonction de Eirp, donne une
-    analyse détaillée en te référant uniquement à la courbe du document,
-    sinon écris j'ai pas de réponse"
+Permet de poser une question sur une figure SANS la désigner explicitement,
+en la décrivant simplement en langage naturel.
 
-Fonctionnement :
-------------------
-1. On cherche, parmi les LÉGENDES de figures déjà indexées (voir
-   scripts/caption_figures.py, chunks de type "figure_caption"), celle qui
-   correspond le mieux à la description donnée.
-2. Si le meilleur score de correspondance est trop faible (aucune figure ne
-   semble vraiment correspondre), on répond directement "Je n'ai pas de réponse."
-   sans jamais appeler le modèle de vision sur une figure non pertinente.
-3. Sinon, on transmet l'image trouvée + sa légende d'origine au modèle de
-   vision, avec une consigne stricte : répondre uniquement à partir de ce qui
-   est visible dans la courbe/figure du document, et répondre explicitement
-   "Je n'ai pas de réponse." si l'information demandée n'y figure pas.
-
-Prérequis :
-    python scripts/ingest.py           (extraction + indexation du texte)
-    python scripts/caption_figures.py  (légendes des figures indexées)
-    ollama pull llava
+CORRECTIF (important) : la version précédente exigeait que le meilleur score
+dépasse le 2e résultat d'au moins 30% ("marge relative"), en plus du seuil
+absolu. Sur un petit corpus (~11 figures), c'était un bon filtre. Mais sur un
+corpus de 342 figures contenant plusieurs diagrammes très similaires (ex :
+plusieurs diagrammes de rayonnement d'antenne), le 2e résultat est souvent
+presque aussi proche que le 1er même quand celui-ci est le bon — la marge
+relative rejetait alors à tort des réponses correctes (score 0,696 rejeté
+car le 2e était à 0,598, alors que 0,696 était bien la bonne figure).
+On garde donc uniquement le seuil absolu, qui reste un filtre suffisant.
 """
 
 import sys
@@ -65,14 +53,8 @@ def find_matching_figure(description: str, top_k: int = 3) -> dict | None:
     """
     Cherche, parmi les légendes de figures indexées, celle qui correspond le
     mieux à `description`. Retourne les métadonnées de la figure (avec son
-    score de correspondance) ou None si rien ne dépasse le seuil de confiance.
-
-    Deux critères sont combinés (plus robuste qu'un seuil absolu seul, car
-    l'échelle exacte des scores dépend du corpus et du modèle d'embedding) :
-        1. Seuil absolu : le meilleur score doit dépasser FIGURE_MATCH_THRESHOLD.
-        2. Marge relative : s'il y a plusieurs résultats, le meilleur doit
-           devancer clairement le 2e (au moins 30% plus élevé), pour éviter de
-           répondre quand plusieurs figures se valent (signe d'incertitude).
+    score de correspondance) ou None si le meilleur score ne dépasse pas le
+    seuil absolu de confiance (FIGURE_MATCH_THRESHOLD).
     """
     hits = dense_search_filtered(description, chunk_type="figure_caption", top_k=top_k)
 
@@ -82,11 +64,6 @@ def find_matching_figure(description: str, top_k: int = 3) -> dict | None:
     best = hits[0]
     if best["dense_score"] < FIGURE_MATCH_THRESHOLD:
         return None
-
-    if len(hits) > 1:
-        second_score = hits[1]["dense_score"]
-        if second_score > 0 and best["dense_score"] < 1.3 * second_score:
-            return None  # trop proche du 2e résultat : pas assez de certitude
 
     meta = best["metadata"]
     if "figure_path" not in meta:
@@ -106,8 +83,6 @@ def generate_figure_answer(match: dict, question: str) -> dict:
     """
     Construit la réponse finale (analyse + image) à partir d'une figure déjà
     trouvée (voir find_matching_figure) et d'une question déjà nettoyée.
-    Séparé de answer_question_about_figure_structured pour être réutilisable
-    par le routeur de chat (src/chat_router.py) sans réécrire la requête deux fois.
     """
     prompt = STRICT_ANALYSIS_PROMPT_TEMPLATE.format(
         no_answer=NO_ANSWER,
@@ -133,10 +108,7 @@ def generate_figure_answer(match: dict, question: str) -> dict:
 
 
 def answer_question_about_figure(user_message: str) -> str:
-    """
-    Version "texte simple" (utilisée par le CLI). Voir answer_question_about_figure_structured
-    pour la version utilisée par l'interface de chat, qui retourne l'image et le texte séparément.
-    """
+    """Version "texte simple" (utilisée par le CLI)."""
     result = answer_question_about_figure_structured(user_message)
     if not result["found"]:
         return NO_ANSWER
@@ -146,8 +118,7 @@ def answer_question_about_figure(user_message: str) -> str:
 def answer_question_about_figure_structured(user_message: str) -> dict:
     """
     Comme answer_question_about_figure, mais retourne un dictionnaire structuré
-    plutôt qu'une simple chaîne — nécessaire pour l'interface de chat, qui doit
-    afficher l'image séparément du texte (en grand, au-dessus ou à côté de l'analyse).
+    — utilisé par l'interface de chat pour afficher l'image séparément du texte.
     """
     corrected_message = rewrite_query(user_message)
     match = find_matching_figure(corrected_message)

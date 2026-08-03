@@ -1,24 +1,21 @@
 """
 evaluate.py
 ===========
-ÉVALUATION du système RAG avec RAGAS (Phase 4 du planning).
+ÉVALUATION du système avec RAGAS, en utilisant exclusivement des modèles
+LOCAUX (Ollama + embeddings bge-m3 déjà utilisés dans le projet), PAS OpenAI.
 
-Principe :
-----------
-On construit un petit jeu de test "questions_reference.json" contenant :
-    - la question
-    - la réponse "idéale" attendue (ground truth), rédigée par vous
-Le script fait ensuite passer chaque question dans le pipeline RAG,
-récupère la réponse générée + les chunks utilisés, et calcule les métriques
-RAGAS suivantes :
-    - faithfulness       : la réponse est-elle fidèle aux documents (pas d'invention) ?
-    - answer_relevancy   : la réponse répond-elle vraiment à la question posée ?
-    - context_precision  : les chunks récupérés sont-ils pertinents ?
-    - context_recall     : le retrieval a-t-il trouvé toute l'info nécessaire ?
+RAGAS a besoin en interne d'un LLM "juge" pour calculer ses métriques
+(faithfulness, answer_relevancy, etc.) et d'un modèle d'embeddings pour
+certaines comparaisons sémantiques. Par défaut, RAGAS utilise OpenAI (clé API
+payante requise) — ce fichier le reconfigure pour utiliser Mistral (via Ollama)
+et le modèle d'embeddings local du projet, donc tout reste gratuit et local.
+
+Chaque question du jeu de référence doit préciser son "type" ("text", "figure",
+ou "table") pour que le contexte fourni à RAGAS corresponde bien à ce qui a
+réellement été utilisé pour générer la réponse.
 
 Usage :
-    1. Créez data/questions_reference.json (voir l'exemple ci-dessous)
-    2. Lancez : python evaluate.py
+    python evaluate.py
 """
 
 import json
@@ -27,57 +24,129 @@ from pathlib import Path
 from datasets import Dataset
 from ragas import evaluate
 from ragas.metrics import faithfulness, answer_relevancy, context_precision, context_recall
+from ragas.llms import LangchainLLMWrapper
+from ragas.embeddings import LangchainEmbeddingsWrapper
+from ragas.run_config import RunConfig
+from langchain_community.chat_models import ChatOllama
+from langchain_core.embeddings import Embeddings as LangchainEmbeddingsBase
 
-from src.pipeline import answer_question
-from config import BASE_DIR
+from src.query_rewrite import rewrite_query
+from src.pipeline import answer_question as answer_question_text
+from src.figure_search import find_matching_figure, generate_figure_answer
+from src.table_search import find_matching_table, generate_table_answer
+from src.embeddings import embed_texts, embed_query
+from config import BASE_DIR, LLM_MODEL_NAME
 
 QUESTIONS_FILE = BASE_DIR / "data" / "questions_reference.json"
-
-# Exemple de contenu attendu pour questions_reference.json :
-EXAMPLE_QUESTIONS = [
-    {
-        "question": "Quelle est la plage de fréquence testée dans le rapport ?",
-        "ground_truth": "La plage de fréquence testée est de 2.4 GHz à 2.5 GHz."
-    }
-]
+NO_ANSWER = "Je n'ai pas de réponse."
 
 
-def load_or_create_questions() -> list[dict]:
+class LocalEmbeddings(LangchainEmbeddingsBase):
+    """
+    Adapte le modèle d'embeddings local du projet (bge-m3, voir src/embeddings.py)
+    à l'interface attendue par LangChain/RAGAS, pour éviter tout appel à OpenAI.
+    """
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return embed_texts(texts)
+
+    def embed_query(self, text: str) -> list[float]:
+        return embed_query(text)
+
+
+def get_ragas_llm_and_embeddings():
+    """Construit le LLM et les embeddings LOCAUX à passer à ragas.evaluate()."""
+    ollama_llm = ChatOllama(model=LLM_MODEL_NAME, temperature=0.0)
+    llm = LangchainLLMWrapper(ollama_llm)
+    embeddings = LangchainEmbeddingsWrapper(LocalEmbeddings())
+    return llm, embeddings
+
+
+def load_questions() -> list[dict]:
     if not QUESTIONS_FILE.exists():
-        QUESTIONS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with open(QUESTIONS_FILE, "w", encoding="utf-8") as f:
-            json.dump(EXAMPLE_QUESTIONS, f, indent=2, ensure_ascii=False)
-        print(f"Fichier d'exemple créé : {QUESTIONS_FILE}. "
-              f"Complétez-le avec vos vraies questions puis relancez ce script.")
-        return EXAMPLE_QUESTIONS
-
+        print(f"❌ {QUESTIONS_FILE} introuvable.")
+        return []
     with open(QUESTIONS_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
+def answer_and_get_context(item: dict) -> tuple[str, list[str]]:
+    question = item["question"]
+    q_type = item.get("type", "text")
+
+    if q_type == "figure":
+        corrected = rewrite_query(question)
+        match = find_matching_figure(corrected)
+        if match is None:
+            return NO_ANSWER, []
+        result = generate_figure_answer(match, corrected)
+        context = f"{match['caption']} {match['text_in_figure']}".strip()
+        return result["answer"], [context] if context else []
+
+    if q_type == "table":
+        corrected = rewrite_query(question)
+        match = find_matching_table(corrected)
+        if match is None:
+            return NO_ANSWER, []
+        result = generate_table_answer(match, corrected)
+        return result["answer"], [match["table_markdown"]]
+
+    result = answer_question_text(question)
+    contexts = [s["text"] for s in result["sources"]]
+    return result["answer"], contexts
+
+
 def run_evaluation():
-    questions_data = load_or_create_questions()
+    questions_data = load_questions()
+    if not questions_data:
+        return
+
+    todo_items = [q for q in questions_data if q["question"].strip().startswith("TODO")
+                  or q["question"].strip().startswith("NON VÉRIFIÉ")]
+    ready_items = [q for q in questions_data if q not in todo_items]
+
+    if todo_items:
+        print(f"⚠️  {len(todo_items)} question(s) non prête(s) ignorée(s).\n")
+
+    if not ready_items:
+        print("❌ Aucune question prête à évaluer.")
+        return
 
     records = {"question": [], "answer": [], "contexts": [], "ground_truth": []}
 
-    for item in questions_data:
-        result = answer_question(item["question"])
+    for item in ready_items:
+        print(f"[{item.get('type', 'text')}] {item['question'][:70]}...")
+        answer, contexts = answer_and_get_context(item)
         records["question"].append(item["question"])
-        records["answer"].append(result["answer"])
-        records["contexts"].append([c["text"] for c in result["sources"]])
+        records["answer"].append(answer)
+        records["contexts"].append(contexts if contexts else [""])
         records["ground_truth"].append(item["ground_truth"])
 
     dataset = Dataset.from_dict(records)
 
+    print("\nConfiguration de RAGAS pour utiliser Ollama (Mistral) en local, "
+          "pas OpenAI...")
+    llm, embeddings = get_ragas_llm_and_embeddings()
+
+    print("Calcul des métriques RAGAS (faithfulness, answer_relevancy, "
+          "context_precision, context_recall)...")
+    print("(Peut prendre plusieurs minutes : chaque métrique appelle Mistral "
+          "en local, plusieurs fois par question.)\n")
+
     scores = evaluate(
         dataset,
         metrics=[faithfulness, answer_relevancy, context_precision, context_recall],
+        llm=llm,
+        embeddings=embeddings,
+        # Ollama local sur CPU traite les requêtes en série : une forte
+        # concurrence (défaut RAGAS) sature le serveur et provoque des
+        # TimeoutError en cascade. On réduit à 1 requête à la fois, avec un
+        # délai généreux par appel.
+        run_config=RunConfig(max_workers=1, timeout=300),
     )
 
     print("\n=== Résultats RAGAS ===")
     print(scores)
 
-    # Sauvegarder les résultats détaillés
     output_path = BASE_DIR / "outputs" / "evaluation_results.json"
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(scores.to_pandas().to_dict(orient="records"), f, indent=2, ensure_ascii=False)
