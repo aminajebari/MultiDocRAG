@@ -40,6 +40,7 @@ rag_multimodal_project/
 
 ## 2. Installation — étape par étape
 
+
 ### 2.1. Prérequis système
 - Python 3.10 ou 3.11 (recommandé)
 - Git
