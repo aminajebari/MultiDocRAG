@@ -4,6 +4,8 @@ Ce projet correspond à la fiche de stage : pipeline complet d'extraction, index
 et interrogation en langage naturel de documents PDF techniques (normes IEC,
 recommandations UIT-T, manuels), avec restitution des figures/schémas pertinents.
 
+![Aperçu du projet MultiDocRAG](multi.png)
+
 ---
 
 ## 1. Arborescence du projet
