@@ -4,32 +4,17 @@ src/figure_extraction.py
 ÉTAPE 2 du pipeline : détection et extraction des figures, schémas et courbes,
 AVEC leur échelle d'axes et leur légende d'origine.
 
-Pourquoi cette version (v3) ?
--------------------------------
-Dans beaucoup de PDF techniques, un graphique est en réalité composé de PLUSIEURS
-objets superposés sur la page :
-    - une image bitmap (le tracé de la courbe proprement dit), ET/OU des traits
-      vectoriels (axes, grille)
-    - du TEXTE dessiné séparément par-dessus : les nombres des axes, les unités,
-      et la légende ("Figure 5 – Champ électrique en fonction de la distance")
+CORRECTIF (recadrage imprécis) : la marge ajoutée autour d'une figure
+(FIGURE_PADDING_PT) s'étendait auparavant de façon fixe dans les 4 directions,
+sans vérifier ce qu'il y avait autour. Résultat observé : le haut du
+recadrage mordait sur la fin d'un paragraphe précédent (texte tronqué en
+plein milieu de ligne, ex: "riables" au lieu de "variables"), et le bas
+coupait parfois la légende elle-même en plein milieu d'une ligne.
 
-Si on extrait uniquement le bitmap brut (doc.extract_image), on obtient la courbe
-SANS les axes ni la légende, car ce sont des objets distincts de la page.
-
-Cette version corrige cela en :
-    1. Repérant la zone occupée par l'image/le graphique sur la PAGE (pas le
-       bitmap isolé) via page.get_image_rects() et page.get_drawings().
-    2. Élargissant légèrement cette zone (FIGURE_PADDING_PT) pour capturer les
-       nombres d'axes juste à côté.
-    3. Cherchant, juste en dessous (ou au-dessus) de la figure, un texte qui
-       ressemble à une légende de figure ("Figure X", "Fig. X", etc.) et en
-       l'associant à la figure (stocké en métadonnée + inclus dans le recadrage).
-    4. Découpant la zone finale directement depuis le RENDU DE LA PAGE (donc
-       image + axes + légende ensemble), pas depuis le bitmap brut.
-
-Les tableaux restent exclus (gérés séparément par pdfplumber, voir chunking.py),
-ainsi que les blocs de texte normal (paragraphes), pour éviter les faux positifs
-rencontrés dans la version précédente.
+Cette version rend le padding "conscient" du texte environnant : il s'étend
+librement dans l'espace vide, mais s'arrête juste avant tout bloc de texte
+qui n'appartient pas à la figure elle-même (paragraphe normal), au lieu de
+le traverser à moitié.
 """
 
 import re
@@ -49,10 +34,6 @@ from config import (
     TESSERACT_CMD_PATH,
 )
 
-# OCR de secours (optionnel) : uniquement utilisé pour les figures dont le texte
-# réel du PDF est absent ou trop court (voir _ocr_fallback ci-dessous). Si
-# pytesseract ou le binaire Tesseract ne sont pas installés, on désactive
-# silencieusement l'OCR plutôt que de faire planter tout le pipeline.
 _OCR_AVAILABLE = False
 if OCR_FALLBACK_ENABLED:
     try:
@@ -60,23 +41,35 @@ if OCR_FALLBACK_ENABLED:
         pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD_PATH
         _OCR_AVAILABLE = True
     except ImportError:
-        print("⚠️ pytesseract non installé : l'OCR de secours sur les figures est désactivé "
-              "(pip install pytesseract --break-system-packages, puis installer Tesseract-OCR).")
+        print("⚠️ pytesseract non installé : l'OCR de secours sur les figures est désactivé.")
 
-# Motifs de légende reconnus (multilingue : français/anglais/allemand), en début de bloc de texte
 CAPTION_PATTERN = re.compile(
-    r"^\s*(figure|fig\.?|abbildung|abb\.?)\s*\d+", re.IGNORECASE
+    # Numérotation simple ("Figure 3") ET numérotation d'annexe ("Figure A.3",
+    # "Fig. B-1") — les normes IEC/UIT numérotent souvent les figures d'annexe
+    # avec une lettre (ex: Annexe A -> "Figure A.3"), que l'ancien motif
+    # (\d+ juste après "figure") ne reconnaissait pas du tout : la légende
+    # était alors silencieusement ignorée pour toutes ces figures.
+    r"^\s*(figure|fig\.?|abbildung|abb\.?)\s*[A-Za-z]{0,3}[\.\-]?\s*\d+",
+    re.IGNORECASE,
 )
 
-TEXT_OVERLAP_THRESHOLD = 0.35  # au-delà, une zone détectée est considérée "texte", pas figure
+TEXT_OVERLAP_THRESHOLD = 0.35
+PARAGRAPH_MIN_LENGTH = 80  # au-delà, un bloc de texte est considéré "paragraphe normal"
+CLIP_GAP_PT = 4  # petite marge de sécurité laissée entre la figure et le texte voisin
+
+# Une légende centrée sur plusieurs lignes est souvent coupée par PyMuPDF en
+# PLUSIEURS blocs de texte distincts (seule la 1re ligne, "Figure X – ...",
+# correspond à CAPTION_PATTERN ; les lignes suivantes n'y correspondent pas et
+# étaient auparavant ignorées, coupées à moitié dans le recadrage final).
+CAPTION_CONTINUATION_GAP_PT = 8  # écart vertical max entre 2 lignes pour les fusionner
+CAPTION_MAX_CONTINUATION_LINES = 3
 
 
 # ------------------------------------------------------------------
-# Utilitaires géométriques (tous en points PDF, sauf mention contraire)
+# Utilitaires géométriques
 # ------------------------------------------------------------------
 
 def _rects_close_or_overlap(a: tuple, b: tuple, gap: float = 8.0) -> bool:
-    """Vrai si deux rectangles se chevauchent ou sont à moins de `gap` points l'un de l'autre."""
     ax0, ay0, ax1, ay1 = a
     bx0, by0, bx1, by1 = b
     return not (
@@ -92,11 +85,6 @@ def _merge_rect(a: tuple, b: tuple) -> tuple:
 
 
 def _cluster_rects(rects: list[tuple], gap: float = 8.0) -> list[tuple]:
-    """
-    Regroupe des rectangles proches/superposés en rectangles englobants uniques.
-    Utilisé pour fusionner les nombreux petits traits vectoriels d'un même
-    graphique (axes, grille, courbes) en UNE seule zone de figure cohérente.
-    """
     clusters = list(rects)
     changed = True
     while changed:
@@ -121,7 +109,6 @@ def _cluster_rects(rects: list[tuple], gap: float = 8.0) -> list[tuple]:
 
 
 def _overlap_ratio(box_a: tuple, box_b: tuple) -> float:
-    """Proportion de box_a recouverte par box_b (0.0 à 1.0)."""
     ax0, ay0, ax1, ay1 = box_a
     bx0, by0, bx1, by1 = box_b
     inter_x0, inter_y0 = max(ax0, bx0), max(ay0, by0)
@@ -134,7 +121,6 @@ def _overlap_ratio(box_a: tuple, box_b: tuple) -> float:
 
 
 def _pad_rect(rect: tuple, padding: float, page_width: float, page_height: float) -> tuple:
-    """Élargit un rectangle de `padding` points, sans dépasser les bords de la page."""
     x0, y0, x1, y1 = rect
     return (
         max(0, x0 - padding),
@@ -144,12 +130,49 @@ def _pad_rect(rect: tuple, padding: float, page_width: float, page_height: float
     )
 
 
+def _clip_padding_against_paragraphs(padded_region: tuple, original_region: tuple,
+                                       text_blocks: list[dict]) -> tuple:
+    """
+    CORRECTIF : empêche le padding d'empiéter à moitié sur un paragraphe de
+    texte qui n'appartient pas à la figure. Pour chaque bloc de texte "normal"
+    (paragraphe, >PARAGRAPH_MIN_LENGTH caractères) qui touche la zone élargie
+    mais PAS la zone d'origine (donc ajouté seulement à cause du padding), on
+    ramène le bord correspondant juste avant ce bloc, avec une petite marge.
+    """
+    px0, py0, px1, py1 = padded_region
+    ox0, oy0, ox1, oy1 = original_region
+
+    for b in text_blocks:
+        if len(b["text"]) < PARAGRAPH_MIN_LENGTH:
+            continue  # court -> probablement une étiquette/légende utile, pas un paragraphe à exclure
+
+        bx0, by0, bx1, by1 = b["bbox"]
+
+        if _overlap_ratio((px0, py0, px1, py1), (bx0, by0, bx1, by1)) <= 0:
+            continue
+        if _overlap_ratio((ox0, oy0, ox1, oy1), (bx0, by0, bx1, by1)) > 0:
+            continue  # ce bloc touchait déjà la figure elle-même -> on ne le retire pas
+
+        if by1 <= oy0 and by1 > py0:
+            py0 = max(py0, by1 + CLIP_GAP_PT)
+        if by0 >= oy1 and by0 < py1:
+            py1 = min(py1, by0 - CLIP_GAP_PT)
+        if bx1 <= ox0 and bx1 > px0:
+            px0 = max(px0, bx1 + CLIP_GAP_PT)
+        if bx0 >= ox1 and bx0 < px1:
+            px1 = min(px1, bx0 - CLIP_GAP_PT)
+
+    px0, py0 = min(px0, ox0), min(py0, oy0)
+    px1, py1 = max(px1, ox1), max(py1, oy1)
+
+    return (px0, py0, px1, py1)
+
+
 # ------------------------------------------------------------------
 # Récupération des zones de texte / tableaux / candidats figure
 # ------------------------------------------------------------------
 
 def _get_text_blocks(page: fitz.Page) -> list[dict]:
-    """Retourne les blocs de texte de la page : [{"bbox": (x0,y0,x1,y1), "text": "..."}]."""
     blocks = []
     for b in page.get_text("blocks"):
         x0, y0, x1, y1, text, block_no, block_type = b
@@ -159,7 +182,6 @@ def _get_text_blocks(page: fitz.Page) -> list[dict]:
 
 
 def _get_table_boxes(pdf_path: str, page_index: int) -> list[tuple]:
-    """Rectangles des tableaux détectés par pdfplumber (en points PDF)."""
     boxes = []
     with pdfplumber.open(pdf_path) as pdf:
         page = pdf.pages[page_index]
@@ -169,79 +191,91 @@ def _get_table_boxes(pdf_path: str, page_index: int) -> list[tuple]:
 
 
 def _get_candidate_figure_regions(page: fitz.Page) -> list[tuple]:
-    """
-    Repère les zones candidates pour une figure, à partir de DEUX sources fiables
-    fournies directement par PyMuPDF (plutôt que de la détection de contours) :
-        - les emplacements des images bitmap intégrées sur cette page
-        - les dessins vectoriels (traits, courbes, formes) groupés par proximité
-    """
     candidates = []
 
-    # 1. Emplacements des images intégrées (bitmaps) sur la page
     for img in page.get_images(full=True):
         xref = img[0]
         rects = page.get_image_rects(xref)
         for r in rects:
             candidates.append((r.x0, r.y0, r.x1, r.y1))
 
-    # 2. Dessins vectoriels (lignes/courbes/formes), groupés par proximité
     drawing_rects = []
     for d in page.get_drawings():
         r = d["rect"]
-        if r.width > 2 and r.height > 2:  # ignorer les micro-segments négligeables
+        if r.width > 2 and r.height > 2:
             drawing_rects.append((r.x0, r.y0, r.x1, r.y1))
 
     clustered = _cluster_rects(drawing_rects, gap=10.0)
-    # Ne garder que les clusters de taille raisonnable (pas un simple filet de séparation)
     clustered = [c for c in clustered if (c[2] - c[0]) > 40 and (c[3] - c[1]) > 40]
     candidates.extend(clustered)
 
-    # Fusionner les candidats qui se chevauchent entre eux (image + traits d'axes proches)
     return _cluster_rects(candidates, gap=15.0)
 
 
-def _find_caption(page_height: float, region: tuple, text_blocks: list[dict]) -> str:
+def _merge_forward_continuations(blocks: list[dict], start_index: int) -> dict:
     """
-    Cherche, juste en dessous puis juste au-dessus de `region`, un bloc de texte
-    qui ressemble à une légende de figure ("Figure 5 – ...", "Fig. 3 :", etc.).
-    Retourne le texte de la légende trouvée, ou "" si aucune ne correspond.
+    Fusionne le bloc de légende trouvé (blocks[start_index]) avec les lignes qui le
+    suivent IMMÉDIATEMENT (petit écart vertical, liste triée en ordre de lecture
+    haut->bas) : ce sont les lignes de suite d'une légende centrée sur plusieurs
+    lignes, qui ne matchent pas CAPTION_PATTERN elles-mêmes (pas de "Figure X" en
+    tête). On s'arrête dès qu'un écart trop grand apparaît (nouveau paragraphe) ou
+    qu'on retombe sur une AUTRE légende.
+    """
+    start = blocks[start_index]
+    text_parts = [start["text"]]
+    bbox = start["bbox"]
+    prev_bbox = start["bbox"]
+
+    for cont in blocks[start_index + 1: start_index + 1 + CAPTION_MAX_CONTINUATION_LINES]:
+        gap = cont["bbox"][1] - prev_bbox[3]
+        if gap > CAPTION_CONTINUATION_GAP_PT or CAPTION_PATTERN.match(cont["text"]):
+            break
+        text_parts.append(cont["text"])
+        bbox = _merge_rect(bbox, cont["bbox"])
+        prev_bbox = cont["bbox"]
+
+    return {"text": " ".join(" ".join(text_parts).split()), "bbox": bbox}
+
+
+def _find_caption(page_height: float, region: tuple, text_blocks: list[dict]) -> dict | None:
+    """
+    Cherche la légende d'origine ("Figure X – ...") sous, puis au-dessus de la
+    figure, et fusionne ses éventuelles lignes de suite (voir
+    _merge_forward_continuations). Retourne {"text": ..., "bbox": (x0,y0,x1,y1)}
+    ou None si aucune légende n'a été trouvée.
     """
     x0, y0, x1, y1 = region
 
-    # 1. Chercher EN DESSOUS de la figure (cas le plus fréquent)
-    below_candidates = [
-        b for b in text_blocks
-        if b["bbox"][1] >= y1 and b["bbox"][1] <= y1 + CAPTION_SEARCH_MARGIN_PT
-        and b["bbox"][0] < x1 and b["bbox"][2] > x0  # chevauchement horizontal avec la figure
-    ]
-    below_candidates.sort(key=lambda b: b["bbox"][1])  # la plus proche d'abord
-
-    for b in below_candidates:
+    below = sorted(
+        (b for b in text_blocks
+         if y1 <= b["bbox"][1] <= y1 + CAPTION_SEARCH_MARGIN_PT
+         and b["bbox"][0] < x1 and b["bbox"][2] > x0),
+        key=lambda b: b["bbox"][1],
+    )
+    for i, b in enumerate(below):
         if CAPTION_PATTERN.match(b["text"]):
-            return b["text"]
+            return _merge_forward_continuations(below, i)
 
-    # 2. Sinon, chercher AU-DESSUS (certains documents placent le titre avant la figure)
-    above_candidates = [
-        b for b in text_blocks
-        if b["bbox"][3] <= y0 and b["bbox"][3] >= y0 - CAPTION_SEARCH_MARGIN_PT
-        and b["bbox"][0] < x1 and b["bbox"][2] > x0
-    ]
-    above_candidates.sort(key=lambda b: -b["bbox"][3])
+    # Triés en ordre de lecture (haut->bas) pour que la fusion des lignes de
+    # suite (forward) reste dans la bonne direction (vers la figure) ; on
+    # parcourt ensuite depuis LA FIN pour privilégier la légende la plus
+    # proche de la figure en cas de candidates multiples.
+    above = sorted(
+        (b for b in text_blocks
+         if y0 - CAPTION_SEARCH_MARGIN_PT <= b["bbox"][3] <= y0
+         and b["bbox"][0] < x1 and b["bbox"][2] > x0),
+        key=lambda b: b["bbox"][1],
+    )
+    for i in range(len(above) - 1, -1, -1):
+        if CAPTION_PATTERN.match(above[i]["text"]):
+            return _merge_forward_continuations(above, i)
 
-    for b in above_candidates:
-        if CAPTION_PATTERN.match(b["text"]):
-            return b["text"]
-
-    return ""
+    return None
 
 
 def _is_mostly_paragraph_text(region: tuple, text_blocks: list[dict], table_boxes: list[tuple]) -> bool:
-    """
-    Vérifie si la zone candidate correspond en réalité à un simple bloc de texte
-    ou à un tableau (faux positif), plutôt qu'à une vraie figure.
-    """
     for b in text_blocks:
-        if _overlap_ratio(region, b["bbox"]) > TEXT_OVERLAP_THRESHOLD and len(b["text"]) > 80:
+        if _overlap_ratio(region, b["bbox"]) > TEXT_OVERLAP_THRESHOLD and len(b["text"]) > PARAGRAPH_MIN_LENGTH:
             return True
     for t in table_boxes:
         if _overlap_ratio(region, t) > TEXT_OVERLAP_THRESHOLD:
@@ -250,42 +284,16 @@ def _is_mostly_paragraph_text(region: tuple, text_blocks: list[dict], table_boxe
 
 
 def _extract_real_text_in_region(page: fitz.Page, region: tuple) -> str:
-    """
-    Extrait le texte RÉEL (garanti exact, tel qu'écrit dans le PDF) contenu
-    dans la zone d'une figure : nombres d'axes, unités, étiquettes, légende.
-
-    C'est fondamentalement différent d'une lecture par un modèle de vision :
-    ce texte vient directement du PDF (un document numérique, pas scanné),
-    donc il est fiable à 100%, sans aucun risque d'hallucination. On l'utilise
-    ensuite comme contexte imposé au modèle de vision (voir vision_qa.py), pour
-    qu'il n'ait plus besoin de "deviner" les valeurs numériques affichées.
-    """
     rect = fitz.Rect(*region)
     text = page.get_text("text", clip=rect)
-    # Nettoyer : lignes vides multiples, espaces en trop
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     return "\n".join(lines)
 
 
 def _ocr_fallback(crop_image: np.ndarray) -> str:
-    """
-    OCR de SECOURS, appliqué uniquement à l'image recadrée d'UNE figure (jamais
-    au document entier), et uniquement quand le texte réel du PDF est absent ou
-    trop court (voir OCR_MIN_REAL_TEXT_LENGTH dans config.py).
-
-    Utile quand les nombres d'axes/étiquettes d'une figure sont en réalité des
-    tracés vectoriels (texte "aplati" en dessin, courant pour les figures
-    collées depuis Visio/PowerPoint/CAD) : dans ce cas, PyMuPDF ne peut PAS les
-    lire comme texte, car ils n'existent tout simplement pas comme texte dans
-    le PDF — l'OCR est alors la seule option pour les récupérer.
-
-    Retourne une chaîne vide si l'OCR n'est pas disponible ou échoue, sans
-    jamais faire planter le pipeline (dégradation silencieuse).
-    """
     if not _OCR_AVAILABLE:
         return ""
     try:
-        # cv2 travaille en BGR, pytesseract/PIL attendent du RGB
         rgb = cv2.cvtColor(crop_image, cv2.COLOR_BGR2RGB)
         text = pytesseract.image_to_string(rgb, lang="eng+fra")
         lines = [line.strip() for line in text.splitlines() if line.strip()]
@@ -300,25 +308,6 @@ def _ocr_fallback(crop_image: np.ndarray) -> str:
 # ------------------------------------------------------------------
 
 def extract_all_figures(pdf_path: str, source_name: str, dpi: int = 200) -> list[dict]:
-    """
-    Détecte chaque figure (image + axes + légende) et la découpe directement
-    depuis le RENDU DE LA PAGE, afin de conserver l'échelle des axes et la
-    légende d'origine dans l'image sauvegardée.
-
-    Retourne une liste de dictionnaires :
-        {
-            "figure_path": "...",
-            "page_number": 3,
-            "source": "doc.pdf",
-            "type": "figure",
-            "caption": "Figure 5 – Champ électrique en fonction de la distance",
-            "text_in_figure": "170 cm\\n150 cm\\n110 cm\\nHeight above walkway...",
-        }
-
-    Le champ "text_in_figure" contient le texte RÉEL extrait du PDF dans la zone
-    de la figure (nombres d'axes, unités, étiquettes) — fiable à 100%, à ne pas
-    confondre avec une lecture devinée par un modèle de vision.
-    """
     doc = fitz.open(pdf_path)
     figures = []
     zoom = dpi / 72
@@ -335,7 +324,6 @@ def extract_all_figures(pdf_path: str, source_name: str, dpi: int = 200) -> list
         if not candidate_regions:
             continue
 
-        # Rendu complet de la page (image + texte + traits), une seule fois par page
         pix = page.get_pixmap(matrix=matrix)
         img_array = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
         if pix.n == 4:
@@ -349,23 +337,39 @@ def extract_all_figures(pdf_path: str, source_name: str, dpi: int = 200) -> list
             if width_pt * zoom < MIN_FIGURE_WIDTH or height_pt * zoom < MIN_FIGURE_HEIGHT:
                 continue
             if width_pt > 0.95 * page_width and height_pt > 0.95 * page_height:
-                continue  # zone quasi pleine page : probablement pas une figure isolée
+                continue
             if _is_mostly_paragraph_text(region, text_blocks, table_boxes):
                 continue
 
-            # Élargir pour capturer les nombres d'axes juste à côté du tracé
             padded_region = _pad_rect(region, FIGURE_PADDING_PT, page_width, page_height)
 
-            # Chercher la légende d'origine ("Figure X – ...") et l'inclure dans le recadrage
-            caption_text = _find_caption(page_height, region, text_blocks)
-            final_region = padded_region
-            if caption_text:
-                for b in text_blocks:
-                    if b["text"] == caption_text:
-                        final_region = _merge_rect(padded_region, b["bbox"])
-                        break
+            caption_info = _find_caption(page_height, region, text_blocks)
+            caption_text = caption_info["text"] if caption_info else ""
+            merged_region = padded_region
+            if caption_info:
+                merged_region = _merge_rect(padded_region, caption_info["bbox"])
 
-            # Convertir en pixels et découper depuis le RENDU DE PAGE (pas le bitmap isolé)
+            # CORRECTIF : empêcher le padding de couper à moitié un paragraphe
+            # voisin non lié à la figure (au-dessus, en-dessous, à côté).
+            final_region = _clip_padding_against_paragraphs(merged_region, region, text_blocks)
+
+            # Après ce clip, la légende (si trouvée) doit rester ENTIÈREMENT
+            # incluse — on ré-étend légèrement si le clip l'a rognée par erreur,
+            # avec une petite marge respirante du côté où elle se trouve
+            # réellement (en dessous OU au-dessus de la figure).
+            if caption_info:
+                final_region = _merge_rect(final_region, caption_info["bbox"])
+                if caption_info["bbox"][1] >= region[3]:  # légende SOUS la figure
+                    final_region = (
+                        final_region[0], final_region[1],
+                        final_region[2], min(page_height, final_region[3] + 6),
+                    )
+                else:  # légende AU-DESSUS de la figure
+                    final_region = (
+                        final_region[0], max(0, final_region[1] - 6),
+                        final_region[2], final_region[3],
+                    )
+
             x0, y0, x1, y1 = [int(c * zoom) for c in final_region]
             x0, y0 = max(0, x0), max(0, y0)
             x1, y1 = min(img_array.shape[1], x1), min(img_array.shape[0], y1)
@@ -374,16 +378,7 @@ def extract_all_figures(pdf_path: str, source_name: str, dpi: int = 200) -> list
             if crop.size == 0:
                 continue
 
-            # Extraire le texte RÉEL du PDF dans cette zone (axes, unités, chiffres) :
-            # garanti exact, sert de contexte fiable pour éviter les hallucinations
-            # du modèle de vision (voir vision_qa.py / figure_search.py).
             native_text = _extract_real_text_in_region(page, final_region)
-
-            # On tente TOUJOURS l'OCR en complément (peu coûteux), plutôt que
-            # seulement quand le texte natif total est court : une légende
-            # ("Figure 10-1 – ...") peut à elle seule dépasser un seuil de
-            # longueur tout en laissant passer à côté les nombres d'axes
-            # dessinés en vectoriel (donc invisibles pour l'extraction native).
             ocr_text = _ocr_fallback(crop)
 
             if ocr_text:
@@ -421,6 +416,4 @@ if __name__ == "__main__":
     figs = extract_all_figures(sys.argv[1], Path(sys.argv[1]).name)
     for f in figs:
         print(f"- p{f['page_number']} : {f['figure_path']} | légende : {f['caption'] or '(aucune trouvée)'}")
-        preview = f['text_in_figure'][:150].replace('\n', ' | ')
-        print(f"    texte réel extrait : {preview}{'...' if len(f['text_in_figure']) > 150 else ''}")
     print(f"\n{len(figs)} figures extraites -> voir dossier {FIGURES_DIR}")

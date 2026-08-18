@@ -7,7 +7,19 @@ sont regroupées ici pour éviter de les disperser dans le code.
 """
 
 import os
+import sys
 from pathlib import Path
+
+# CORRECTIF (Windows) : la console Windows utilise par défaut l'encodage
+# cp1252, qui ne sait pas afficher les emojis (⚠️, 📁...) ni certains
+# caractères accentués français utilisés dans les messages du projet. Sans ce
+# correctif, un simple print() avec ces caractères fait planter le script
+# (UnicodeEncodeError) — y compris DANS un bloc except, masquant l'erreur
+# réelle. config.py est importé en tout premier partout dans le projet, donc
+# c'est le point unique le plus fiable pour appliquer ce correctif.
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 # ------------------------------------------------------------------
 # 1. CHEMINS DU PROJET

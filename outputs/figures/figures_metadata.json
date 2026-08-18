@@ -45,7 +45,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 1 – Quick start guide to the evaluation process",
-    "text_in_figure": "template is specified in 10.2, and worked case studies are introduced in 5.3.\nFigure 1 – Quick start guide to the evaluation process"
+    "text_in_figure": "Figure 1 – Quick start guide to the evaluation process"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p46_fig0.png",
@@ -53,7 +53,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 2 – Example of iso-surface compliance boundary",
-    "text_in_figure": "l function z = f(x,y).\nFigure 2 – Example of iso-surface compliance boundary"
+    "text_in_figure": "Figure 2 – Example of iso-surface compliance boundary"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p47_fig0.png",
@@ -101,15 +101,15 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 6 – Example illustrating the linear scaling procedure",
-    "text_in_figure": "rve as illustrated in Figure 6.\ng to determine the compliance distance at a power level of 4 W, when the SAR measu\na power level of 1 W for a peak spatial-average SAR (psSAR) exposure limit of 2 W\nss of 10 g.\nFigure 6 – Example illustrating the linear scaling procedure"
+    "text_in_figure": "g to determine the compliance distance at a power level of 4 W, when the SAR measu\na power level of 1 W for a peak spatial-average SAR (psSAR) exposure limit of 2 W\nss of 10 g.\nFigure 6 – Example illustrating the linear scaling procedure"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p51_fig0.png",
     "page_number": 51,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 7 – Example of massive MIMO antenna \nand corresponding beams and envelope patterns",
-    "text_in_figure": "ndary for large array antennas described in B.3.1.3 is applicable.\nb) 3D beam patterns within\na) Massive MIMO antenna\nc) 3D envelope pattern including\nFigure 7 – Example of massive MIMO antenna\nand corresponding beams and envelope patterns"
+    "caption": "Figure 7 – Example of massive MIMO antenna and corresponding beams and envelope patterns",
+    "text_in_figure": "b) 3D beam patterns within\na) Massive MIMO antenna\nc) 3D envelope pattern including\nFigure 7 – Example of massive MIMO antenna\nand corresponding beams and envelope patterns"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p51_fig1.png",
@@ -117,14 +117,14 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "ribed in B.3.1.3 is applicable.\nb) 3D beam patterns within the envelope"
+    "text_in_figure": "b) 3D beam patterns within the envelope"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p51_fig2.png",
     "page_number": 51,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 7 – Example of massive MIMO antenna \nand corresponding beams and envelope patterns",
+    "caption": "Figure 7 – Example of massive MIMO antenna and corresponding beams and envelope patterns",
     "text_in_figure": "b) 3D beam patterns within the envelope\nMIMO antenna\nc) 3D envelope pattern including all possible beams\nFigure 7 – Example of massive MIMO antenna\nand corresponding beams and envelope patterns"
   },
   {
@@ -132,8 +132,8 @@
     "page_number": 52,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 8 – Example of compliance boundary shape",
-    "text_in_figure": "50\nIEC 6223\na) Top view\nb) Side vie\nFigure 8 – Example of compliance boundary shape"
+    "caption": "Figure 8 – Example of compliance boundary shape for BS antennas with beam steering",
+    "text_in_figure": "50\nIEC 6223\na) Top view\nb) Side vie\nFigure 8 – Example of compliance boundary shape\nfor BS antennas with beam steering"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p52_fig1.png",
@@ -141,7 +141,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 8 – Example of compliance boundary shape",
-    "text_in_figure": "Top view\nb) Side view\nFigure 8 – Example of compliance boundary shape"
+    "text_in_figure": "Top view\nb) Side view\nFigure 8 – Example of compliance boundary shape\nfor BS antennas with beam steering"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p52_fig2.png",
@@ -164,16 +164,16 @@
     "page_number": 57,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 11 – Example of a CDF curve representing",
-    "text_in_figure": "62232:2025 © IEC 2025\n– 55 –\nNOTE The horizontal axis is normalized to the configured maximum transmitted power or EIRP multiplie\nthe technology duty-cycle factor (FTDC).\nFigure 11 – Example of a CDF curve representing"
+    "caption": "Figure 11 – Example of a CDF curve representing the normalized actual transmitted power or EIRP",
+    "text_in_figure": "62232:2025 © IEC 2025\n– 55 –\nNOTE The horizontal axis is normalized to the configured maximum transmitted power or EIRP multiplie\nthe technology duty-cycle factor (FTDC).\nFigure 11 – Example of a CDF curve representing\nthe normalized actual transmitted power or EIRP"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p58_fig0.png",
     "page_number": 58,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 12 – Flow chart for product installation compliance based",
-    "text_in_figure": "Figure 12 – Flow chart for product installation compliance based"
+    "caption": "Figure 12 – Flow chart for product installation compliance based on the actual maximum transmitted power or EIRP threshold(s)",
+    "text_in_figure": "Figure 12 – Flow chart for product installation compliance based\non the actual maximum transmitted power or EIRP threshold(s)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p60_fig0.png",
@@ -181,7 +181,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 13 – Simplified compliance assessment process using installation classes",
-    "text_in_figure": "lementing the actual maximum approach specified in 6.2.3 and 8.4.\nFigure 13 – Simplified compliance assessment process using installation classes"
+    "text_in_figure": "Figure 13 – Simplified compliance assessment process using installation classes"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p62_fig0.png",
@@ -197,7 +197,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "q\nsl\n200\nEIRP\n2\nx\n200\nEIRP\n2\nsin(\n1,1\nA\nf\nα\nf\n\n×\n⋅\n+\n\n⋅π\n\n×\n+\n+\n\n⋅π\n\nfor frequencies between 2 0"
+    "text_in_figure": "q\nsl\n200\nEIRP\n2\nx\n200\nEIRP\n2\nsin(\n1,1\nA\nf\nα\nf\n\n×\n⋅\n+\n\n⋅π\n\n×\n+\n+\n\n⋅π\n"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p62_fig2.png",
@@ -205,7 +205,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "q\nsl\nEIRP\n2\n10\nx\nEIRP\n2\nsin(\n1,1\n10\nA\nα\n\n⋅\n+\n\nπ\n\n+\n+\n\nπ\n"
+    "text_in_figure": "sl\nEIRP\n2\n10\nx\nEIRP\n2\nsin(\n1,1\n10\nA\nα\n\n⋅\n+\n\nπ\n\n+\n+\n\nπ\n"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p62_fig3.png",
@@ -220,15 +220,15 @@
     "page_number": 64,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 14 – Example of DI within a square-shaped \nassessment domain boundary (ADB) with dimension LADB",
-    "text_in_figure": "stallation is compliant for general public access.\na) Top view\nb) Side view\nOTE The ADB is oriented in accordance with the antenna direction.\nFigure 14 – Example of DI within a square-shaped\nassessment domain boundary (ADB) with dimension LADB"
+    "caption": "Figure 14 – Example of DI within a square-shaped assessment domain boundary (ADB) with dimension LADB",
+    "text_in_figure": "a) Top view\nb) Side view\nOTE The ADB is oriented in accordance with the antenna direction.\nFigure 14 – Example of DI within a square-shaped\nassessment domain boundary (ADB) with dimension LADB"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p64_fig1.png",
     "page_number": 64,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 14 – Example of DI within a square-shaped \nassessment domain boundary (ADB) with dimension LADB",
+    "caption": "Figure 14 – Example of DI within a square-shaped assessment domain boundary (ADB) with dimension LADB",
     "text_in_figure": "a) Top view\nb) Side view\noriented in accordance with the antenna direction.\nFigure 14 – Example of DI within a square-shaped\nassessment domain boundary (ADB) with dimension LADB"
   },
   {
@@ -236,8 +236,8 @@
     "page_number": 69,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 15 – In-situ RF exposure evaluation",
-    "text_in_figure": "C 62232:2025 © IEC 2025\n– 67 –\nFigure 15 – In-situ RF exposure evaluation"
+    "caption": "Figure 15 – In-situ RF exposure evaluation or assessment process flow chart",
+    "text_in_figure": "C 62232:2025 © IEC 2025\n– 67 –\nFigure 15 – In-situ RF exposure evaluation\nor assessment process flow chart"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p74_fig0.png",
@@ -261,62 +261,62 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 18 – Flow chart of the relevant computation methods",
-    "text_in_figure": "requirements listed in Table 8.\nFigure 18 – Flow chart of the relevant computation methods"
+    "text_in_figure": "Figure 18 – Flow chart of the relevant computation methods"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p81_fig0.png",
     "page_number": 81,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 19 – Example of segments used for monitoring",
-    "text_in_figure": "or other seasonal effects in touristic areas, etc.\na) 3D view\nb) Mercator view from the BS antenna\nFigure 19 – Example of segments used for monitoring"
+    "caption": "Figure 19 – Example of segments used for monitoring and control of BS using mMIMO or beam steering",
+    "text_in_figure": "a) 3D view\nb) Mercator view from the BS antenna\nFigure 19 – Example of segments used for monitoring\nand control of BS using mMIMO or beam steering"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p87_fig0.png",
     "page_number": 87,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "on a wall is shown.\nFigure A.1 – Example source-environment plane regions"
+    "caption": "Figure A.1 – Example source-environment plane regions near a base station antenna on a tower",
+    "text_in_figure": "Figure A.1 – Example source-environment plane regions\nnear a base station antenna on a tower"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p88_fig0.png",
     "page_number": 88,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "er example is shown in Figure A.2 for a roof-top installation.\ngure A.2 – Example source-environment plane regions near a roof-top antenn"
+    "caption": "Figure A.2 – Example source-environment plane regions near a roof-top antenna that has a narrow vertical (elevation plane) beamwidth (not to scale)",
+    "text_in_figure": "ther example is shown in Figure A.2 for a roof-top installation.\nFigure A.2 – Example source-environment plane regions near a roof-top antenna\nthat has a narrow vertical (elevation plane) beamwidth (not to scale)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p89_fig0.png",
     "page_number": 89,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "riables need to be listed. Figure A.3 presents the geometry of an antenna configuration.\nFigure A.3 – Geometry of an antenna with largest linear dimension Leff"
+    "caption": "Figure A.3 – Geometry of an antenna with largest linear dimension Leff and largest end dimension Lend",
+    "text_in_figure": "Figure A.3 – Geometry of an antenna with largest linear dimension Leff\nand largest end dimension Lend"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p93_fig0.png",
     "page_number": 93,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": ""
+    "caption": "Figure A.4 – Maximum path difference for an antenna with largest linear dimension L",
+    "text_in_figure": "ey\nantenna array total length\narray projected length at evaluation point P\nFigure A.4 – Maximum path difference for an antenna with largest linear dimension L"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p101_fig0.png",
     "page_number": 101,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n99\na) Cartesian: P(x, y, z)\nb) Cylindrical: P(r, z, φ)\nc) Spherical: P(r, θ, φ)"
+    "caption": "Figure B.1 – Cartesian, cylindrical and spherical coordinate systems relative to the BS antenna (view from the rear panel)",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n99\na) Cartesian: P(x, y, z)\nb) Cylindrical: P(r, z, φ)\nc) Spherical: P(r, θ, φ)\nFigure B.1 – Cartesian, cylindrical and spherical coordinate systems\nrelative to the BS antenna (view from the rear panel)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p103_fig0.png",
     "page_number": 103,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.2 – Typical RF exposure assessment case",
     "text_in_figure": "25 © IEC 2025\n– 101 –\nFigure B.2 – Typical RF exposure assessment case"
   },
   {
@@ -324,24 +324,24 @@
     "page_number": 104,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ed in B.2.2.\nFigure B.3 – Reflection due to the presence of a ground plane"
+    "caption": "Figure B.3 – Reflection due to the presence of a ground plane",
+    "text_in_figure": "Figure B.3 – Reflection due to the presence of a ground plane"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p105_fig0.png",
     "page_number": 105,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "rements, see Clause B.5, are also possible for such type of BS installa\nB.4 – Reflections due to the presence of internal walls of the hous"
+    "caption": "Figure B.4 – Reflections due to the presence of internal walls of the housing and surrounding asphalt and soil configuring a base station installed underground",
+    "text_in_figure": "Figure B.4 – Reflections due to the presence of internal walls of the housing and\nsurrounding asphalt and soil configuring a base station installed underground"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p106_fig0.png",
     "page_number": 106,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "e B.6 shows practical examples of measurement equipment installation.\nFigure B.5 – General representation of RF field strength"
+    "caption": "Figure B.5 – General representation of RF field strength or power density measurements",
+    "text_in_figure": "Figure B.5 – General representation of RF field strength\nor power density measurements"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p107_fig0.png",
@@ -364,31 +364,31 @@
     "page_number": 107,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "b) Frequency selective equipment\nc) Spectrum analyser (SA)"
+    "caption": "Figure B.6 – Practical examples of measurement equipment installation",
+    "text_in_figure": "b) Frequency selective equipment\nc) Spectrum analyser (SA)\nFigure B.6 – Practical examples of measurement equipment installation"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p109_fig0.png",
     "page_number": 109,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "NOTE It is possible that the applicable regulations specify alternative spatial averaging schemes.\nFigure B.7 – Spatial averaging schemes relative to walking"
+    "caption": "Figure B.7 – Spatial averaging schemes relative to walking or standing surface and in the vertical plane oriented to offer maximum area in the direction of the source being evaluated",
+    "text_in_figure": "Figure B.7 – Spatial averaging schemes relative to walking\nor standing surface and in the vertical plane oriented to offer\nmaximum area in the direction of the source being evaluated"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p111_fig0.png",
     "page_number": 111,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "strength value.\nFigure B.8 – Spatial averaging relative to"
+    "caption": "Figure B.8 – Spatial averaging relative to spatial-peak field strength point height",
+    "text_in_figure": "Figure B.8 – Spatial averaging relative to\nspatial-peak field strength point height"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p123_fig0.png",
     "page_number": 123,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.9 – Evaluation points",
     "text_in_figure": "Figure B.9 – Evaluation points"
   },
   {
@@ -396,15 +396,15 @@
     "page_number": 124,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "the radio source."
+    "caption": "Figure B.10 – Relationship of separation of remote radio source and evaluation area to separation of evaluation points",
+    "text_in_figure": "Figure B.10 – Relationship of separation of remote radio source\nand evaluation area to separation of evaluation points"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p127_fig0.png",
     "page_number": 127,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.11 – Outline of the surface scanning methodology",
     "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 125 –\nFigure B.11 – Outline of the surface scanning methodology"
   },
   {
@@ -412,39 +412,39 @@
     "page_number": 128,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "acquire phase information, a vector network analyser is needed to generate the source signal\nas well as serving as the receiver.\nFigure B.12 – Block diagram of the antenna measurement system"
+    "caption": "Figure B.12 – Block diagram of the antenna measurement system",
+    "text_in_figure": "Figure B.12 – Block diagram of the antenna measurement system"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p129_fig0.png",
     "page_number": 129,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n127\nWhen a > λ, Rmin = a + λ"
+    "caption": "Figure B.13 – Minimum radius constraint, where a denotes the minimum radius of a sphere, centred at the reference point, that encompasses the EUT",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n127\nWhen a > λ, Rmin = a + λ\nWhen a ≤ λ, Rmin = 2 × λ\nFigure B.13 – Minimum radius constraint, where a denotes the minimum radius\nof a sphere, centred at the reference point, that encompasses the EUT"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p129_fig1.png",
     "page_number": 129,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "127\nWhen a ≤ λ, Rmin = 2 × λ"
+    "caption": "Figure B.13 – Minimum radius constraint, where a denotes the minimum radius of a sphere, centred at the reference point, that encompasses the EUT",
+    "text_in_figure": "62232:2025 © IEC 2025\n127\nWhen a > λ, Rmin = a + λ\nWhen a ≤ λ, Rmin = 2 × λ\nFigure B.13 – Minimum radius constraint, where a denotes the minimum radius\nof a sphere, centred at the reference point, that encompasses the EUT"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p129_fig2.png",
     "page_number": 129,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "f a sphere, centred at the reference"
+    "caption": "Figure B.14 – Maximum angular sampling spacing constraint",
+    "text_in_figure": "f a sphere, centred at the reference point, that encompasses the\nmeas\n2\nλ\nφ\nR\nδ\n≤\n×\nmeas\n2\nλ\nθ\nR\nδ\n≤\n×\nFigure B.14 – Maximum angular sampling spacing constraint"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p132_fig0.png",
     "page_number": 132,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.15 – Outline of the volume/surface scanning methodology",
     "text_in_figure": "– 130 –\nIEC 62232:2025 ©\nFigure B.15 – Outline of the volume/surface scanning methodology"
   },
   {
@@ -452,7 +452,7 @@
     "page_number": 133,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.16 – Block diagram of typical near-field EUT measurement system",
     "text_in_figure": "232:2025 © IEC 2025\n– 131 –\nFigure B.16 – Block diagram of typical near-field EUT measurement system"
   },
   {
@@ -460,7 +460,7 @@
     "page_number": 140,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.17 – Examples of positioning of the EUT relative to the relevant phantom",
     "text_in_figure": "For psSAR measurements, all three phantoms specified above can be used.\nFigure B.17 – Examples of positioning of the EUT relative to the relevant phantom"
   },
   {
@@ -468,64 +468,64 @@
     "page_number": 147,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure B.18 – Phantom liquid volume and measurement volume"
+    "caption": "Figure B.18 – Phantom liquid volume and measurement volume used for wbSAR measurements with the box-shaped phantoms",
+    "text_in_figure": "Figure B.18 – Phantom liquid volume and measurement volume\nused for wbSAR measurements with the box-shaped phantoms"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p151_fig0.png",
     "page_number": 151,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ustrated in Figure B.19.\nFigure B.19 – Reference frame employed for cylindrical formulas for RF field strength"
+    "caption": "Figure B.19 – Reference frame employed for cylindrical formulas for RF field strength computation at a point P (left), and on a line perpendicular to boresight (right)",
+    "text_in_figure": "Figure B.19 – Reference frame employed for cylindrical formulas for RF field strength\ncomputation at a point P (left), and on a line perpendicular to boresight (right)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p153_fig0.png",
     "page_number": 153,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n151\na) Two-dimensional view"
+    "caption": "Figure B.20 – Views illustrating the three valid zones for field strength computation around an antenna",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n151\na) Two-dimensional view\nb) Three-dimension\nFigure B.20 – Views illustrating the three valid zones for\nfield strength computation around an antenna"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p153_fig1.png",
     "page_number": 153,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "b) Three-dimensional view"
+    "caption": "Figure B.20 – Views illustrating the three valid zones for field strength computation around an antenna",
+    "text_in_figure": "© IEC 2025\n151\nTwo-dimensional view\nb) Three-dimensional view\nFigure B.20 – Views illustrating the three valid zones for\nfield strength computation around an antenna"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p154_fig0.png",
     "page_number": 154,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "coordinate system specified in Clause B.2 is appropriate for such evaluation, see Figure B.1."
+    "caption": "Figure B.21 – Enclosed cylinder around collinear array antennas, with and without electrical downtilt",
+    "text_in_figure": "Figure B.21 – Enclosed cylinder around collinear array antennas,\nwith and without electrical downtilt"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p157_fig0.png",
     "page_number": 157,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\nZo\nB\nC\na\nThe values of S are given for reference rega"
+    "caption": "Figure B.22 – Spherical formulas reference results",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 155 –\nZone\nPosition\nAdjusted spherical\nOmni\nSector\nd\nS\nS\n(m)\n(mW m−2)\n(mW m−2)\nBa\n10\n14,7\n52,0\n20\n96,3\n353\nCa\n30\n85,1\n313\n40\n57,1\n210\n50\n38,4\n141\n60\n26,8\n98,6\n70\n19,6\n72,0\n80\n14,8\n54,5\na\nThe values of S are given for reference regardless of the applicability of the formulas\nTable B.16 criteria.\nFigure B.22 – Spherical formulas reference results"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p157_fig1.png",
     "page_number": 157,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "omnidirectional and sector coverage antennas des\nradians, see Figure B.23.\nPos\n("
+    "caption": "Figure B.23 – Cylindrical formulas reference results",
+    "text_in_figure": "Position\nOmnidirectional\nrγ\nS\nS\n(m)\n(W m−2)\n(W m−2)\n4\n1,43\n2,56\n6\n0,905\n1,48\n8\n0,639\n0,958\n10\n0,478\n0,665\n12\n0,370\n0,485\n15\n0,265\n0,325\n20\n0,166\n0,190\nFigure B.23 – Cylindrical formulas reference results"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p158_fig0.png",
     "page_number": 158,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 156 –\nfor which SAR estimation e"
+    "caption": "Figure B.24 – Directions for which SAR estimation expressions are provided",
+    "text_in_figure": "– 156 –\nIEC 62232:2025 © IEC\nFigure B.24 – Directions for which SAR estimation expressions are provided"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p159_fig0.png",
@@ -541,31 +541,31 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "– 164 –\nIEC 62232:2025 © IEC\nf\nt\nd f\nti l\ni"
+    "text_in_figure": "– 164 –\nIEC 62232:2025 © IEC"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p167_fig0.png",
     "page_number": 167,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "n due to energy loss in the form of leaked radiation.\nFigure B.27 – Radiating cable geometry"
+    "caption": "Figure B.27 – Radiating cable geometry",
+    "text_in_figure": "Figure B.27 – Radiating cable geometry"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p171_fig0.png",
     "page_number": 171,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "alysis.\nTE\nThe two-ray paths\n1r′ to\n4r′ are not shown in the figure but can be included in the model for a more accu"
+    "caption": "Figure B.28 – Synthetic model and ray tracing algorithms geometry and parameters",
+    "text_in_figure": "TE The two-ray paths 1r′ to\n4r′ are not shown in the figure but can be included in the model for a more accu\nputation.\nFigure B.28 – Synthetic model and ray tracing algorithms\ngeometry and parameters"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p173_fig0.png",
     "page_number": 173,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "assed the example validation.\nOTE Line 4 represents a mast antenna configuration, where the power density is calculated 15 m below t"
+    "caption": "Figure B.29 – Line 4 far-field positions for synthetic model and",
+    "text_in_figure": "OTE Line 4 represents a mast antenna configuration, where the power density is calculated 15 m below t\ntenna, and the antenna is tilted downwards by 15°.\nThe coordinate system origin (x = 0, y = 0, z = 0) is at the centre of the middle feed model element.\nFigure B.29 – Line 4 far-field positions for synthetic model and\nray tracing validation example"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p174_fig0.png",
@@ -581,39 +581,39 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "a) Normalized horizontal radiation pattern (dB) for θ equal to 0°\nb) Normalized vertical radiation pattern (dB) for φ equal to 0° (full blue line)\nd\nl t\n180° (d\nh d bl\nk li\n)"
+    "text_in_figure": "a) Normalized horizontal radiation pattern (dB) for θ equal to 0°"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p181_fig0.png",
     "page_number": 181,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Di\nl1\nl2\nl3\nl4\nl5\nl6\nl7\nNOTE 1 The coordinate system origin (x = 0, y = 0, z ="
+    "caption": "Figure B.31 – Generic 900 MHz BS antenna with nine dipole radiators",
+    "text_in_figure": "Dimensions\nl1\nReflector length = 2,25 m\nl2\nReflector width = 0,3 m\nl3\nLength of a dipole = 0,158 m\nl4  Separation of feed model elements = 0,02 m\nl5\nDipole thickness = 0,001 m\nl6\nSpacing between the dipole centres = 0,25 m\nl7\nSpacing between the dipoles and the reflecto\nExcitation parameters\nFeed model\nelement\nAmplitude\n(relative to\nmaximum)\nP\n1 and 9\n0,582 8\n2 and 8\n0,609 7\n3 and 7\n0,809 0\n4 and 6\n0,949 4\n5\n1,000 0\nNOTE 1 The coordinate system origin (x = 0, y = 0, z = 0) is at the centre of the middle feed model ele\nNOTE 2 The dipole array is in the centre of the reflector plate if viewed directly from the front.\nFigure B.31 – Generic 900 MHz BS antenna with nine dipole radiators"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p182_fig0.png",
     "page_number": 182,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 180 –\nIEC 62232:2025\nng the x-axis in the main beam direction; line 2 is parallel to the y-axis; line 3 is para"
+    "caption": "Figure B.32 – Line 1, 2 and 3 near-field positions for full wave and ray tracing validation",
+    "text_in_figure": "– 180 –\nIEC 62232:2025\nng the x-axis in the main beam direction; line 2 is parallel to the y-axis; line 3 is para\nto the antenna).\nate system origin (x = 0, y = 0, z = 0) is at the centre of the middle feed model eleme\nFigure B.32 – Line 1, 2 and 3 near-field positions\nfor full wave and ray tracing validation"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p183_fig0.png",
     "page_number": 183,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n181\nDi\nl1,\nl2,\nl3,\nl4,\nl5,\nl6,\nl7,\ne\n1\n2\nNOTE The slots are in the centre of the front plate."
+    "caption": "Figure B.33 – Generic 1 800 MHz BS antenna with five slot radiators",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n181\nDimensions\nl1, reflector/front plate leng\nl2, reflector width = 0,155 m\nl3, front plate width = 0,04\nl4, slot centre spacing = 0,\nl5, slot length = 0,067 m\nl6, slot width = 0,002 m\nl7,\nslot\nto\nreflector\ns\n0,007 5 m\nExcitation parame\nFeed\nmodel\nelement\nAmplitude\n(relative to\nmaximum)\n1 and 5\n0,791 7\n2 and 4\n0,878 2\n3\n1\nNOTE The slots are in the centre of the front plate.\nFigure B.33 – Generic 1 800 MHz BS antenna with five slot radiators"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p189_fig0.png",
     "page_number": 189,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Dim\nl1,\nl2,\nl3,\nl4,\nl5,\nl6,\nl7,\nl8,\nr1,\nr2,\nr3,\nLay\n1\n2\n3\nAnt\nAm\nPha"
+    "caption": "Figure B.34 – BS antenna placed in front of a multi-layered lossy cylinder",
+    "text_in_figure": "Dimensions\nl1, reflector length = 0,6 m\nl2, reflector width = 0,3 m\nl3, dipole length = 0,158 m\nl4, dipole separation = 0,25 m\nl5, antenna feed separation = 0,02 m\nl6, dipole/reflector separation = 0,04 m\nl7, lossy cylinder height = 0,7 m\nl8, dipole/cylinder separation = 0,4 m\nr1, cylinder outer layer 1 radius = 0,13\nr2, cylinder outer layer 2 radius = 0,14\nr3, cylinder outer radius = 0,15 m\nCylinder material parameters\nLayer\nεr\nσ (S m−1)\nρ (k\n1\n55,0\n0,94\n1\n2\n11,3\n0,11\n9\n3\n41,4\n0,87\n1\nAntenna excitation parameters:\nAmplitude (V) (relative) = 1 for both d\nPhase (°) (relative) = 0 for both dipole\nNOTE The dipole array is located in the centre of the reflector plate if viewed directly from the front.\nFigure B.34 – BS antenna placed in front of a multi-layered lossy cylinder"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p193_fig0.png",
@@ -628,15 +628,15 @@
     "page_number": 193,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "a) NR services\nb) GSM services\nc) FM services"
+    "caption": "Figure B.35 – Time variation over 24 h of the exposure induced by NR, GSM and FM, each normalized to the mean value",
+    "text_in_figure": "a) NR services\nb) GSM services\nc) FM services\nFigure B.35 – Time variation over 24 h of the exposure induced\nby NR, GSM and FM, each normalized to the mean value"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p198_fig0.png",
     "page_number": 198,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.36– Generic structure of a base station transmitted RF signal frame",
     "text_in_figure": "– 196 –\nIEC 62232:2025 © IEC 2025\nFigure B.36– Generic structure of a base station transmitted RF signal frame"
   },
   {
@@ -644,63 +644,63 @@
     "page_number": 205,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 203 –\nFigure B.37 – Example of setup for the direct power level measurement"
+    "caption": "Figure B.37 – Example of setup for the direct power level measurement for BS equipped with direct access conducted output ports",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 203 –\nFigure B.37 – Example of setup for the direct power level measurement\nfor BS equipped with direct access conducted output ports"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p214_fig0.png",
     "page_number": 214,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure C.1 – Example of a laboratory test setup for validation"
+    "caption": "Figure C.1 – Example of a laboratory test setup for validation of an actual power control feature intended for use with a 5G BS",
+    "text_in_figure": "Figure C.1 – Example of a laboratory test setup for validation\nof an actual power control feature intended for use with a 5G BS"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p217_fig0.png",
     "page_number": 217,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 2025\n– 215 –\nFigure C.2 – Example of a test setup for validation"
+    "caption": "Figure C.2 – Example of a test setup for validation of an actual power control feature implemented in a 5G BS",
+    "text_in_figure": "5 © IEC 2025\n– 215 –\nFigure C.2 – Example of a test setup for validation\nof an actual power control feature implemented in a 5G BS"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p221_fig0.png",
     "page_number": 221,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 219 –\nNOTE The evaluation point is 90 m from the 5G BS, in clear line of sight and the position is approximately 14°"
+    "caption": "Figure C.3 – Ground based in-situ validation setup",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 219 –\nNOTE The evaluation point is 90 m from the 5G BS, in clear line of sight and the position is approximately 14°\ndirectly below bore sight.\nFigure C.3 – Ground based in-situ validation setup"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p221_fig1.png",
     "page_number": 221,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure C.3 – Ground based in-situ validation setup\nFigure C.4 – In-situ validation measurement setup near"
+    "caption": "Figure C.4 – In-situ validation measurement setup near the general public compliance boundary in front of the 5G massive MIMO antenna (bore sight position)",
+    "text_in_figure": "Figure C.3 – Ground based in-situ validation setup\nFigure C.4 – In-situ validation measurement setup near\nthe general public compliance boundary in front of the\n5G massive MIMO antenna (bore sight position)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p222_fig0.png",
     "page_number": 222,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "threshold setting.\nFigure C.5 – Comparison between measured time-averaged EMF and"
+    "caption": "Figure C.5 – Comparison between measured time-averaged EMF and power control feature (5G counter data) for the ground-based measurements",
+    "text_in_figure": "Figure C.5 – Comparison between measured time-averaged EMF and\npower control feature (5G counter data) for the ground-based measurements"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p223_fig0.png",
     "page_number": 223,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "2025 © IEC 2025\n– 221 –\nFigure C.6 – Measured exposure adaptation in time expressed"
+    "caption": "Figure C.6 – Measured exposure adaptation in time expressed as a percentage of ICNIRP exposure limits [1], [2] for the measurements near the general public compliance boundary",
+    "text_in_figure": "32:2025 © IEC 2025\n– 221 –\nFigure C.6 – Measured exposure adaptation in time expressed\nas a percentage of ICNIRP exposure limits [1], [2] for the measurements\nnear the general public compliance boundary"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p225_fig0.png",
     "page_number": 225,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure C.7 – Overview of the measurement site",
     "text_in_figure": "2025 © IEC 2025\n– 223 –\nFigure C.7 – Overview of the measurement site"
   },
   {
@@ -708,31 +708,31 @@
     "page_number": 225,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure C.7 – Overview of the measurement site\nure C.8 – Ground view of the validation site and measurement set"
+    "caption": "Figure C.8 – Ground view of the validation site and measurement setup, located 60 m from the 5G BS, in the line of sight",
+    "text_in_figure": "Figure C.7 – Overview of the measurement site\nFigure C.8 – Ground view of the validation site and measurement setup,\nlocated 60 m from the 5G BS, in the line of sight"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p226_fig0.png",
     "page_number": 226,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 224 –\nIEC 62232:2025 © IEC 2025\nFigure C.9 – Power transmitted by the massive MIMO antenna (top trace),"
+    "caption": "Figure C.9 – Power transmitted by the massive MIMO antenna (top trace), channel power (ChP) measurements (middle trace) and transmitted resource blocks (RBs) (bottom trace)",
+    "text_in_figure": "– 224 –\nIEC 62232:2025 © IEC 2025\nFigure C.9 – Power transmitted by the massive MIMO antenna (top trace),\nchannel power (ChP) measurements (middle trace)\nand transmitted resource blocks (RBs) (bottom trace)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p227_fig0.png",
     "page_number": 227,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "levels can be adjusted from 0 % to 100 % using 5 % steps.\nFigure C.10 – Overview of the test platform"
+    "caption": "Figure C.10 – Overview of the test platform",
+    "text_in_figure": "Figure C.10 – Overview of the test platform"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p227_fig1.png",
     "page_number": 227,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure C.11 – Example of synthetic model simulation of the test area",
     "text_in_figure": "Figure C.10 – Overview of the test platform\nFigure C.11 – Example of synthetic model simulation of the test area"
   },
   {
@@ -740,7 +740,7 @@
     "page_number": 228,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure C.12 – Examples of traffic load profiles",
     "text_in_figure": "– 226 –\nIEC 62232:2025 © IEC 2025\nFigure C.12 – Examples of traffic load profiles"
   },
   {
@@ -748,96 +748,96 @@
     "page_number": 229,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "025 © IEC 2025\n– 227 –\ngure C.13 – Example of testing in different segments in the test ar"
+    "caption": "Figure C.13 – Example of testing in different segments in the test area",
+    "text_in_figure": "2:2025 © IEC 2025\n– 227 –\nFigure C.13 – Example of testing in different segments in the test area"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p229_fig1.png",
     "page_number": 229,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "tests.\nFigure C.14 – Results of the monitoring validation and baseline test in phase 1"
+    "caption": "Figure C.14 – Results of the monitoring validation and baseline test in phase 1",
+    "text_in_figure": "Figure C.14 – Results of the monitoring validation and baseline test in phase 1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p230_fig0.png",
     "page_number": 230,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "mpact of the environment is constant and below 4 dB, see 6.3.6.\nFigure C.15 – Example of power density measurements"
+    "caption": "Figure C.15 – Example of power density measurements and power density derived from counters",
+    "text_in_figure": "Figure C.15 – Example of power density measurements\nand power density derived from counters"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p230_fig1.png",
     "page_number": 230,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "exceed the configured thresholds whatever the load level generated by the UE.\nFigure C.16 – Measured power density and power density derived from counters"
+    "caption": "Figure C.16 – Measured power density and power density derived from counters",
+    "text_in_figure": "Figure C.16 – Measured power density and power density derived from counters"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p231_fig0.png",
     "page_number": 231,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Segment #1 is not exceeded while there is no control observed on Segment #2, see Figure C.17.\nFigure C.17 – Comparisons of both counters and measurements"
+    "caption": "Figure C.17 – Comparisons of both counters and measurements",
+    "text_in_figure": "Figure C.17 – Comparisons of both counters and measurements"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p232_fig0.png",
     "page_number": 232,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "e D.1. The uncertainty of the measurements is less than 30 % and the ER is well bel\nure D.1 – Measured ER as a function of distance for a BS (G = 5 dBi, f = 2 100 M"
+    "caption": "Figure D.1 – Measured ER as a function of distance for a BS (G = 5 dBi, f = 2 100 MHz) transmitting with an EIRP of 2 W (installation class E2) and 10 W (installation class E10)",
+    "text_in_figure": "Figure D.1 – Measured ER as a function of distance for a BS (G = 5 dBi, f = 2 100 MHz)\ntransmitting with an EIRP of 2 W (installation class E2) and 10 W (installation class E10)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p233_fig0.png",
     "page_number": 233,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "e accessible by the general public defined in Table 2, see 6.2.5, is conservative.\nFigure D.2 – Minimum installation height as a function"
+    "caption": "Figure D.2 – Minimum installation height as a function of transmitting power corresponding to installation class E10",
+    "text_in_figure": "Figure D.2 – Minimum installation height as a function\nof transmitting power corresponding to installation class E10"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p234_fig0.png",
     "page_number": 234,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "d localized RF exposure.\nFigure D.3 – Compliance distance in the main lobe as a function of EIRP established"
+    "caption": "Figure D.3 – Compliance distance in the main lobe as a function of EIRP established in accordance with the far-field formula corresponding to installation class E100",
+    "text_in_figure": "Figure D.3 – Compliance distance in the main lobe as a function of EIRP established\nin accordance with the far-field formula corresponding to installation class E100"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p235_fig0.png",
     "page_number": 235,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "2232:2025 © IEC 2025\n– 233 –\nFigure D.4 – Minimum installation height as a function"
+    "caption": "Figure D.4 – Minimum installation height as a function of transmitting power corresponding to installation class E100",
+    "text_in_figure": "2232:2025 © IEC 2025\n– 233 –\nFigure D.4 – Minimum installation height as a function\nof transmitting power corresponding to installation class E100"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p236_fig0.png",
     "page_number": 236,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 234 –\nIEC 62232:2025 © IEC 2025\nNOTE The band Bxx (see inset) values correspond to the 3GPP bands defined in [17] and [21]."
+    "caption": "Figure D.5 – Averaged power density at ground level for various installation configurations of equipment with 100 W EIRP (installation class E100)",
+    "text_in_figure": "– 234 –\nIEC 62232:2025 © IEC 2025\nNOTE The band Bxx (see inset) values correspond to the 3GPP bands defined in [17] and [21].\nFigure D.5 – Averaged power density at ground level for various installation\nconfigurations of equipment with 100 W EIRP (installation class E100)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p237_fig0.png",
     "page_number": 237,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "2:2025 © IEC 2025\n– 235 –\nFigure D.6 – Compliance distance in the main lobe CDm as a function"
+    "caption": "Figure D.6 – Compliance distance in the main lobe CDm as a function of EIRP established in accordance with the far-field formula corresponding to installation class E+",
+    "text_in_figure": "2:2025 © IEC 2025\n– 235 –\nFigure D.6 – Compliance distance in the main lobe CDm as a function\nof EIRP established in accordance with the far-field formula\ncorresponding to installation class E+"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p237_fig1.png",
     "page_number": 237,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "e ER of the EUT at a distance of 5 × CDm is below 0,05 assuming far-field p\nFigure D.7 – Minimum installation height hm as a function of EIRP"
+    "caption": "Figure D.7 – Minimum installation height hm as a function of EIRP corresponding to installation class E+",
+    "text_in_figure": "Figure D.7 – Minimum installation height hm as a function of EIRP\ncorresponding to installation class E+"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p238_fig0.png",
@@ -852,23 +852,23 @@
     "page_number": 238,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "for an 8 × 8 antenna array at 28 GHz (grid step of 10 cm)\na) Free space conditions\nb) Antenna installed 2,5 m above metallic\nd"
+    "caption": "Figure D.8 – Power density distribution in watts per square metre in a vertical cut plane for an 8 × 8 antenna array at 28 GHz (grid step of 10 cm)",
+    "text_in_figure": "Figure D.8 – Power density distribution in watts per square metre in a vertical cut plane\nfor an 8 × 8 antenna array at 28 GHz (grid step of 10 cm)\na) Free space conditions\nb) Antenna installed 2,5 m above metallic\nd"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p242_fig0.png",
     "page_number": 242,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "of an adjacent channel is −7,9 dB.\nFigure E.1 – Spectral occupancy for GMSK"
+    "caption": "Figure E.1 – Spectral occupancy for GMSK",
+    "text_in_figure": "Figure E.1 – Spectral occupancy for GMSK"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p243_fig0.png",
     "page_number": 243,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure E.2 – Spectral occupancy for CDMA",
     "text_in_figure": "62232:2025 © IEC 2025\n– 241 –\nFigure E.2 – Spectral occupancy for CDMA"
   },
   {
@@ -876,55 +876,55 @@
     "page_number": 246,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "rator and the WCDMA decoder.\nFigure E.3 – Channel allocation for a WCDMA signal"
+    "caption": "Figure E.3 – Channel allocation for a WCDMA signal",
+    "text_in_figure": "Figure E.3 – Channel allocation for a WCDMA signal"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p249_fig0.png",
     "page_number": 249,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "and 5 GHz bands with signal bandwidths ranging from 20 MHz to 160 MHz.\nFigure E.4 – Example of Wi-Fi frames"
+    "caption": "Figure E.4 – Example of Wi-Fi frames",
+    "text_in_figure": "Figure E.4 – Example of Wi-Fi frames"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p250_fig0.png",
     "page_number": 250,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ntegration time.\nre E.5 – Channel occupation versus the integration time for IEEE 802.11b stand"
+    "caption": "Figure E.5 – Channel occupation versus the integration time for IEEE 802.11b standard",
+    "text_in_figure": "Figure E.5 – Channel occupation versus the integration time for IEEE 802.11b standard"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p251_fig0.png",
     "page_number": 251,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": ":2025 © IEC 2025\n– 249 –\nFigure E.6 – Channel occupation versus nominal throughput rate"
+    "caption": "Figure E.6 – Channel occupation versus nominal throughput rate for IEEE 802.11b/g standards",
+    "text_in_figure": ":2025 © IEC 2025\n– 249 –\nFigure E.6 – Channel occupation versus nominal throughput rate\nfor IEEE 802.11b/g standards"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p251_fig1.png",
     "page_number": 251,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ies due to transmission duration.\nFigure E.7 – Wi-Fi spectrum trace snapshot"
+    "caption": "Figure E.7 – Wi-Fi spectrum trace snapshot",
+    "text_in_figure": "Figure E.7 – Wi-Fi spectrum trace snapshot"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p255_fig0.png",
     "page_number": 255,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 253 –\nNOTE Different time intervals are defined as multiples of a basic time unit ts = 1/30 720 000 s."
+    "caption": "Figure E.8 – Frame structure of transmission signal for LTE-FDD downlink",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 253 –\nNOTE Different time intervals are defined as multiples of a basic time unit ts = 1/30 720 000 s.\nFigure E.8 – Frame structure of transmission signal for LTE-FDD downlink"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p256_fig0.png",
     "page_number": 256,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure E.9 – Frame structure LTE-TDD type 2 (for 5 ms switch-point periodicity)",
     "text_in_figure": "– 254 –\nIEC 62232:2025 © IEC 2025\nFigure E.9 – Frame structure LTE-TDD type 2 (for 5 ms switch-point periodicity)"
   },
   {
@@ -932,7 +932,7 @@
     "page_number": 256,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure E.10 – Frame structure of transmission signal for LTE-TDD",
     "text_in_figure": "Figure E.9 – Frame structure LTE-TDD type 2 (for 5 ms switch-point periodicity)\nFigure E.10 – Frame structure of transmission signal for LTE-TDD"
   },
   {
@@ -940,7 +940,7 @@
     "page_number": 258,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure E.11 – LTE-TDD PBCH measurement example",
     "text_in_figure": "Figure E.11 – LTE-TDD PBCH measurement example"
   },
   {
@@ -948,40 +948,40 @@
     "page_number": 260,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 258 –\nIEC 62232:2025\nFigure E.12 – Example of VBW setting for LTE-FDD"
+    "caption": "Figure E.12 – Example of VBW setting for LTE-FDD and LTE-TDD to avoid underestimation",
+    "text_in_figure": "– 258 –\nIEC 62232:2025\nFigure E.12 – Example of VBW setting for LTE-FDD\nand LTE-TDD to avoid underestimation"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p261_fig0.png",
     "page_number": 261,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "span.\nFigure E.13 – Examples of received waves from LTE-FDD downlink signals"
+    "caption": "Figure E.13 – Examples of received waves from LTE-FDD downlink signals using a spectrum analyser using zero span mode",
+    "text_in_figure": "Figure E.13 – Examples of received waves from LTE-FDD downlink signals\nusing a spectrum analyser using zero span mode"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p261_fig1.png",
     "page_number": 261,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "using a spectrum analyser using zero span mode\ngure E.14 – LTE-TDD PBCH measurement example spectr"
+    "caption": "Figure E.14 – LTE-TDD PBCH measurement example spectrum analyser using zero span mode",
+    "text_in_figure": "using a spectrum analyser using zero span mode\nFigure E.14 – LTE-TDD PBCH measurement example spectrum\nanalyser using zero span mode"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p265_fig0.png",
     "page_number": 265,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "pp\nfield strength per RE.\nigure E.15 – Example of VBW setting for NR to avoid underestimatio"
+    "caption": "Figure E.15 – Example of VBW setting for NR to avoid underestimation",
+    "text_in_figure": "Figure E.15 – Example of VBW setting for NR to avoid underestimation"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p266_fig0.png",
     "page_number": 266,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 264 –\nIEC 62232:2025 © IEC 202\nigure E.16 – Examples of measurement accuracy results according to the ratio of VBW"
+    "caption": "Figure E.16 – Examples of measurement accuracy results according to the ratio of VBW and RBW for NR SCS 30 kHz and 1 MHz RBW using various SA types (A to D)",
+    "text_in_figure": "– 264 –\nIEC 62232:2025 © IEC 2025\nFigure E.16 – Examples of measurement accuracy results according to the ratio of VBW\nand RBW for NR SCS 30 kHz and 1 MHz RBW using various SA types (A to D)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p266_fig1.png",
@@ -989,30 +989,30 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "ample is given in Figure E.17.\nThe colour of the pixel depicts the RMS received power within a 1 MHz bandwidth around the"
+    "text_in_figure": "ample is given in Figure E.17."
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p267_fig0.png",
     "page_number": 267,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "get stable NR signals (e.g. mark on SSB in Figure E.18).\nFigure E.18 – Example of NR signal frame measured on SA"
+    "caption": "Figure E.18 – Example of NR signal frame measured on SA with SSB signal above PDSCH (data)",
+    "text_in_figure": "Figure E.18 – Example of NR signal frame measured on SA\nwith SSB signal above PDSCH (data)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p268_fig0.png",
     "page_number": 268,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 266 –\nIEC 62232:2025\nFigure E.19 – Example of NR signal frame measured on SA"
+    "caption": "Figure E.19 – Example of NR signal frame measured on SA with SSB signal below or equal to PDSCH (data)",
+    "text_in_figure": "– 266 –\nIEC 62232:2025\nFigure E.19 – Example of NR signal frame measured on SA\nwith SSB signal below or equal to PDSCH (data)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p268_fig1.png",
     "page_number": 268,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure E.20 – Time gating of SS burst signal",
     "text_in_figure": "Measure the peak level of the trace.\nFigure E.20 – Time gating of SS burst signal"
   },
   {
@@ -1020,23 +1020,23 @@
     "page_number": 269,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "overestimated results, therefore it is recommended to check that the marker remains at the\nSSB area.\nFigure E.21 – Representation of the channel bandwidth (CBW)"
+    "caption": "Figure E.21 – Representation of the channel bandwidth (CBW)",
+    "text_in_figure": "Figure E.21 – Representation of the channel bandwidth (CBW)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p271_fig0.png",
     "page_number": 271,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "I-RS pattern, which has the constant gain different from the traffic beam, is a spe\nctivated by the BS as a special mode.\nFigure E.22 – An example for one port CSI-RS beam design"
+    "caption": "Figure E.22 – An example for one port CSI-RS beam design",
+    "text_in_figure": "Figure E.22 – An example for one port CSI-RS beam design"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p277_fig0.png",
     "page_number": 277,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure E.23 – Plan view representation of statistical conservative model",
     "text_in_figure": "NOTE 2 The validity of this assumption is technology dependent.\nFigure E.23 – Plan view representation of statistical conservative model"
   },
   {
@@ -1044,31 +1044,31 @@
     "page_number": 285,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "g\n(\ny\ny\np\ny\nthe minimum value for F(k, PR∗∗∗, N∗∗∗). Therefore, set Nmax.\nFigure E.24 – Binomial cumulative probability function for N = 24, PR = 0,125"
+    "caption": "Figure E.24 – Binomial cumulative probability function for N = 24, PR = 0,125",
+    "text_in_figure": "Figure E.24 – Binomial cumulative probability function for N = 24, PR = 0,125"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p286_fig0.png",
     "page_number": 286,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "g\n(\ny\ny\np\nthe minimum value for F(k, PR∗∗∗, N∗∗∗). Therefore, set Nadj = 9.\nFigure E.25 – Binomial cumulative probability function for N = 18, PR = 2/7"
+    "caption": "Figure E.25 – Binomial cumulative probability function for N = 18, PR = 2/7 5) Step 5: Determine Noth From Equation (E.29):",
+    "text_in_figure": "Figure E.25 – Binomial cumulative probability function for N = 18, PR = 2/7\n5) Step 5: Determine Noth\nFrom Equation (E.29):"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p290_fig0.png",
     "page_number": 290,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 288 –\nIEC 62232:2025 © IEC 2025\nFigure E.26 – Binomial cumulative probability function for N = 100, PR = 0,125"
+    "caption": "Figure E.26 – Binomial cumulative probability function for N = 100, PR = 0,125 d) Determine Nadj This step is to determine Nmax such as in a TD-SCDMA case.",
+    "text_in_figure": "– 288 –\nIEC 62232:2025 © IEC 2025\nFigure E.26 – Binomial cumulative probability function for N = 100, PR = 0,125\nd) Determine Nadj\nThis step is to determine Nmax such as in a TD-SCDMA case."
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p290_fig1.png",
     "page_number": 290,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure E.27 – Binomial cumulative probability function for N = 82, PR = 2/7",
     "text_in_figure": "Figure E.27 – Binomial cumulative probability function for N = 82, PR = 2/7"
   },
   {
@@ -1076,24 +1076,24 @@
     "page_number": 294,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "TE For visualization purposes the curve is plotted for t > 1 s. For shorter t, the limits for brief exposure incre"
+    "caption": "Figure F.1 – Limits for brief exposure (t < 360 s), seeTable F.1, divided by the corresponding time interval t and normalized with the value obtained for t up to 360 s",
+    "text_in_figure": "TE For visualization purposes the curve is plotted for t > 1 s. For shorter t, the limits for brief exposure incre\ne corresponding value for t = 1 ms is about 18 567).\nFigure F.1 – Limits for brief exposure (t < 360 s), seeTable F.1,\ndivided by the corresponding time interval t\nand normalized with the value obtained for t up to 360 s"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p298_fig0.png",
     "page_number": 298,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 296 –\nIEC 62232:2025 © IEC\nFor FPR values equal or above FPR min compliance with the whole-body time-averaged limits (over"
+    "caption": "Figure F.2 – FPR_min as a function of the pulse duration assuming a whole-body averaging time of 30 min",
+    "text_in_figure": "– 296 –\nIEC 62232:2025 © IEC\nFor FPR values equal or above FPR_min compliance with the whole-body time-averaged limits (over\ned by ICNIRP-2020 [1] inherently ensures compliance with the limits on brief exposure ICNIRP-2020 [\nFigure F.2 – FPR_min as a function of the pulse duration\nassuming a whole-body averaging time of 30 min"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p298_fig1.png",
     "page_number": 298,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "assuming a whole-body averaging time of 30 min\nFor FPR values equal or above FPR min, compliance with the whole-body time-averaged limits (assu"
+    "caption": "Figure F.3 – FPR_min as a function of the pulse duration assuming an averaging time of 6 min",
+    "text_in_figure": "assuming a whole-body averaging time of 30 min\nFor FPR values equal or above FPR_min, compliance with the whole-body time-averaged limits (assu\nng time of 6 min rather than the 30 min specified by ICNIRP-2020 [1]) inherently ensures compliance\nn brief exposure ICNIRP-2020 [1].\nFigure F.3 – FPR_min as a function of the pulse duration\nassuming an averaging time of 6 min"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p303_fig0.png",
@@ -1109,7 +1109,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "301\nExample b. Surveyor compares"
+    "text_in_figure": "301"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p303_fig2.png",
@@ -1117,7 +1117,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "Example c. Surveyor compares"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p303_fig3.png",
@@ -1125,7 +1125,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "confident that true value is above\nor below comparator value.\nExample d. Surveyor compares"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p303_fig4.png",
@@ -1133,7 +1133,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "confident that true value is below\ncomparator value.\nc\nc\nExample e. Surveyor compares\nE"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p303_fig5.png",
@@ -1141,14 +1141,14 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "confident that true value is below\ncomparator value.\nExample f. Surveyor adds"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p304_fig0.png",
     "page_number": 304,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure G.2 – Target uncertainty scheme overview",
     "text_in_figure": "– 302 –\nIEC 62232:2025 © I\nFigure G.2 – Target uncertainty scheme overview"
   },
   {
@@ -1156,31 +1156,31 @@
     "page_number": 308,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "normally distributed.\na  To apply this in an assessment scheme, see Clause G.4, the x-axis can be expressed in dB or % depending on"
+    "caption": "Figure G.3 – Probability of the true value being above (respectively below) the evaluated value depending on the confidence level assuming a normal distribution",
+    "text_in_figure": "a  To apply this in an assessment scheme, see Clause G.4, the x-axis can be expressed in dB or % depending on\nthe selected uncertainty model and the specific evaluation.\nFigure G.3 – Probability of the true value being above (respectively below) the\nevaluated value depending on the confidence level assuming a normal distribution"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p311_fig0.png",
     "page_number": 311,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "erence to Figure G.4 as an example.\nFigure G.4 – Plot of the calibration factors for E (not E2) provided from"
+    "caption": "Figure G.4 – Plot of the calibration factors for E (not E2) provided from an example calibration report for an electric field probe",
+    "text_in_figure": "Figure G.4 – Plot of the calibration factors for E (not E2) provided from\nan example calibration report for an electric field probe"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p317_fig0.png",
     "page_number": 317,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "standing surface).\nsents an adult of average height and girth standing on a perfectly conducting ground a"
+    "caption": "Figure G.5 – Computational model used for the variational analysis of reflected RF fields from the front of a surveyor",
+    "text_in_figure": "esents an adult of average height and girth standing on a perfectly conducting ground an\nlarized plane wave propagating in direction k.\nFigure G.5 – Computational model used for the variational analysis\nof reflected RF fields from the front of a surveyor"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p323_fig0.png",
     "page_number": 323,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure G.6 – EUT positioning equipment and different positioning errors",
     "text_in_figure": "Figure G.6 – EUT positioning equipment and different positioning errors"
   },
   {
@@ -1188,31 +1188,31 @@
     "page_number": 325,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "a) Rayleigh fading"
+    "caption": "Figure G.7 – Physical model of small-scale fading variations",
+    "text_in_figure": "a) Rayleigh fading\nb) Rice fading\nFigure G.7 – Physical model of small-scale fading variations"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p325_fig1.png",
     "page_number": 325,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "b) Rice fading"
+    "caption": "Figure G.7 – Physical model of small-scale fading variations",
+    "text_in_figure": "a) Rayleigh fading\nb) Rice fading\nFigure G.7 – Physical model of small-scale fading variations"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p326_fig0.png",
     "page_number": 326,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "environments [69].\nFigure G.8 – Example of electric field strength variations"
+    "caption": "Figure G.8 – Example of electric field strength variations in line of sight of an antenna operating at 2,2 GHz",
+    "text_in_figure": "Figure G.8 – Example of electric field strength variations\nin line of sight of an antenna operating at 2,2 GHz"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p327_fig0.png",
     "page_number": 327,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure G.9 – Error at 95 % on average power estimation",
     "text_in_figure": "Figure G.9 – Error at 95 % on average power estimation"
   },
   {
@@ -1220,23 +1220,23 @@
     "page_number": 328,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "measurement points regarding the global mean value was investigated.\nean was compared with the Eglobal mean."
+    "caption": "Figure G.10 – 343 measurement points building a cube (centre) and different templates consisting of a different number of positions",
+    "text_in_figure": "Emean was compared with the Eglobal mean.\nFigure G.10 – 343 measurement points building a cube (centre)\nand different templates consisting of a different number of positions"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p329_fig0.png",
     "page_number": 329,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "mean value of the whole cube by deriving the deviation, see Equation (G\nach possible location within the cube, the mean value (Emean) was built and compared"
+    "caption": "Figure G.11 – Moving a template (Line 3) through the cube",
+    "text_in_figure": "ach possible location within the cube, the mean value (Emean) was built and compared\nEglobal mean).\nFigure G.11 – Moving a template (Line 3) through the cube"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p331_fig0.png",
     "page_number": 331,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure G.12 – Standard deviations for GSM 900, DCS 1800 and UMTS",
     "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 329 –\nFigure G.12 – Standard deviations for GSM 900, DCS 1800 and UMTS"
   },
   {
@@ -1244,7 +1244,7 @@
     "page_number": 333,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure G.13 – Simulation arrangement",
     "text_in_figure": "2232:2025 © IEC 2025\n– 331 –\nFigure G.13 – Simulation arrangement"
   },
   {
@@ -1252,16 +1252,16 @@
     "page_number": 333,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "e maximum simulated error is provided in Table G.15.\nFigure G.14 – Body influence"
+    "caption": "Figure G.14 – Body influence",
+    "text_in_figure": "Figure G.14 – Body influence"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p334_fig0.png",
     "page_number": 334,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "and 1 701 MHz to 2 170 MHz) are presented in Table G.16.\nFigure G.15 – Simulation arrangement"
+    "caption": "Figure G.15 – Simulation arrangement",
+    "text_in_figure": "Figure G.15 – Simulation arrangement"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p391_fig0.png",
@@ -1277,7 +1277,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 2 – Exemple de frontière de conformité isosurfacique",
-    "text_in_figure": "ne fonction mathématique z = f(x,y).\nFigure 2 – Exemple de frontière de conformité isosurfacique"
+    "text_in_figure": "Figure 2 – Exemple de frontière de conformité isosurfacique"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p396_fig0.png",
@@ -1316,8 +1316,8 @@
     "page_number": 397,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 5 – Exemple de frontière de conformité de forme",
-    "text_in_figure": "Figure 4 – Exemple de frontière de conformité de forme parallélépipédique rectangle\na) Vue de dessus\nb) Vue de côté\nFigure 5 – Exemple de frontière de conformité de forme"
+    "caption": "Figure 5 – Exemple de frontière de conformité de forme parallélépipédique rectangle tronquée",
+    "text_in_figure": "a) Vue de dessus\nb) Vue de côté\nFigure 5 – Exemple de frontière de conformité de forme\nparallélépipédique rectangle tronquée"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p398_fig0.png",
@@ -1325,7 +1325,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "néaire de la courbe DAS/distance de séparation (voir Figure 6).\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p401_fig0.png",
@@ -1333,7 +1333,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 7 – Exemple d'antenne MIMO massif et de faisceaux",
-    "text_in_figure": "b) Diagramme de rayonnement du fa\nau sein de l'enveloppe\na) Antenne MIMO massif\nc) Diagramme d'enveloppe 3D\ntous les faisceaux potentiel\nFigure 7 – Exemple d'antenne MIMO massif et de faisceaux"
+    "text_in_figure": "b) Diagramme de rayonnement du fa\nau sein de l'enveloppe\na) Antenne MIMO massif\nc) Diagramme d'enveloppe 3D\ntous les faisceaux potentiel\nFigure 7 – Exemple d'antenne MIMO massif et de faisceaux\net diagrammes d'enveloppe correspondants"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p401_fig1.png",
@@ -1348,16 +1348,16 @@
     "page_number": 401,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 7 – Exemple d'antenne MIMO massif et de faisceaux",
-    "text_in_figure": "b) Diagramme de rayonnement du faisceau 3D\nau sein de l'enveloppe\ntenne MIMO massif\nc) Diagramme d'enveloppe 3D avec\ntous les faisceaux potentiels\nFigure 7 – Exemple d'antenne MIMO massif et de faisceaux"
+    "caption": "Figure 7 – Exemple d'antenne MIMO massif et de faisceaux et diagrammes d'enveloppe correspondants",
+    "text_in_figure": "b) Diagramme de rayonnement du faisceau 3D\nau sein de l'enveloppe\ntenne MIMO massif\nc) Diagramme d'enveloppe 3D avec\ntous les faisceaux potentiels\nFigure 7 – Exemple d'antenne MIMO massif et de faisceaux\net diagrammes d'enveloppe correspondants"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p401_fig3.png",
     "page_number": 401,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 8 – Exemple de forme de frontière de conformité",
-    "text_in_figure": "et diagrammes d'enveloppe correspondants\na) Vue de dessus\nb) Vue de côté\nFigure 8 – Exemple de forme de frontière de conformité"
+    "caption": "Figure 8 – Exemple de forme de frontière de conformité pour les antennes de BS à orientation de faisceau",
+    "text_in_figure": "et diagrammes d'enveloppe correspondants\na) Vue de dessus\nb) Vue de côté\nFigure 8 – Exemple de forme de frontière de conformité\npour les antennes de BS à orientation de faisceau"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p401_fig4.png",
@@ -1365,7 +1365,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 8 – Exemple de forme de frontière de conformité",
-    "text_in_figure": "Vue de dessus\nb) Vue de côté\nFigure 8 – Exemple de forme de frontière de conformité"
+    "text_in_figure": "Vue de dessus\nb) Vue de côté\nFigure 8 – Exemple de forme de frontière de conformité\npour les antennes de BS à orientation de faisceau"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p402_fig0.png",
@@ -1381,7 +1381,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "Figure 10 – Logigramme du processus d'évaluation de l'installation du produit",
-    "text_in_figure": "calculs. Ce processus d'évaluation simplifiée est spécifié au 6.2.5.\nNOTE Il est possible que les règlements applicables envisagent des critères TER ou ER différents (par exemple,\n0,01 au lieu de 0,05).\nFigure 10 – Logigramme du processus d'évaluation de l'installation du produit"
+    "text_in_figure": "NOTE Il est possible que les règlements applicables envisagent des critères TER ou ER différents (par exemple,\n0,01 au lieu de 0,05).\nFigure 10 – Logigramme du processus d'évaluation de l'installation du produit"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p406_fig0.png",
@@ -1389,7 +1389,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "des mesures sont prises pour vérifier que ce seuil, après détermination et mise en œu\nn'est pas dépassé lors du fonctionnement de la BS.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p408_fig0.png",
@@ -1397,7 +1397,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "Le processus de mise en œuvre pour la conformité de l installation du produit reposant sur\nl'approche fondée sur la réelle maximale est représenté à la Figure 12.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p410_fig0.png",
@@ -1405,7 +1405,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "maximale spécifiée au 6.2.3 et au 8.4.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p412_fig0.png",
@@ -1413,7 +1413,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "p\nq\nsl\nEIRP\n2\n2\nx\nEIRP\n2\nsin(\n1,1\n2\nA\nα\n\n⋅\n+\n\nπ\n\n+\n+\n\nπ\n"
+    "text_in_figure": "sl\nEIRP\n2\n2\nx\nEIRP\n2\nsin(\n1,1\n2\nA\nα\n\n⋅\n+\n\nπ\n\n+\n+\n\nπ\n"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p412_fig1.png",
@@ -1421,7 +1421,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "q\np\nq\nsl\n200\nEIRP\n2\nx\n200\nEIRP\n2\nsin(\n1,1\nA\nf\nα\nf\n\n×\n⋅\n+\n\n⋅π\n\n×\n+\n+\n\n⋅π\n"
+    "text_in_figure": "sl\n200\nEIRP\n2\nx\n200\nEIRP\n2\nsin(\n1,1\nA\nf\nα\nf\n\n×\n⋅\n+\n\n⋅π\n\n×\n+\n+\n\n⋅π\n"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p413_fig0.png",
@@ -1437,7 +1437,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "pp q\nsl\nEIRP\n2\n65\nx\nEIRP\n2\nsin(\n1,1\n65\nA\nα\n\n⋅\n+\n\nπ\n\n+\n+\n\nπ\n"
+    "text_in_figure": "sl\nEIRP\n2\n65\nx\nEIRP\n2\nsin(\n1,1\n65\nA\nα\n\n⋅\n+\n\nπ\n\n+\n+\n\nπ\n"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p415_fig0.png",
@@ -1445,7 +1445,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "st conforme pour un accès grand public.\na) Vue de dessus"
+    "text_in_figure": "a) Vue de dessus"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p415_fig1.png",
@@ -1476,16 +1476,16 @@
     "page_number": 430,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 1 – Measurements \nFigure 1 – Mesurages",
-    "text_in_figure": "– 428 –\nIEC 62232:2025 © IEC 2025\nAnglais\nFrançais\nFigure 1 – Measurements\nFigure 1 – Mesurages"
+    "caption": "Figure 1 – Measurements Figure 1 – Mesurages RF field strength & power density Intensité du champ RF et densité de puissance Measured quantity (B.4) Grandeur mesurée (Article B.4)",
+    "text_in_figure": "– 428 –\nIEC 62232:2025 © IEC 2025\nAnglais\nFrançais\nFigure 1 – Measurements\nFigure 1 – Mesurages\nRF field strength & power density\nIntensité du champ RF et densité de puissance\nMeasured quantity (B.4)\nGrandeur mesurée (Article B.4)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p433_fig0.png",
     "page_number": 433,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "Figure 1 – Computation \nFigure 1 – Calcul",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 431 –\nAnglais\nFrançais\nFigure 1 – Computation\nFigure 1 – Calcul"
+    "caption": "Figure 1 – Computation Figure 1 – Calcul Implementation complexity Complexité de mise en œuvre Basic (B.6) De base (Article B.6)",
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 431 –\nAnglais\nFrançais\nFigure 1 – Computation\nFigure 1 – Calcul\nImplementation complexity\nComplexité de mise en œuvre\nBasic (B.6)\nDe base (Article B.6)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p435_fig0.png",
@@ -1493,39 +1493,39 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "saisonniers dans les zones touristiques, etc.\na) Vue 3D\nb) Vue de Mercator depuis l'antenne de la BS"
+    "text_in_figure": "a) Vue 3D\nb) Vue de Mercator depuis l'antenne de la BS"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p442_fig0.png",
     "page_number": 442,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "r.\nFigure A.1 – Exemple de régions du plan source-environnement"
+    "caption": "Figure A.1 – Exemple de régions du plan source-environnement à proximité d'une antenne de station de base sur un pylône",
+    "text_in_figure": "Figure A.1 – Exemple de régions du plan source-environnement\nà proximité d'une antenne de station de base sur un pylône"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p443_fig0.png",
     "page_number": 443,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ure A.2 donne un autre exemple d'installation en toiture.\ngure A.2 – Exemple de régions du plan source-environnement à proximité d'u"
+    "caption": "Figure A.2 – Exemple de régions du plan source-environnement à proximité d'une antenne en toiture avec un faisceau vertical étroit (vue en élévation, non à l'échelle)",
+    "text_in_figure": "Figure A.2 donne un autre exemple d'installation en toiture.\nFigure A.2 – Exemple de régions du plan source-environnement à proximité d'une\nantenne en toiture avec un faisceau vertical étroit (vue en élévation, non à l'échelle)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p444_fig0.png",
     "page_number": 444,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ométrie d'une configuration d'antenne.\nFigure A.3 – Géométrie d'une antenne avec la dimension linéaire la plus grande Leff"
+    "caption": "Figure A.3 – Géométrie d'une antenne avec la dimension linéaire la plus grande Leff et la dimension la plus grande aux extrémités Lend",
+    "text_in_figure": "Figure A.3 – Géométrie d'une antenne avec la dimension linéaire la plus grande Leff\net la dimension la plus grande aux extrémités Lend"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p448_fig0.png",
     "page_number": 448,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "équent à la différence de longueur entre les trajets r − x"
+    "caption": "Figure A.4 – Différence de trajet maximale pour une antenne",
+    "text_in_figure": "du réseau d'antennes\ntée du réseau d'antennes au point d'évaluation P\nFigure A.4 – Différence de trajet maximale pour une antenne\navec la dimension linéaire la plus grande L"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p456_fig0.png",
@@ -1565,7 +1565,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "pement de mesure.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p463_fig0.png",
@@ -1604,8 +1604,8 @@
     "page_number": 468,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "a valeur spatiale maximale de l'intensité de c\nis\nFra"
+    "caption": "Figure B.8 – Moyennage spatial par rapport à la hauteur du point d'intensité de champ spatiale maximale",
+    "text_in_figure": "Anglais\nFrançais\nPeak\nValeur maximale\nFigure B.8 – Moyennage spatial par rapport à la hauteur\ndu point d'intensité de champ spatiale maximale"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p481_fig0.png",
@@ -1621,14 +1621,14 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "variable par rapport à la source radioélectrique.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p486_fig0.png",
     "page_number": 486,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.11 – Présentation de la méthode de balayage de surface",
     "text_in_figure": "– 484 –\nIEC 62232:2025 © IEC 2025\nFigure B.11 – Présentation de la méthode de balayage de surface"
   },
   {
@@ -1637,7 +1637,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "de référence pour obtenir des informations de phase, un analyseur de réseau vectoriel est\nnécessaire pour générer le signal source et servir de récepteur.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p488_fig0.png",
@@ -1645,7 +1645,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "entre les mesurages adjacents doivent être respec\nLorsque a > λ, Rmin = a + λ"
+    "text_in_figure": "Lorsque a > λ, Rmin = a + λ"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p488_fig1.png",
@@ -1653,15 +1653,15 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "especter les contraintes de la Figure B.14.\nLorsque a ≤ λ, Rmin = 2 × λ"
+    "text_in_figure": "Lorsque a ≤ λ, Rmin = 2 × λ"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p489_fig0.png",
     "page_number": 489,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "2025 © IEC 2025\n487"
+    "caption": "Figure B.14 – Contrainte d'espacement angulaire maximal d'échantillonnage",
+    "text_in_figure": "2232:2025 © IEC 2025\n487\nmeas\n2\nλ\nφ\nR\nδ\n≤\n×\nmeas\n2\nλ\nθ\nR\nδ\n≤\n×\nFigure B.14 – Contrainte d'espacement angulaire maximal d'échantillonnage"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p492_fig0.png",
@@ -1685,15 +1685,15 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "Pour les mesurages du psDAS, les trois fantômes spécifiés ci-dessus peuvent être utilisés.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p509_fig0.png",
     "page_number": 509,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure B.18 – Volume de liquide de fantôme et volume de mesure utilisés pour"
+    "caption": "Figure B.18 – Volume de liquide de fantôme et volume de mesure utilisés pour les mesurages du wbDAS avec fantôme de forme parallélépipédique rectangle",
+    "text_in_figure": "Figure B.18 – Volume de liquide de fantôme et volume de mesure utilisés pour\nles mesurages du wbDAS avec fantôme de forme parallélépipédique rectangle"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p514_fig0.png",
@@ -1708,16 +1708,16 @@
     "page_number": 515,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "NOTE La formule sphérique est applicable dans la région II et la\npuisse entraîner une surestimation de la densité de puissance.\na) Vue bidimensionnelle"
+    "caption": "Figure B.20 – Vues représentant les trois zones valides pour le calcul de l'intensité de champ autour d'une antenne",
+    "text_in_figure": "a) Vue bidimensionnelle\nb) Vue tridimensionnelle\nFigure B.20 – Vues représentant les trois zones valides pour le calcul\nde l'intensité de champ autour d'une antenne"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p515_fig1.png",
     "page_number": 515,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "région III, bien que son application dans la régio\nb) Vue tridimensionnelle"
+    "caption": "Figure B.20 – Vues représentant les trois zones valides pour le calcul de l'intensité de champ autour d'une antenne",
+    "text_in_figure": "a) Vue bidimensionnelle\nb) Vue tridimensionnelle\nFigure B.20 – Vues représentant les trois zones valides pour le calcul\nde l'intensité de champ autour d'une antenne"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p517_fig0.png",
@@ -1725,7 +1725,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "est adapté à ce type d'évaluation (voir Figure B.1)."
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p520_fig0.png",
@@ -1733,15 +1733,15 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "Zo\nB\nC\na\nLes valeurs de S sont données pour référence"
+    "text_in_figure": "Zo\nB\nC"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p520_fig1.png",
     "page_number": 520,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "le faisceau vertical principal pour les antennes omni\nle Tableau B.17 et où φ = π/12 rad (voir Figure B.23\nPos\n("
+    "caption": "Figure B.23 – Résultats de référence pour les formules cylindriques",
+    "text_in_figure": "Position\nOmnidirectionnelle\nSec\nrγ\nS\nS\nS\n(m)\n(W m−2)\n(W m−2)\n(W m−2)\n4\n1,43\n2,56\n5,58\n6\n0,905\n1,48\n3,54\n8\n0,639\n0,958\n2,49\n10\n0,478\n0,665\n1,86\n12\n0,370\n0,485\n1,43\n15\n0,265\n0,325\n1,02\n20\n0,166\n0,190\n0,639\nAnglais\nFrançais\nValidation line\nLigne de validation\nFigure B.23 – Résultats de référence pour les formules cylindriques"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p521_fig0.png",
@@ -1749,7 +1749,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "mément à la Figure B.24."
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p523_fig0.png",
@@ -1772,8 +1772,8 @@
     "page_number": 531,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "énergie sous la forme de fuite de rayonnement.\nFigure B.27 – Géométrie d'un câble rayonnant"
+    "caption": "Figure B.27 – Géométrie d'un câble rayonnant",
+    "text_in_figure": "Figure B.27 – Géométrie d'un câble rayonnant"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p535_fig0.png",
@@ -1781,7 +1781,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "t être incluse dans l'analyse de l'incertitude.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p538_fig0.png",
@@ -1829,7 +1829,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "résultats de référence est inférieur à 10 %, le progiciel de\nréussi la validation."
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p555_fig0.png",
@@ -1837,7 +1837,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "validation, le progiciel de simulation et le vérificateur ont ré\nDi\nl1,\nl2,\nl3,\nl4,\nl5,\nl6,\nl7,\nl8,\nr1,\nr2,\nr3,\nCo\nPa\nAm\ndip\nPh"
+    "text_in_figure": "Di\nl1,\nl2,\nl3,\nl4,\nl5,\nl6,\nl7,\nl8,\nr1,\nr2,\nr3,\nCo\nPa\nAm\ndip\nPh"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p559_fig0.png",
@@ -1845,7 +1845,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "implique la loi d'Erlang, la commande de puissance et la transmission discontinue.\na) Services NR"
+    "text_in_figure": "a) Services NR"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p559_fig1.png",
@@ -1861,7 +1861,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "indications pour LTE-FDD et LTE-TDD, respectivement.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p573_fig0.png",
@@ -1876,32 +1876,32 @@
     "page_number": 583,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "C.3.3.2.5.\nC.1 – Exemple de montage d'essai en laboratoire pour la validatio"
+    "caption": "Figure C.1 – Exemple de montage d'essai en laboratoire pour la validation d'une fonction de commande de la puissance réelle destinée à être utilisée avec une BS 5G",
+    "text_in_figure": "Figure C.1 – Exemple de montage d'essai en laboratoire pour la validation d'une\nfonction de commande de la puissance réelle destinée à être utilisée avec une BS 5G"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p586_fig0.png",
     "page_number": 586,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 584 –\nIEC 62232\nAnglais\nFrançais"
+    "caption": "Figure C.2 – Exemple de montage d'essai pour la validation d'une fonction de",
+    "text_in_figure": "– 584 –\nIEC 62232:2025 © IEC\nAnglais\nFrançais\nase station\nStation de base 5G\nprobe\nSonde CEM\nser equipment\nÉquipement de l'utilisateur 5G\nFigure C.2 – Exemple de montage d'essai pour la validation d'une fonction de\ncommande de la puissance réelle mise en œuvre dans une BS 5G"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p590_fig0.png",
     "page_number": 590,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure C.4 ci-dessous.\nNOTE Le point d'évaluation se situe à 90 m de la BS 5G, dans une ligne de visibilité dégagée et dans une position"
+    "caption": "Figure C.3 – Montage de validation sur site au sol",
+    "text_in_figure": "NOTE Le point d'évaluation se situe à 90 m de la BS 5G, dans une ligne de visibilité dégagée et dans une position\nqui se trouve à environ 14° directement sous l'axe de visée.\nFigure C.3 – Montage de validation sur site au sol"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p590_fig1.png",
     "page_number": 590,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure C.3 – Montage de validation sur site au sol\nMontage de mesure de validation sur site à proximité de la"
+    "caption": "Figure C.4 – Montage de mesure de validation sur site à proximité de la frontière de conformité grand public devant l'antenne MIMO massif 5G (position de l'axe de visée)",
+    "text_in_figure": "Figure C.3 – Montage de validation sur site au sol\nFigure C.4 – Montage de mesure de validation sur site à proximité de la frontière de\nconformité grand public devant l'antenne MIMO massif 5G (position de l'axe de visée)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p592_fig0.png",
@@ -1924,16 +1924,16 @@
     "page_number": 595,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Anglais\nFrançais"
+    "caption": "Figure C.7 – Vue d'ensemble du site de mesure",
+    "text_in_figure": "Anglais\nFrançais\nion\nStation de base 5G\nt point\nPoint de mesure\nFigure C.7 – Vue d'ensemble du site de mesure"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p595_fig1.png",
     "page_number": 595,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure C.7 – Vue d'ensemble du site de mesure\nC.8 – Vue depuis le sol du site de validation et du montage de m"
+    "caption": "Figure C.8 – Vue depuis le sol du site de validation et du montage de mesure, situé à 60 m de la BS 5G, dans la ligne de visibilité",
+    "text_in_figure": "Figure C.7 – Vue d'ensemble du site de mesure\nFigure C.8 – Vue depuis le sol du site de validation et du montage de mesure,\nsitué à 60 m de la BS 5G, dans la ligne de visibilité"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p596_fig0.png",
@@ -1941,7 +1941,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "puissance, la ChP mesurée pendant l'essai c) est égale à la ChP mesurée dans l'essai a).\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p598_fig0.png",
@@ -1956,7 +1956,7 @@
     "page_number": 598,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure C.10 – Vue d'ensemble de la plateforme d'essai",
     "text_in_figure": "Figure C.10 – Vue d'ensemble de la plateforme d'essai\nAnglais\nFrançais"
   },
   {
@@ -1981,7 +1981,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "pendant les essais.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p602_fig0.png",
@@ -1997,7 +1997,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "soit le niveau de charge généré par l'UE.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p603_fig0.png",
@@ -2005,39 +2005,39 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "sur le segment 2 (voir Figure C.17).\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p605_fig0.png",
     "page_number": 605,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "62232:2025 © IEC 2025\n– 603 –\nAnglais\nFrançais"
+    "caption": "Figure D.1 – ER mesuré en fonction de la distance pour une BS (G = 5 dBi, f = 2 100 MHz) dont la PIRE d'émission est égale à 2 W (classe d'installation E2) et 10 W (classe d'installation E10)",
+    "text_in_figure": "62232:2025 © IEC 2025\n– 603 –\nAnglais\nFrançais\nP\nPIRE\nFigure D.1 – ER mesuré en fonction de la distance pour une BS (G = 5 dBi,\nf = 2 100 MHz) dont la PIRE d'émission est égale à 2 W (classe d'installation E2)\net 10 W (classe d'installation E10)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p606_fig0.png",
     "page_number": 606,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 604 –\nIEC 62232:2025 © IEC\nAnglais\nFrançais"
+    "caption": "Figure D.2 – Hauteur minimale d'installation en fonction de la puissance d'émission",
+    "text_in_figure": "– 604 –\nIEC 62232:2025 © IEC 202\nAnglais\nFrançais\nnstallation height\nHauteur d'installation\nower (conducted)\nPuissance (conduite)\nFigure D.2 – Hauteur minimale d'installation en fonction de la puissance d'émission\ncorrespondant à la classe d'installation E10"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p607_fig0.png",
     "page_number": 607,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "C 62232:2025 © IEC 2025\n– 605 –\nAnglais\nFrançais"
+    "caption": "Figure D.3 – Distance de conformité dans le lobe principal en fonction de la PIRE",
+    "text_in_figure": "C 62232:2025 © IEC 2025\n– 605 –\nAnglais\nFrançais\nain lobe compliance distance\nDistance de conformité dans le lobe principal\nRP\nPIRE\nFigure D.3 – Distance de conformité dans le lobe principal en fonction de la PIRE\nétablie conformément à la formule en champ lointain"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p608_fig0.png",
     "page_number": 608,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 606 –\nIEC 62232:2025 © IEC\nAnglais\nFrançais"
+    "caption": "Figure D.4 – Hauteur minimale d'installation en fonction de la puissance d'émission",
+    "text_in_figure": "– 606 –\nIEC 62232:2025 © IEC 202\nAnglais\nFrançais\nnstallation height\nHauteur d'installation\nower (conducted)\nPuissance (conduite)\nFigure D.4 – Hauteur minimale d'installation en fonction de la puissance d'émission\ncorrespondant à la classe d'installation E100"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p609_fig0.png",
@@ -2045,7 +2045,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 607 –\nNOTE Les valeurs \"bande Bxx\" (voir encart) correspondent aux bandes 3GPP définies dans [17] et [21]."
+    "text_in_figure": "IEC 62232:2025 © IEC 2025\n– 607 –"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p610_fig0.png",
@@ -2060,8 +2060,8 @@
     "page_number": 610,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "t pour hypothèse la propagation de champ lointain.\nAnglais\nFrançais"
+    "caption": "Figure D.7 – Hauteur minimale d'installation hm en fonction de la PIRE",
+    "text_in_figure": "Anglais\nFrançais\nPIRE\nIMO\nMIMO massif\nFigure D.7 – Hauteur minimale d'installation hm en fonction de la PIRE\ncorrespondant à la classe d'installation E+"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p611_fig0.png",
@@ -2069,7 +2069,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "du sol.\na) Conditions d'espace libre\nb) Antenne installée 2,5 m au-dessus\nd\nl\nét lli"
+    "text_in_figure": "a) Conditions d'espace libre\nb) Antenne installée 2,5 m au-dessus\nd\nl\nét lli"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p612_fig0.png",
@@ -2093,7 +2093,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "E Tous ces résultats dépendent de la forme du filtre de largeur de bande de résolution utilisé.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p622_fig0.png",
@@ -2101,7 +2101,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "téresse à la fois au générateur et au décodeur AMRCLB.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p626_fig0.png",
@@ -2109,7 +2109,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "comprises entre 20 MHz et 160 MHz.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p627_fig0.png",
@@ -2149,7 +2149,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "cellules.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p635_fig0.png",
@@ -2181,7 +2181,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "analyseur de spectre en mode bande de fréquences égale à zéro.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p642_fig0.png",
@@ -2204,8 +2204,8 @@
     "page_number": 647,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "gure E.15 – Exemple de réglage de la VBW pour NR afin d'éviter toute sous-estimatio\nAnglais\nFrançais"
+    "caption": "Figure E.16 – Exemples de résultats d'exactitude de mesure selon le rapport de la VBW sur la RBW pour SCS NR 30 kHz et RBW 1 MHz à l'aide de différents types de SA (A à D)",
+    "text_in_figure": "Anglais\nFrançais\nRef.\nRéf.\nFigure E.16 – Exemples de résultats d'exactitude de mesure selon le rapport de la VBW\nsur la RBW pour SCS NR 30 kHz et RBW 1 MHz à l'aide de différents types de SA (A à D)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p648_fig0.png",
@@ -2309,15 +2309,15 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "2232:2025 © IEC 2025\n– 683 –\nPour des valeurs de FPR supérieures ou égales à FPR min, la conformité aux limites moyennées"
+    "text_in_figure": "2232:2025 © IEC 2025\n– 683 –"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p685_fig1.png",
     "page_number": 685,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "une durée de moyennage réputée du corps entier de 30 min\nPour des valeurs de FPR supérieures ou égales à FPR min, la conformité aux limites moyennées"
+    "caption": "Figure F.2 – FPR_min en fonction de la durée d'impulsion avec une durée de moyennage réputée du corps entier de 30 min",
+    "text_in_figure": "Figure F.2 – FPR_min en fonction de la durée d'impulsion avec\nune durée de moyennage réputée du corps entier de 30 min"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p690_fig0.png",
@@ -2325,7 +2325,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "Exemple a. Le vérificateur utilise"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p690_fig1.png",
@@ -2333,7 +2333,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "688\nExemple b. Le vérificateur"
+    "text_in_figure": "688"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p690_fig2.png",
@@ -2341,7 +2341,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "IEC 62232:2025 © IEC 2025\nExemple c. Le vérificateur"
+    "text_in_figure": "IEC 62232:2025 © IEC 2025"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p690_fig3.png",
@@ -2349,7 +2349,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "inférieure à la valeur du\ncomparateur.\nExemple d. Le vérificateur"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p690_fig4.png",
@@ -2357,7 +2357,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "valeur vraie est inférieure à la\nvaleur du comparateur.\nl\nv\nExemple e. Le vérificateur\nE"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p690_fig5.png",
@@ -2365,7 +2365,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "la valeur vraie est inférieure à la\nvaleur du comparateur.\nExemple f. Le vérificateur ajoute"
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p691_fig0.png",
@@ -2373,7 +2373,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "norme générique IEC 62311 décrit un autre système d'appréciation fondé sur l'incertitude cible\nd'incertitude linéaire.\nAnglais\nFrançais"
+    "text_in_figure": "Anglais\nFrançais"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p697_fig0.png",
@@ -2388,24 +2388,24 @@
     "page_number": 700,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "scénarios, en référence à la Figure G.4 prise comme exemple.\nAnglais\nFrançais"
+    "caption": "Figure G.4 – Tracé des facteurs d'étalonnage pour E (non E2) tiré d'un",
+    "text_in_figure": "Anglais\nFrançais\nbration factor\nFacteur d'étalonnage\nquency\nFréquence\nFigure G.4 – Tracé des facteurs d'étalonnage pour E (non E2) tiré d'un\nexemple de rapport d'étalonnage d'une sonde de champ électrique"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p707_fig0.png",
     "page_number": 707,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "2025 © IEC 2025\n– 705 –\nsente un adulte de taille et de stature moyennes debout sur un sol parfaitement conduc"
+    "caption": "Figure G.5 – Modélisation informatique utilisée pour l'analyse des variations de champs RF réfléchis par l'avant du corps d'un vérificateur",
+    "text_in_figure": "2232:2025 © IEC 2025\n– 705 –\nReprésente un adulte de taille et de stature moyennes debout sur un sol parfaitement conducteur et e\nnde plane à polarisation verticale avec propagation dans la direction k.\nFigure G.5 – Modélisation informatique utilisée pour l'analyse des variations\nde champs RF réfléchis par l'avant du corps d'un vérificateur"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p714_fig0.png",
     "page_number": 714,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 712 –\nIEC 62232:2025 © IEC\nFigure G.6 – Dispositif de positionnement de l'EUT"
+    "caption": "Figure G.6 – Dispositif de positionnement de l'EUT et erreurs de positionnement différentes",
+    "text_in_figure": "– 712 –\nIEC 62232:2025 © IEC\nFigure G.6 – Dispositif de positionnement de l'EUT\net erreurs de positionnement différentes"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p716_fig0.png",
@@ -2413,7 +2413,7 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "Rice, représentés à la Fig\nÉvanouissement de Raylei"
+    "text_in_figure": "Évanouissement de Raylei"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p716_fig1.png",
@@ -2421,15 +2421,15 @@
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "G.7, en sont un exemple.\nb) Évanouissement de Rice"
+    "text_in_figure": "b) Évanouissement de Rice"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p717_fig0.png",
     "page_number": 717,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "25 © IEC 2025\n– 715 –\nAnglais\nFrançais"
+    "caption": "Figure G.8 – Exemple de variations de champ électrique dans",
+    "text_in_figure": "25 © IEC 2025\n– 715 –\nAnglais\nFrançais\nrength variation\nVariation de champ électrique\ns\nDistance en mètres\nFigure G.8 – Exemple de variations de champ électrique dans\nla ligne de visibilité d'une antenne fonctionnant à 2 2 GHz"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p718_fig0.png",
@@ -2444,8 +2444,8 @@
     "page_number": 720,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– 718 –\nIEC 62232:2025\neur de Emean a été comparée à la valeur de Eglobal mean."
+    "caption": "Figure G.10 – 343 points de mesure constituant un cube (centre) et différents modèles comprenant un nombre de positions différent",
+    "text_in_figure": "– 718 –\nIEC 62232:2025 ©\nleur de Emean a été comparée à la valeur de Eglobal mean.\nFigure G.10 – 343 points de mesure constituant un cube (centre) et\ndifférents modèles comprenant un nombre de positions différent"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p721_fig0.png",
@@ -2468,16 +2468,16 @@
     "page_number": 725,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "équences: 1 MHz à 2,2 GHz, 20 points de fréquence.\nAnglais\nFrançais"
+    "caption": "Figure G.13 – Disposition de simulation",
+    "text_in_figure": "équences: 1 MHz à 2,2 GHz, 20 points de fréquence.\nAnglais\nFrançais\nd probe\nSonde de champ électrique\nent plane wave\nOnde plane incidente\nFigure G.13 – Disposition de simulation"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p726_fig0.png",
     "page_number": 726,
     "source": "iec62232{ed4.0}b.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "G.14 et l'erreur maximale simulée est fournie dans le Tableau G.15.\nAnglais\nFrançais"
+    "caption": "Figure G.14 – Influence du corps",
+    "text_in_figure": "Anglais\nFrançais\nChamp électrique\ncy\nFréquence\nFigure G.14 – Influence du corps"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\iec62232{ed4.0}b_p727_fig0.png",
@@ -2509,7 +2509,7 @@
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
     "caption": "Figure 1 – Figurative illustration of exposure zones",
-    "text_in_figure": "he general public, and workers in the course of their normal activ\nFigure 1 – Figurative illustration of exposure zones"
+    "text_in_figure": "Figure 1 – Figurative illustration of exposure zones"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.52_pub_2024-08-13_p20_fig0.png",
@@ -2532,15 +2532,15 @@
     "page_number": 25,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "– A rectangular area of size a × b in front of the antenna.\nFigure B.1 – Illustration of the accessibility category 1"
+    "caption": "Figure B.1 – Illustration of the accessibility category 1",
+    "text_in_figure": "Figure B.1 – Illustration of the accessibility category 1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.52_pub_2024-08-13_p26_fig0.png",
     "page_number": 26,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.2 – Illustration of the accessibility category 2",
     "text_in_figure": "Figure B.2 – Illustration of the accessibility category 2"
   },
   {
@@ -2548,7 +2548,7 @@
     "page_number": 26,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.3 – Illustration of the accessibility category 3",
     "text_in_figure": "Figure B.2 – Illustration of the accessibility category 2\nFigure B.3 – Illustration of the accessibility category 3"
   },
   {
@@ -2556,7 +2556,7 @@
     "page_number": 27,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.4 – Illustration of the accessibility category 4, circular exclusion area",
     "text_in_figure": "Figure B.4 – Illustration of the accessibility category 4, circular exclusion area"
   },
   {
@@ -2564,23 +2564,23 @@
     "page_number": 27,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure B.4 – Illustration of the accessibility category 4, circular exclusion area\nFigure B.5 – Illustration of the accessibility category 4, rectangular exclusion area"
+    "caption": "Figure B.5 – Illustration of the accessibility category 4, rectangular exclusion area",
+    "text_in_figure": "Figure B.5 – Illustration of the accessibility category 4, rectangular exclusion area"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.52_pub_2024-08-13_p28_fig0.png",
     "page_number": 28,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "To convert:\n.\nre B.6 – Vertical pattern for a half-wave dipole in vertical polariz\n]\n[\n10\nsl\nsl\nA ="
+    "caption": "Figure B.6 – Vertical pattern for a half-wave dipole in vertical polarization",
+    "text_in_figure": "mum. To convert:\n.\nFigure B.6 – Vertical pattern for a half-wave dipole in vertical polarization\n]\n[\n10\nsl\nsl\nA ="
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.52_pub_2024-08-13_p29_fig0.png",
     "page_number": 29,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure B.7 – Illustration of terms relating to antenna patterns",
     "text_in_figure": "Figure B.7 – Illustration of terms relating to antenna patterns"
   },
   {
@@ -2588,32 +2588,32 @@
     "page_number": 31,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "1 – Sample configuration for calculating exposure at gr"
+    "caption": "Figure II.1 – Sample configuration for calculating exposure at ground level",
+    "text_in_figure": "Figure II.1 – Sample configuration for calculating exposure at ground level"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.52_pub_2024-08-13_p32_fig0.png",
     "page_number": 32,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ee different heights.\nFigure II.2 – Power density at the ground level vs distance from the tower"
+    "caption": "Figure II.2 – Power density at the ground level vs distance from the tower calculated for the example in Figure II.1",
+    "text_in_figure": "Figure II.2 – Power density at the ground level vs distance from the tower\ncalculated for the example in Figure II.1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.52_pub_2024-08-13_p32_fig1.png",
     "page_number": 32,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "I.3 – Sample configuration for calculating exposure at an adjacent b"
+    "caption": "Figure II.3 – Sample configuration for calculating exposure at an adjacent building",
+    "text_in_figure": "Figure II.3 – Sample configuration for calculating exposure at an adjacent building"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.52_pub_2024-08-13_p33_fig0.png",
     "page_number": 33,
     "source": "K.52_pub_2024-08-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ee different relative heights Dh = (h – h2).\nFigure II.4 − Power density at the ground level vs distance from the tower"
+    "caption": "Figure II.4 − Power density at the ground level vs distance from the tower calculated for the example in Figure II.3",
+    "text_in_figure": "Figure II.4 − Power density at the ground level vs distance from the tower\ncalculated for the example in Figure II.3"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p1_fig0.png",
@@ -2636,8 +2636,8 @@
     "page_number": 25,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "Figure 6-1 – Block diagram of the tests to be performed for the assessment of SAR",
-    "text_in_figure": "Figure 6-1 – Block diagram of the tests to be performed for the assessment of SAR"
+    "caption": "Figure 6-1 – Block diagram of the tests to be performed for the assessment of SAR of a wireless communication device*",
+    "text_in_figure": "Figure 6-1 – Block diagram of the tests to be performed for the assessment of SAR\nof a wireless communication device*"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p26_fig0.png",
@@ -2652,24 +2652,24 @@
     "page_number": 26,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "Figure 6-2 – a) Cheek position and b) tilt position of the wireless communication device used",
-    "text_in_figure": "a)\nb)\nFigure 6-2 – a) Cheek position and b) tilt position of the wireless communication device used"
+    "caption": "Figure 6-2 – a) Cheek position and b) tilt position of the wireless communication device used next to the ear on the left side of SAM phantom",
+    "text_in_figure": "a)\nb)\nFigure 6-2 – a) Cheek position and b) tilt position of the wireless communication device used\nnext to the ear on the left side of SAM phantom"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p26_fig2.png",
     "page_number": 26,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "Figure 6-3 – A SAR measurement system where phantom, robot with calibrated probe,",
-    "text_in_figure": "next to the ear on the left side of SAM phantom\nFigure 6-3 – A SAR measurement system where phantom, robot with calibrated probe,"
+    "caption": "Figure 6-3 – A SAR measurement system where phantom, robot with calibrated probe, and a post-processing unit is shown",
+    "text_in_figure": "next to the ear on the left side of SAM phantom\nFigure 6-3 – A SAR measurement system where phantom, robot with calibrated probe,\nand a post-processing unit is shown"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p28_fig0.png",
     "page_number": 28,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "Figure 6-4 – Flat phantom for SAR measurement of wireless communication",
-    "text_in_figure": "Figure 6-4 – Flat phantom for SAR measurement of wireless communication"
+    "caption": "Figure 6-4 – Flat phantom for SAR measurement of wireless communication devices used in close proximity of the torso",
+    "text_in_figure": "Figure 6-4 – Flat phantom for SAR measurement of wireless communication\ndevices used in close proximity of the torso"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p31_fig0.png",
@@ -2677,7 +2677,7 @@
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
     "caption": "Figure 7-1 – A big city with an FM broadcasting station located downtown",
-    "text_in_figure": "is unknown.\nNOTE – The distant building is a place with potentially higher exposure levels.\nFigure 7-1 – A big city with an FM broadcasting station located downtown"
+    "text_in_figure": "NOTE – The distant building is a place with potentially higher exposure levels.\nFigure 7-1 – A big city with an FM broadcasting station located downtown"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p32_fig0.png",
@@ -2685,7 +2685,7 @@
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
     "caption": "Figure 7-2a – Averaged value",
-    "text_in_figure": "n comparison with the day-long variation (about 3 dB) and week-long variation (up to 1\nFigure 7-2a – Averaged value"
+    "text_in_figure": "Figure 7-2a – Averaged value"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p33_fig0.png",
@@ -2701,71 +2701,71 @@
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
     "caption": "Figure 7-3 – Example of the results of frequency-selective measurement",
-    "text_in_figure": "presented for each frequency band).\nFigure 7-3 – Example of the results of frequency-selective measurement"
+    "text_in_figure": "Figure 7-3 – Example of the results of frequency-selective measurement"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p49_fig0.png",
     "page_number": 49,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "= 2.2 ≈sqrt (5).\nFigure I.1 – ICNIRP (2020) Table 5, power density for occupational versus"
+    "caption": "Figure I.1 – ICNIRP (2020) Table 5, power density for occupational versus general public exposures 30 MHz – 300 GHz",
+    "text_in_figure": "Figure I.1 – ICNIRP (2020) Table 5, power density for occupational versus\ngeneral public exposures 30 MHz – 300 GHz"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p52_fig0.png",
     "page_number": 52,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure I.2 – EMFs and power density in unrestricted environments"
+    "caption": "Figure I.2 – EMFs and power density in unrestricted environments (Figure 3 of [b-IEEE C95.1])",
+    "text_in_figure": "Figure I.2 – EMFs and power density in unrestricted environments\n(Figure 3 of [b-IEEE C95.1])"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p53_fig0.png",
     "page_number": 53,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ermitted in restricted environments.\nFigure I.3 – EMFs and power density in restricted environments"
+    "caption": "Figure I.3 – EMFs and power density in restricted environments (Figure 4 of [b-IEEE C95.1])*",
+    "text_in_figure": "Figure I.3 – EMFs and power density in restricted environments\n(Figure 4 of [b-IEEE C95.1])*"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p55_fig0.png",
     "page_number": 55,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "n.\nFigure II.1 – Standard deviation as a function of measurement time"
+    "caption": "Figure II.1 – Standard deviation as a function of measurement time",
+    "text_in_figure": "Figure II.1 – Standard deviation as a function of measurement time"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p57_fig0.png",
     "page_number": 57,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure II.2 – Standard deviation for different averaging times"
+    "caption": "Figure II.2 – Standard deviation for different averaging times compared with that of 360 s",
+    "text_in_figure": "Figure II.2 – Standard deviation for different averaging times\ncompared with that of 360 s"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p57_fig1.png",
     "page_number": 57,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure II 3\nBase station"
+    "caption": "Figure II.3 – Base station Figure II.4 – Field nose (left) and",
+    "text_in_figure": "Figure II.3 – Base station\nFigure II.4 – Field nose (left) and\nSRM 3000 (right)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p57_fig2.png",
     "page_number": 57,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure II 4\nField nose (left) and"
+    "caption": "Figure II.3 – Base station Figure II.4 – Field nose (left) and SRM-3000 (right)",
+    "text_in_figure": "Figure II.3 – Base station\nFigure II.4 – Field nose (left) and\nSRM-3000 (right)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p58_fig0.png",
     "page_number": 58,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "to 18 dB is shown.\nK.91(1\n3.00\n2.50\n2.00\n1.50\n1.00\n0.50\n0.00\n10 s\n20 s\n30 s\n40 s\n50 s\nmin\nmin\nmin\nmin\nmin\nmin\n1h\nday"
+    "caption": "Figure II.8 shows the scatter plot of a 1 week measurement with the SRM-3000. A larger variation (max-min) up to 18 dB is shown.",
+    "text_in_figure": "Figure II.8 shows the scatter plot of a 1 week measurement with the SRM-3000. A larger variation\n(max-min) up to 18 dB is shown.\nK.91(12)_FII.5\n3.00\n2.50\n2.00\n1.50\n1.00\n0.50\n0.00\n10 s\n20 s\n30 s\n40 s\n50 s\nmin\nmin\nmin\nmin\nmin\nmin\n1h\nday\n[dB]"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p59_fig0.png",
@@ -2780,31 +2780,31 @@
     "page_number": 59,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "igure II.6 – Standard deviation as a function of measurement time over 1 week\nK.91(12)_FII.7\n3.00\n2.00\n1.00\n–1.00\n0.00\n–3.00\n–2.00\n1 week\n7th day\n6th day\n5th day\n4th day\n3rd day\n2nd day\n1st day\nField nose normalized average E-field [dB]\n10 s\n20 s\n30 s\n40 s\n50 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h"
+    "caption": "Figure II.7 – Time-averaged E-fields normalized to the value of the 6 min measurement time",
+    "text_in_figure": "Figure II.6 – Standard deviation as a function of measurement time over 1 week\nK.91(12)_FII.7\n3.00\n2.00\n1.00\n–1.00\n0.00\n–3.00\n–2.00\n1 week\n7th day\n6th day\n5th day\n4th day\n3rd day\n2nd day\n1st day\nField nose normalized average E-field [dB]\nSRM3000 normalized average E-field [dB]\n[dB]\n10 s\n20 s\n30 s\n40 s\n50 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h\nFigure II.7 – Time-averaged E-fields normalized to the value of the 6 min measurement time"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p60_fig0.png",
     "page_number": 60,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "NOTE – Red line represents the averaged value."
+    "caption": "Figure II.8 – Measured E-field strength over 1 week with the SRM-3000",
+    "text_in_figure": "NOTE – Red line represents the averaged value.\nFigure II.8 – Measured E-field strength over 1 week with the SRM-3000"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p61_fig0.png",
     "page_number": 61,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "eflections.\nigure II.9 – Narda probe fixed on a wooden stan"
+    "caption": "Figure II.9 – Narda probe fixed on a wooden stand",
+    "text_in_figure": "Figure II.9 – Narda probe fixed on a wooden stand"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p61_fig1.png",
     "page_number": 61,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure II.10 – BS1",
     "text_in_figure": "Figure II.10 – BS1"
   },
   {
@@ -2812,111 +2812,111 @@
     "page_number": 61,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "g\nK.91(1\n2\n1.6\n1.2\n0.8\n0.4\n0\n30\n50\n100\n200\n300\nRBW [dB]"
+    "caption": "Figure II.11 – Standard deviation as a function of RBW for BS1 and BS2",
+    "text_in_figure": "g\nK.91(1\n2\n1.6\n1.2\n0.8\n0.4\n0\n30\n50\n100\n200\n300\nBS 1\nBS 2\nRBW [dB]\nFigure II.11 – Standard deviation as a function of RBW for BS1 and BS2"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p62_fig0.png",
     "page_number": 62,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "K.91(12)\n1\n0.5\n0\n–0.5\n–1\n–2\n–1.5\n30\n50\n100\n200\n300\nRBW [dB]"
+    "caption": "Figure II.12 – Average E-fields normalized to the value of the 200 kHz RBW",
+    "text_in_figure": "K.91(12)_FII.12\n1\n0.5\n0\n–0.5\n–1\n–2\n–1.5\n30\n50\n100\n200\n300\nBS 1\nBS 2\nNormalized average E-field [dB]\nRBW [dB]\nFigure II.12 – Average E-fields normalized to the value of the 200 kHz RBW"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p62_fig1.png",
     "page_number": 62,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ations (max–min) are 0.9 and 1.9 dB for BS1 and BS2, respectively.\nK.91(12)_\n5\n6\n4\n3\n2\n1\n0\n12 s\n24 s\n36 s\n48 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h"
+    "caption": "Figure II.13 – Standard deviation as a function of measurement time for BS1 and BS2",
+    "text_in_figure": "K.91(12)_FII.13\n5\n6\n4\n3\n2\n1\n0\nBS 1\nBS 2\nSD [dB]\nMeasurement time\n12 s\n24 s\n36 s\n48 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h\nFigure II.13 – Standard deviation as a function of measurement time for BS1 and BS2"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p63_fig0.png",
     "page_number": 63,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "K.91(12)_\n0.6\n0.4\n0.2\n–0.2\n0\n–0.6\n–0.4\n12 s\n24 s\n36 s\n48 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h"
+    "caption": "Figure II.14 – Time-averaged E-fields of BS1 normalized to the value of the 6 min measurement time",
+    "text_in_figure": "K.91(12)_F\n0.6\n0.4\n0.2\n–0.2\n0\n–0.6\n–0.4\n12 s\n24 s\n36 s\n48 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h\nFigure II.14 – Time-averaged E-fields of BS1 normalized to the value\nof the 6 min measurement time"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p63_fig1.png",
     "page_number": 63,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "of the 6 min measurement time\nK.91(12)_\n1.5\n2\n1\n0.5\n–1\n–0.5\n0\n–2\n–1.5\n12 s\n24 s\n36 s\n48 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h"
+    "caption": "Figure II.15 – Time-averaged E-fields of BS2 normalized to the value of the 6 min measurement time",
+    "text_in_figure": "of the 6 min measurement time\nK.91(12)_FII.15\n1.5\n2\n1\n0.5\n–1\n–0.5\n0\n–2\n–1.5\nnormalized average E-field [dB]\n12 s\n24 s\n36 s\n48 s\n1 min\n2 min\n3 min\n4 min\n5 min\n6 min\n1h\nFigure II.15 – Time-averaged E-fields of BS2 normalized to the value\nof the 6 min measurement time"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p64_fig0.png",
     "page_number": 64,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "at the measured time.\nFigure II.16 – Fluctuation of relative standard deviation of a WCDMA base station E-field"
+    "caption": "Figure II.16 – Fluctuation of relative standard deviation of a WCDMA base station E-field",
+    "text_in_figure": "Figure II.16 – Fluctuation of relative standard deviation of a WCDMA base station E-field"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p65_fig0.png",
     "page_number": 65,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "eraged field values recorded at each classification, respectively.\nFigure III.1 – Exposure levels at a selection of densely populated areas"
+    "caption": "Figure III.1 – Exposure levels at a selection of densely populated areas",
+    "text_in_figure": "Figure III.1 – Exposure levels at a selection of densely populated areas"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p66_fig0.png",
     "page_number": 66,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "the positions (48 out of 50; 96%) had no more than 0.1% of the limit (exposure ratio: 0.001).\nNOTE – Field levels are depicted as a fraction of the exposure limits."
+    "caption": "Figure III.2 – Cumulative numbers of positions at a selection of densely populated areas",
+    "text_in_figure": "NOTE – Field levels are depicted as a fraction of the exposure limits.\nFigure III.2 – Cumulative numbers of positions at a selection of densely populated areas"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p67_fig0.png",
     "page_number": 67,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "o: Wireless broadband Internet.\nK.91(12)_FIII.3\nWiBro\nTV (V\nTV (V\nTV (U\nTRS (l\nTRS (h\nS-DM\nPCS\nLBS\nIMT-2\nFM\nCellul\nWirele\n00%\n90%\n80%\n70%\n60%\n50%\n40%\n30%\n20%\n10%\n0%\nRural\nUrban\nSuburbs"
+    "caption": "Figure III.3 – Possession rate for various services by population density",
+    "text_in_figure": "K.91(12)_FIII.3\nWiBro\nTV (VHF, T-\nTV (VHF)\nTV (UHF, D-\nTRS (low)\nTRS (high)\nS-DMB\nPCS\nLBS\nIMT-2000\nFM\nCellular\nWireless dat\n00%\n90%\n80%\n70%\n60%\n50%\n40%\n30%\n20%\n10%\n0%\nRural\nUrban\nSuburbs\nFigure III.3 – Possession rate for various services by population density"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p69_fig0.png",
     "page_number": 69,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "s started and displayed graphically.\nFigure IV.1 – Welcome screen of the Watt guard software"
+    "caption": "Figure IV.1 – Welcome screen of the Watt guard software",
+    "text_in_figure": "Figure IV.1 – Welcome screen of the Watt guard software"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p70_fig0.png",
     "page_number": 70,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure V.1 – Main user interface"
+    "caption": "Figure V.1 – Main user interface – Step 1: Type A uncertainty calculation Sometimes the probability distribution of an influence quantity can be determined by a simple repeated measure, n independent observations xk will be obtained under the same conditions of RF field measurement. For convenience, the experimental SD of the mean is sometimes called a type A standard uncertainty.",
+    "text_in_figure": "Figure V.1 – Main user interface\n–\nStep 1: Type A uncertainty calculation\nSometimes the probability distribution of an influence quantity can be determined by a simple\nrepeated measure, n independent observations xk will be obtained under the same conditions of RF\nfield measurement. For convenience, the experimental SD of the mean\nis sometimes called a\ntype A standard uncertainty.\n( )\nS x"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p71_fig0.png",
     "page_number": 71,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure V.2 – Type A uncertainty"
+    "caption": "Figure V.2 – Type A uncertainty NOTE – If the measurement at each point appears only one time, type A uncertainty equals 0. – Step 2: Type B uncertainty calculation Type B evaluation is based on the following information: data associated with authoritative published quantity values; data associated with the quantity values of certified reference materials; data obtained from a calibration certificate about drift; data obtained from the accuracy class of a verified measuring instrument; or data obtained from limits deduced through personal experience.",
+    "text_in_figure": "Figure V.2 – Type A uncertainty\nNOTE – If the measurement at each point appears only one time, type A uncertainty equals 0.\n–\nStep 2: Type B uncertainty calculation\nType B evaluation is based on the following information: data associated with authoritative published\nquantity values; data associated with the quantity values of certified reference materials; data obtained\nfrom a calibration certificate about drift; data obtained from the accuracy class of a verified measuring\ninstrument; or data obtained from limits deduced through personal experience."
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p71_fig1.png",
     "page_number": 71,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "3)\ncalculate type B uncertainty.\n(a) System default\n(b) Input data"
+    "caption": "Figure V.3 – Type B uncertainty",
+    "text_in_figure": "(a) System default\n(b) Input data\nFigure V.3 – Type B uncertainty"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p72_fig0.png",
     "page_number": 72,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure V.4 – Expanded uncertainty",
     "text_in_figure": "Figure V.4 – Expanded uncertainty"
   },
   {
@@ -2924,63 +2924,63 @@
     "page_number": 73,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "(a) Input data"
+    "caption": "Figure V.5 – Type A uncertainty, example 1",
+    "text_in_figure": "(a) Input data\n(b) Type A u\nFigure V.5 – Type A uncertainty, example 1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p73_fig1.png",
     "page_number": 73,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "(b) Type A uncertainty results"
+    "caption": "Figure V.5 – Type A uncertainty, example 1",
+    "text_in_figure": "t data\n(b) Type A uncertainty results\nFigure V.5 – Type A uncertainty, example 1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p73_fig2.png",
     "page_number": 73,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "is shown, which is 1.568 dB.\n(a) Input data"
+    "caption": "Figure V.6 – Type B uncertainty, example 1",
+    "text_in_figure": "(a) Input data\n(b) Type B un\nFigure V.6 – Type B uncertainty, example 1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p73_fig3.png",
     "page_number": 73,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "(b) Type B uncertainty results"
+    "caption": "Figure V.6 – Type B uncertainty, example 1",
+    "text_in_figure": "data\n(b) Type B uncertainty results\nFigure V.6 – Type B uncertainty, example 1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p74_fig0.png",
     "page_number": 74,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "values is 3.073 dB and the result with a linear scale i\nFigure V.7 – Expanded uncertainty, example 1"
+    "caption": "Figure V.7 – Expanded uncertainty, example 1",
+    "text_in_figure": "Figure V.7 – Expanded uncertainty, example 1"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p74_fig1.png",
     "page_number": 74,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "uncertainty calculation in this example with linear scal\n(a) Input data"
+    "caption": "Figure V.8 – Type B uncertainty, example 2",
+    "text_in_figure": "(a) Input data\n(b) Type B un\nFigure V.8 – Type B uncertainty, example 2"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p74_fig2.png",
     "page_number": 74,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ear scale, see Figure V.8.\n(b) Type B uncertainty results"
+    "caption": "Figure V.8 – Type B uncertainty, example 2",
+    "text_in_figure": "data\n(b) Type B uncertainty results\nFigure V.8 – Type B uncertainty, example 2"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p75_fig0.png",
     "page_number": 75,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure V.9 – Expanded uncertainty, example 2",
     "text_in_figure": "Figure V.9 – Expanded uncertainty, example 2"
   },
   {
@@ -2988,15 +2988,15 @@
     "page_number": 76,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "and the RF switch box, and calculates the received level, S(fi), and Stotal.\nFigure VI.1 – Measured frequency spectrum"
+    "caption": "Figure VI.1 – Measured frequency spectrum",
+    "text_in_figure": "Figure VI.1 – Measured frequency spectrum"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p77_fig0.png",
     "page_number": 77,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure VI.2 – Measurement system",
     "text_in_figure": "Figure VI.2 – Measurement system"
   },
   {
@@ -3004,15 +3004,15 @@
     "page_number": 78,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "gure VI.3 – Measurement configuration inside an anechoic chamb"
+    "caption": "Figure VI.3 – Measurement configuration inside an anechoic chamber",
+    "text_in_figure": "Figure VI.3 – Measurement configuration inside an anechoic chamber"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p79_fig0.png",
     "page_number": 79,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure VI.4 – Height pattern of the measured E-fields at 800 MHz band",
     "text_in_figure": "Figure VI.4 – Height pattern of the measured E-fields at 800 MHz band"
   },
   {
@@ -3020,8 +3020,8 @@
     "page_number": 80,
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "general block diagram and detailed information, see [IEC 62232].\nFigure VII.1 – Block diagram of the exposure assessment procedure"
+    "caption": "Figure VII.1 – Block diagram of the exposure assessment procedure",
+    "text_in_figure": "Figure VII.1 – Block diagram of the exposure assessment procedure"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p81_fig0.png",
@@ -3029,7 +3029,7 @@
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "osure ratio due to them. Figure VIII.1 shows its main screen.\nMF exposure\" has three icons that allow the user to access the most common operations (add base station, add\night) The lateral menu is highlighted. It allows the user to access all the functions of the app."
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p82_fig0.png",
@@ -3037,7 +3037,7 @@
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "ded, a BS icon is shown on the map. If the user taps on it, the BS properties are shown.\nTE – (Left) the possibilities of adding a base station; centre) add base station screen; (right) base station shown on the map and\normation."
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p82_fig1.png",
@@ -3045,7 +3045,7 @@
     "source": "K.91_pub_2024-01-13.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "al exposure rate (TER) at that location.\nbilities to add a probe; (Right) Probe shown on the map and its information."
+    "text_in_figure": ""
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K.91_pub_2024-01-13_p83_fig0.png",
@@ -3076,39 +3076,39 @@
     "page_number": 35,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure D.8 shows the HRPs of two GSM panels.\nFigure D.8 – HRPs of GSM 900 panels – main beam width 65° and"
+    "caption": "Figure D.8 – HRPs of GSM 900 panels – main beam width 65° and 90°",
+    "text_in_figure": "Figure D.8 shows the HRPs of two GSM panels.\nFigure D.8 – HRPs of GSM 900 panels – main beam width 65° and 90°"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p38_fig0.png",
     "page_number": 38,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "some terms used in the EMF-estimator.\nure I.1 – Explanation of some terms used in the EMF-estima"
+    "caption": "Figure I.1 – Explanation of some terms used in the EMF-estimator",
+    "text_in_figure": "lains some terms used in the EMF-estimator.\nFigure I.1 – Explanation of some terms used in the EMF-estimator"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p39_fig0.png",
     "page_number": 39,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "project (see the main toolbar).\nFigure I.2 – Main screen of the EMF-estimator with \"Radiating sources\" tab opened"
+    "caption": "Figure I.2 – Main screen of the EMF-estimator with \"Radiating sources\" tab opened",
+    "text_in_figure": "Figure I.2 – Main screen of the EMF-estimator with \"Radiating sources\" tab opened"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p40_fig0.png",
     "page_number": 40,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure I.3 – Screen of the EMF-estimator with \"Antenna"
+    "caption": "Figure I.3 – Screen of the EMF-estimator with \"Antenna orientation and calculations\" tab opened",
+    "text_in_figure": "Figure I.3 – Screen of the EMF-estimator with \"Antenna\norientation and calculations\" tab opened"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p40_fig1.png",
     "page_number": 40,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure I.4 – Screen of the EMF-estimator with \"Source – XXX\" tab opened",
     "text_in_figure": "orientation and calculations\" tab opened\nFigure I.4 – Screen of the EMF-estimator with \"Source – XXX\" tab opened"
   },
   {
@@ -3116,15 +3116,15 @@
     "page_number": 41,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure I.5 – Screen of the EMF-estimator – the results of the cumulative"
+    "caption": "Figure I.5 – Screen of the EMF-estimator – the results of the cumulative exposure calculations",
+    "text_in_figure": "Figure I.5 – Screen of the EMF-estimator – the results of the cumulative\nexposure calculations"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p45_fig0.png",
     "page_number": 45,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
+    "caption": "Figure II.1a – HRP and VRP for a typical GSM 900 transmitting panel (Kathrein 730 370)",
     "text_in_figure": "Figure II.1a – HRP and VRP for a typical GSM 900 transmitting panel (Kathrein 730 370)"
   },
   {
@@ -3132,40 +3132,40 @@
     "page_number": 46,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "e II.1b – HRP and VRP, an example of (8x8) 32Tx32Rx AAS antenna, 45° polariz"
+    "caption": "Figure II.1b – HRP and VRP, an example of (8x8) 32Tx32Rx AAS antenna, 45° polarization [b-ITU-T K.Sup.16]",
+    "text_in_figure": "Figure II.1b – HRP and VRP, an example of (8x8) 32Tx32Rx AAS antenna, 45° polarization\n[b-ITU-T K.Sup.16]"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p48_fig0.png",
     "page_number": 48,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Figure II.2 – HRP and VRP for a typical UHF TV high power"
+    "caption": "Figure II.2 – HRP and VRP for a typical UHF TV high power transmitting antenna (16 bays)",
+    "text_in_figure": "Figure II.2 – HRP and VRP for a typical UHF TV high power\ntransmitting antenna (16 bays)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p49_fig0.png",
     "page_number": 49,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "Attenuation of 2 dB has been taken.\nFigure II.3 – HRP and VRP for a high power FM transmitting antenna"
+    "caption": "Figure II.3 – HRP and VRP for a high power FM transmitting antenna (8 bays, 3 faces, 2-dipol panels in vertical polarization)",
+    "text_in_figure": "Attenuation of 2 dB has been taken.\nFigure II.3 – HRP and VRP for a high power FM transmitting antenna\n(8 bays, 3 faces, 2-dipol panels in vertical polarization)"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p50_fig0.png",
     "page_number": 50,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "** When DCC system is employed, an additional coeffici\nFigure II.4 – HRP and VRP for a 0.25m"
+    "caption": "Figure II.4 – HRP and VRP for a 0.25 monopole AM transmitting antenna",
+    "text_in_figure": "Figure II.4 – HRP and VRP for a 0.25 monopole AM transmitting antenna"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\K_70__12_2020__p50_fig1.png",
     "page_number": 50,
     "source": "K_70__12_2020_.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "coefficient given by the manufacturer should be used."
+    "caption": "Figure II.4 – HRP and VRP for a 0.25 monopole AM transmitting antenna",
+    "text_in_figure": "Figure II.4 – HRP and VRP for a 0.25 monopole AM transmitting antenna"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p1_fig0.png",
@@ -3180,8 +3180,8 @@
     "page_number": 13,
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
-    "caption": "Figure 6-1 – Flowchart describing the measurement procedure",
-    "text_in_figure": "Figure 6-1 – Flowchart describing the measurement procedure"
+    "caption": "Figure 6-1 – Flowchart describing the measurement procedure specified in this Recommendation (derived from [IEC 62232])",
+    "text_in_figure": "Figure 6-1 – Flowchart describing the measurement procedure\nspecified in this Recommendation (derived from [IEC 62232])"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p14_fig0.png",
@@ -3189,31 +3189,31 @@
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
     "caption": "Figure 6-2 – Example of implementation of compliance based on actual max EIRP",
-    "text_in_figure": "EIRP (100th percentile) and other lower percentiles (95th or 99th)\nFigure 6-2 – Example of implementation of compliance based on actual max EIRP"
+    "text_in_figure": "Figure 6-2 – Example of implementation of compliance based on actual max EIRP"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p15_fig0.png",
     "page_number": 15,
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
-    "caption": "Figure 6-3 – Flow chart for product installation compliance based on the actual maximum",
-    "text_in_figure": "Figure 6-3 – Flow chart for product installation compliance based on the actual maximum"
+    "caption": "Figure 6-3 – Flow chart for product installation compliance based on the actual maximum transmitted power or EIRP threshold(s) (from [IEC 62232])",
+    "text_in_figure": "Figure 6-3 – Flow chart for product installation compliance based on the actual maximum\ntransmitted power or EIRP threshold(s) (from [IEC 62232])"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p19_fig0.png",
     "page_number": 19,
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
-    "caption": "Figure 8-1 – Dm as a function of the EIRP",
-    "text_in_figure": "Figure 8-1 – Dm as a function of the EIRP"
+    "caption": "Figure 8-1 – Dm as a function of the EIRP obtained from equations 8-1 to 8-3",
+    "text_in_figure": "Figure 8-1 – Dm as a function of the EIRP\nobtained from equations 8-1 to 8-3"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p19_fig1.png",
     "page_number": 19,
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
-    "caption": "Figure 8-2 – Hm as a function of the EIRP obtained from equations 8-1 to 8-3 based on a \nconservative choice of antenna parameters: π/12 half-power beamwidth (bw), π/12 antenna \ndowntilt (α, electrical and mechanical) and side lobe suppression (Asl) of 0.05. Hm will decrease",
-    "text_in_figure": "obtained from equations 8-1 to 8-3\nFigure 8-2 – Hm as a function of the EIRP obtained from equations 8-1 to 8-3 based on a\nconservative choice of antenna parameters: π/12 half-power beamwidth (bw), π/12 antenna\ndowntilt (α, electrical and mechanical) and side lobe suppression (Asl) of 0.05. Hm will decrease"
+    "caption": "Figure 8-2 – Hm as a function of the EIRP obtained from equations 8-1 to 8-3 based on a conservative choice of antenna parameters: π/12 half-power beamwidth (bw), π/12 antenna downtilt (α, electrical and mechanical) and side lobe suppression (Asl) of 0.05. Hm will decrease by decreasing bw, α and the side lobe suppression",
+    "text_in_figure": "obtained from equations 8-1 to 8-3\nFigure 8-2 – Hm as a function of the EIRP obtained from equations 8-1 to 8-3 based on a\nconservative choice of antenna parameters: π/12 half-power beamwidth (bw), π/12 antenna\ndowntilt (α, electrical and mechanical) and side lobe suppression (Asl) of 0.05. Hm will decrease\nby decreasing bw, α and the side lobe suppression"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p20_fig0.png",
@@ -3221,23 +3221,23 @@
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
     "caption": "",
-    "text_in_figure": "[\n],\n0 000 MHz and 300 00\nA\nα\n\n\n+\n\n\n\n+\n+\n\n\n\nsl\nEIRP\n2\n65\nx\nEIRP\n2\nsin(\n1,1\n65\ns in equation 8-3."
+    "text_in_figure": "A\nα\n\n\n+\n\n\n\n+\n+\n\n\n\nsl\nEIRP\n2\n65\nx\nEIRP\n2\nsin(\n1,1\n65\ns in equation 8-3."
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p21_fig0.png",
     "page_number": 21,
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
-    "caption": "Figure 9-1 – a) Top-view of the square-shaped assessment domain boundary",
-    "text_in_figure": "ments are needed.\nFigure 9-1 – a) Top-view of the square-shaped assessment domain boundary"
+    "caption": "Figure 9-1 – a) Top-view of the square-shaped assessment domain boundary (ADB) with side length LADB The ADB is oriented according to the antenna direction b) Side-view of the ADB determined according to clause 9",
+    "text_in_figure": "Figure 9-1 – a) Top-view of the square-shaped assessment domain boundary\n(ADB) with side length LADB\nThe ADB is oriented according to the antenna direction\nb) Side-view of the ADB determined according to clause 9"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p22_fig0.png",
     "page_number": 22,
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
-    "caption": "Figure 9-2 – Side length of the assessment domain boundary as a function of the EIRP for",
-    "text_in_figure": "Figure 9-2 – Side length of the assessment domain boundary as a function of the EIRP for"
+    "caption": "Figure 9-2 – Side length of the assessment domain boundary as a function of the EIRP for some frequencies, estimated using equation 9-112",
+    "text_in_figure": "Figure 9-2 – Side length of the assessment domain boundary as a function of the EIRP for\nsome frequencies, estimated using equation 9-112"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p24_fig0.png",
@@ -3245,15 +3245,15 @@
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
     "caption": "Figure 10-1 – Location of measurement points",
-    "text_in_figure": "surements is less than 0.05.\nFigure 10-1 – Location of measurement points"
+    "text_in_figure": "Figure 10-1 – Location of measurement points"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.100-202408-I!!PDF-E_p33_fig0.png",
     "page_number": 33,
     "source": "T-REC-K.100-202408-I!!PDF-E.pdf",
     "type": "figure",
-    "caption": "",
-    "text_in_figure": "ments in the DI (see clause 9) to locate the point(s) of maximum exp\nFigure III.1 – Geometry set-up for a line-of-sight scenario"
+    "caption": "Figure III.1 – Geometry set-up for a line-of-sight scenario",
+    "text_in_figure": "Figure III.1 – Geometry set-up for a line-of-sight scenario"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.61-202510-P!!PDF-E_p1_fig0.png",
@@ -3268,8 +3268,8 @@
     "page_number": 14,
     "source": "T-REC-K.61-202510-P!!PDF-E.pdf",
     "type": "figure",
-    "caption": "Figure 1 – Field regions around an EM source (the antenna maximum dimension D",
-    "text_in_figure": "Figure 1 – Field regions around an EM source (the antenna maximum dimension D"
+    "caption": "Figure 1 – Field regions around an EM source (the antenna maximum dimension D is supposed to be large compared with the wavelength )",
+    "text_in_figure": "Figure 1 – Field regions around an EM source (the antenna maximum dimension D\nis supposed to be large compared with the wavelength )"
   },
   {
     "figure_path": "C:\\Users\\amalj\\OneDrive\\Bureau\\MultiDocRAG\\outputs\\figures\\T-REC-K.61-202510-P!!PDF-E_p15_fig0.png",

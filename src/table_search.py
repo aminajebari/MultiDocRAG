@@ -2,18 +2,15 @@
 src/table_search.py
 =====================
 Équivalent de figure_search.py, mais pour les TABLEAUX.
-
-CORRECTIF : même correction que figure_search.py — suppression de la marge
-relative entre le 1er et le 2e résultat, qui rejetait à tort de bonnes
-réponses sur un corpus contenant de nombreux tableaux similaires (359
-tableaux dans le corpus actuel). On garde uniquement le seuil absolu.
+Utilise maintenant src/ollama_utils.safe_chat.
 """
 
 from pathlib import Path
 
-from config import FIGURE_MATCH_THRESHOLD
+from config import FIGURE_MATCH_THRESHOLD, LLM_MODEL_NAME, LLM_TEMPERATURE
 from src.retrieval import dense_search_filtered
 from src.query_rewrite import rewrite_query
+from src.ollama_utils import safe_chat, OllamaUnavailableError
 
 NO_ANSWER = "Je n'ai pas de réponse."
 
@@ -23,10 +20,22 @@ TABLE_EXPLAIN_PROMPT = """Voici un tableau extrait d'un document technique/norma
 
 Question de l'utilisateur : {question}
 
-Explique ce tableau de façon claire pour un technicien qui doit l'utiliser sur le terrain :
-structure du tableau, signification des colonnes/lignes, valeurs clés pertinentes à la question.
-Réponds UNIQUEMENT à partir des valeurs présentes dans ce tableau. Si l'information demandée n'y
-figure pas, réponds exactement : "{no_answer}"
+Réponds D'ABORD et STRICTEMENT à cette question précise, en te basant uniquement sur les
+valeurs présentes dans ce tableau. N'explique la structure complète du tableau (colonnes,
+lignes, contexte général) que si c'est nécessaire pour répondre à la question posée — pas
+systématiquement. Une question ciblée mérite une réponse ciblée.
+
+N'utilise JAMAIS de notation LaTeX (pas de backslash, \\text{{...}}, accolades {{}}) —
+texte simple et lisible uniquement.
+
+Règle de langue : réponds TOUJOURS dans la même langue que la question de
+l'utilisateur (question en anglais -> réponse en anglais ; question en
+français -> réponse en français), même si le tableau ci-dessus est dans une
+autre langue.
+
+Si l'information demandée n'y figure pas, dis-le simplement dans la langue de la
+question (l'équivalent de « {no_answer} » en français, ou "I don't have an answer."
+en anglais) — ne réponds JAMAIS en français si la question était posée en anglais.
 """
 
 
@@ -50,10 +59,7 @@ def find_matching_table(description: str, top_k: int = 3) -> dict | None:
 
 
 def generate_table_answer(match: dict, question: str) -> dict:
-    """
-    Construit la réponse finale (explication du tableau) à partir d'un tableau
-    déjà trouvé (voir find_matching_table) et d'une question déjà nettoyée.
-    """
+    """Construit la réponse finale (explication du tableau) à partir d'un tableau déjà trouvé."""
     prompt = TABLE_EXPLAIN_PROMPT.format(
         source=match["source"],
         page=match["page_number"],
@@ -62,14 +68,14 @@ def generate_table_answer(match: dict, question: str) -> dict:
         no_answer=NO_ANSWER,
     )
 
-    from ollama import chat
-    from config import LLM_MODEL_NAME, LLM_TEMPERATURE
-    response = chat(
-        model=LLM_MODEL_NAME,
-        messages=[{"role": "user", "content": prompt}],
-        options={"temperature": LLM_TEMPERATURE},
-    )
-    answer = response["message"]["content"].strip()
+    try:
+        answer = safe_chat(
+            model=LLM_MODEL_NAME,
+            messages=[{"role": "user", "content": prompt}],
+            options={"temperature": LLM_TEMPERATURE},
+        )
+    except OllamaUnavailableError as e:
+        answer = str(e)
 
     return {
         "found": True,
@@ -82,10 +88,7 @@ def generate_table_answer(match: dict, question: str) -> dict:
 
 
 def answer_question_about_table_structured(user_message: str) -> dict:
-    """
-    Retourne un dictionnaire structuré, utilisé par l'interface de chat pour
-    afficher le tableau et son explication.
-    """
+    """Retourne un dictionnaire structuré, utilisé par l'interface de chat."""
     corrected_message = rewrite_query(user_message)
     match = find_matching_table(corrected_message)
 

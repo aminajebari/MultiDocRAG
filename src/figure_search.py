@@ -1,18 +1,7 @@
 """
 src/figure_search.py
 ======================
-Permet de poser une question sur une figure SANS la désigner explicitement,
-en la décrivant simplement en langage naturel.
-
-CORRECTIF (important) : la version précédente exigeait que le meilleur score
-dépasse le 2e résultat d'au moins 30% ("marge relative"), en plus du seuil
-absolu. Sur un petit corpus (~11 figures), c'était un bon filtre. Mais sur un
-corpus de 342 figures contenant plusieurs diagrammes très similaires (ex :
-plusieurs diagrammes de rayonnement d'antenne), le 2e résultat est souvent
-presque aussi proche que le 1er même quand celui-ci est le bon — la marge
-relative rejetait alors à tort des réponses correctes (score 0,696 rejeté
-car le 2e était à 0,598, alors que 0,696 était bien la bonne figure).
-On garde donc uniquement le seuil absolu, qui reste un filtre suffisant.
+Permet de poser une question sur une figure sans la désigner explicitement.
 """
 
 import sys
@@ -32,7 +21,25 @@ STRICT_ANALYSIS_PROMPT_TEMPLATE = """Tu analyses UNE figure technique extraite d
 Règle stricte : base ta réponse UNIQUEMENT sur ce qui est visible dans cette courbe/figure
 et sur le texte réel fourni ci-dessous. N'invente JAMAIS de valeur numérique, d'unité ou
 d'étiquette qui n'y figure pas explicitement. Si l'information demandée n'apparaît pas
-clairement, réponds exactement : "{no_answer}"
+clairement, dis-le simplement dans la langue de la question (l'équivalent de « {no_answer} »
+en français, ou "I don't have an answer." en anglais) — ne réponds JAMAIS en français si
+la question était posée en anglais.
+
+Règle de format : n'utilise JAMAIS de notation LaTeX ou de code mathématique brut
+(pas de backslash, pas de \\text{{...}}, \\frac{{...}}, accolades {{}}). Écris les
+variables et formules en texte simple et lisible (ex: "L effectif" ou "L_eff", "bêta"
+ou "β" — jamais "\\beta" ou "\\text{{eff}}").
+
+Règle de langue : réponds TOUJOURS dans la même langue que la question de
+l'utilisateur (question en anglais -> réponse en anglais ; question en
+français -> réponse en français), même si la légende d'origine ou le texte
+extrait ci-dessous sont dans une autre langue.
+
+Règle de pertinence : réponds D'ABORD et STRICTEMENT à la question posée. N'ajoute
+des détails supplémentaires (tendance générale, comparaison, contexte normatif...)
+que s'ils sont directement utiles pour répondre à CETTE question précise — pas
+systématiquement. Une question ciblée mérite une réponse ciblée, pas une analyse
+exhaustive de toute la figure.
 
 Légende d'origine du document pour cette figure : « {caption} »
 
@@ -43,18 +50,16 @@ Texte RÉEL extrait du document dans la zone de cette figure (garanti exact) :
 
 Question de l'utilisateur : {question}
 
-Fournis une analyse détaillée (tendance, valeurs clés, comparaison entre courbes si plusieurs
-sont présentes) mais reste strictement fidèle aux valeurs ci-dessus et à ce qui est visible
-dans l'image. N'invente aucun chiffre qui ne soit pas dans le texte réel fourni.
+Réponds à cette question précise, en restant fidèle aux valeurs ci-dessus et à ce qui
+est visible dans l'image. N'invente aucun chiffre absent du texte réel fourni.
 """
 
 
 def find_matching_figure(description: str, top_k: int = 3) -> dict | None:
     """
     Cherche, parmi les légendes de figures indexées, celle qui correspond le
-    mieux à `description`. Retourne les métadonnées de la figure (avec son
-    score de correspondance) ou None si le meilleur score ne dépasse pas le
-    seuil absolu de confiance (FIGURE_MATCH_THRESHOLD).
+    mieux à `description`. Retourne None si le meilleur score ne dépasse pas
+    le seuil absolu de confiance (FIGURE_MATCH_THRESHOLD).
     """
     hits = dense_search_filtered(description, chunk_type="figure_caption", top_k=top_k)
 
@@ -80,10 +85,7 @@ def find_matching_figure(description: str, top_k: int = 3) -> dict | None:
 
 
 def generate_figure_answer(match: dict, question: str) -> dict:
-    """
-    Construit la réponse finale (analyse + image) à partir d'une figure déjà
-    trouvée (voir find_matching_figure) et d'une question déjà nettoyée.
-    """
+    """Construit la réponse finale (analyse + image) à partir d'une figure déjà trouvée."""
     prompt = STRICT_ANALYSIS_PROMPT_TEMPLATE.format(
         no_answer=NO_ANSWER,
         caption=match["caption"] or "(aucune légende d'origine trouvée)",
@@ -116,10 +118,7 @@ def answer_question_about_figure(user_message: str) -> str:
 
 
 def answer_question_about_figure_structured(user_message: str) -> dict:
-    """
-    Comme answer_question_about_figure, mais retourne un dictionnaire structuré
-    — utilisé par l'interface de chat pour afficher l'image séparément du texte.
-    """
+    """Comme answer_question_about_figure, mais retourne un dictionnaire structuré."""
     corrected_message = rewrite_query(user_message)
     match = find_matching_figure(corrected_message)
 

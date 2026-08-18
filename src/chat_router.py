@@ -36,7 +36,9 @@ from src.meta_handling import (
 _VISUAL_INTENT_PATTERN = re.compile(
     r"\b("
     r"montre|montrer|voir|afficher|affiche|image|figure|sch[ée]ma|courbe|"
-    r"diagramme?|tableau|graphique|photo|dessin|illustration|plan"
+    r"diagramme?|tableau|graphique|photo|dessin|illustration|plan|"
+    r"show|see|picture|pictures|display|drawing|diagram|chart|plot|graph|curve|"
+    r"view|look"
     r")\b",
     re.IGNORECASE,
 )
@@ -45,6 +47,13 @@ _STOPWORDS = {
     "je", "veux", "voir", "voulez", "montre", "montrer", "moi", "la", "le", "les",
     "l'", "de", "du", "des", "un", "une", "ce", "cette", "ne", "pas", "donne",
     "l", "image", "figure", "photo", "svp", "please", "the", "show", "me",
+    # Équivalents anglais des mots-outils/génériques ci-dessus (une demande de
+    # suivi vague comme "I want to see the picture and its explanation" ne
+    # contient aucun mot DESCRIPTIF du sujet — sans ces mots, elle est comptée
+    # à tort comme une question précise et perd le contexte du message précédent).
+    "want", "wanna", "would", "like", "see", "picture", "pictures", "explanation",
+    "explain", "display", "again", "also", "a", "an", "of", "to", "with", "for",
+    "and", "it", "its", "this", "that", "give",
 }
 
 
