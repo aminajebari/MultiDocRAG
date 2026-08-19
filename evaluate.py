@@ -19,6 +19,7 @@ Usage :
 """
 
 import json
+import time
 from pathlib import Path
 
 from datasets import Dataset
@@ -112,10 +113,21 @@ def run_evaluation():
         return
 
     records = {"question": [], "answer": [], "contexts": [], "ground_truth": []}
+    latencies_s = []  # temps de réponse de bout en bout (retrieval + génération), en secondes
+    latencies_by_type = {}
 
     for item in ready_items:
-        print(f"[{item.get('type', 'text')}] {item['question'][:70]}...")
+        q_type = item.get("type", "text")
+        print(f"[{q_type}] {item['question'][:70]}...")
+
+        start = time.time()
         answer, contexts = answer_and_get_context(item)
+        elapsed = time.time() - start
+
+        latencies_s.append(elapsed)
+        latencies_by_type.setdefault(q_type, []).append(elapsed)
+        print(f"   -> {elapsed:.1f}s")
+
         records["question"].append(item["question"])
         records["answer"].append(answer)
         records["contexts"].append(contexts if contexts else [""])
@@ -147,10 +159,26 @@ def run_evaluation():
     print("\n=== Résultats RAGAS ===")
     print(scores)
 
+    avg_latency = sum(latencies_s) / len(latencies_s)
+    print("\n=== Latence (temps de réponse de bout en bout) ===")
+    print(f"Moyenne globale : {avg_latency:.1f}s sur {len(latencies_s)} question(s)")
+    latency_summary = {"overall_avg_s": avg_latency, "overall_count": len(latencies_s), "by_type": {}}
+    for q_type, values in latencies_by_type.items():
+        type_avg = sum(values) / len(values)
+        print(f"  - {q_type} : {type_avg:.1f}s (n={len(values)})")
+        latency_summary["by_type"][q_type] = {"avg_s": type_avg, "count": len(values)}
+
+    records_with_latency = scores.to_pandas().to_dict(orient="records")
+    for record, elapsed in zip(records_with_latency, latencies_s):
+        record["latency_s"] = round(elapsed, 2)
+
     output_path = BASE_DIR / "outputs" / "evaluation_results.json"
     with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(scores.to_pandas().to_dict(orient="records"), f, indent=2, ensure_ascii=False)
-    print(f"\nRésultats détaillés sauvegardés dans {output_path}")
+        json.dump(
+            {"per_question": records_with_latency, "latency_summary": latency_summary},
+            f, indent=2, ensure_ascii=False,
+        )
+    print(f"\nRésultats détaillés (métriques RAGAS + latence) sauvegardés dans {output_path}")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ Utilise maintenant src/ollama_utils.safe_chat.
 
 from pathlib import Path
 
-from config import FIGURE_MATCH_THRESHOLD, LLM_MODEL_NAME, LLM_TEMPERATURE
+from config import FIGURE_MATCH_THRESHOLD, LLM_MODEL_NAME, LLM_TEMPERATURE, LLM_NUM_PREDICT
 from src.retrieval import dense_search_filtered
 from src.query_rewrite import rewrite_query
 from src.ollama_utils import safe_chat, OllamaUnavailableError
@@ -39,15 +39,16 @@ en anglais) — ne réponds JAMAIS en français si la question était posée en 
 """
 
 
-def find_matching_table(description: str, top_k: int = 3) -> dict | None:
-    """Cherche, parmi les tableaux indexés, celui qui correspond le mieux à `description`."""
+def find_matching_table(description: str, top_k: int = 3, threshold: float | None = None) -> dict | None:
+    """Cherche, parmi les tableaux indexés, celui qui correspond le mieux à `description`.
+    `threshold` personnalise le seuil de confiance (voir chat_router.py)."""
     hits = dense_search_filtered(description, chunk_type="table", top_k=top_k)
 
     if not hits:
         return None
 
     best = hits[0]
-    if best["dense_score"] < FIGURE_MATCH_THRESHOLD:
+    if best["dense_score"] < (threshold if threshold is not None else FIGURE_MATCH_THRESHOLD):
         return None
 
     return {
@@ -72,7 +73,7 @@ def generate_table_answer(match: dict, question: str) -> dict:
         answer = safe_chat(
             model=LLM_MODEL_NAME,
             messages=[{"role": "user", "content": prompt}],
-            options={"temperature": LLM_TEMPERATURE},
+            options={"temperature": LLM_TEMPERATURE, "num_predict": LLM_NUM_PREDICT},
         )
     except OllamaUnavailableError as e:
         answer = str(e)

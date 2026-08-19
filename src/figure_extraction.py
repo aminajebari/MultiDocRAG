@@ -64,6 +64,16 @@ CLIP_GAP_PT = 4  # petite marge de sécurité laissée entre la figure et le tex
 CAPTION_CONTINUATION_GAP_PT = 8  # écart vertical max entre 2 lignes pour les fusionner
 CAPTION_MAX_CONTINUATION_LINES = 3
 
+# CORRECTIF (légende lointaine) : certaines figures (ex: schémas suivis d'une
+# longue liste de définitions de variables/formules AVANT la ligne "Figure X –
+# ...") ont leur légende bien au-delà de CAPTION_SEARCH_MARGIN_PT (70pt) — la
+# légende était alors silencieusement jamais trouvée. On retente avec une marge
+# beaucoup plus large SEULEMENT si la recherche normale échoue, et seulement si
+# aucune AUTRE zone de figure ne s'intercale entre la figure et cette légende
+# lointaine (sinon cette légende appartient probablement à cette autre figure,
+# pas à la nôtre).
+CAPTION_SEARCH_MARGIN_FALLBACK_PT = 260
+
 
 # ------------------------------------------------------------------
 # Utilitaires géométriques
@@ -234,41 +244,74 @@ def _merge_forward_continuations(blocks: list[dict], start_index: int) -> dict:
         bbox = _merge_rect(bbox, cont["bbox"])
         prev_bbox = cont["bbox"]
 
-    return {"text": " ".join(" ".join(text_parts).split()), "bbox": bbox}
+    return {"text": " ".join(" ".join(text_parts).split()), "bbox": bbox, "visually_attach": True}
 
 
-def _find_caption(page_height: float, region: tuple, text_blocks: list[dict]) -> dict | None:
+def _blocks_below_in_range(text_blocks: list[dict], y_lo: float, y_hi: float, x0: float, x1: float) -> list[dict]:
+    """Blocs dont le HAUT (bbox[1]) tombe dans [y_lo, y_hi] — pour chercher une légende SOUS la figure."""
+    return sorted(
+        (b for b in text_blocks
+         if y_lo <= b["bbox"][1] <= y_hi and b["bbox"][0] < x1 and b["bbox"][2] > x0),
+        key=lambda b: b["bbox"][1],
+    )
+
+
+def _blocks_above_in_range(text_blocks: list[dict], y_lo: float, y_hi: float, x0: float, x1: float) -> list[dict]:
+    """Blocs dont le BAS (bbox[3]) tombe dans [y_lo, y_hi] — pour chercher une légende AU-DESSUS de la figure."""
+    return sorted(
+        (b for b in text_blocks
+         if y_lo <= b["bbox"][3] <= y_hi and b["bbox"][0] < x1 and b["bbox"][2] > x0),
+        key=lambda b: b["bbox"][1],
+    )
+
+
+def _other_figure_between(y_start: float, y_end: float, other_regions: list[tuple]) -> bool:
+    """Vrai si une AUTRE zone de figure candidate de la page tombe entre y_start et y_end —
+    dans ce cas, une légende lointaine trouvée dans cet intervalle appartient probablement
+    à cette autre figure, pas à la nôtre : on ne doit pas la lui voler."""
+    return any(y_start < (r[1] + r[3]) / 2 < y_end for r in other_regions)
+
+
+def _find_caption(page_height: float, region: tuple, text_blocks: list[dict],
+                   other_regions: list[tuple] = ()) -> dict | None:
     """
     Cherche la légende d'origine ("Figure X – ...") sous, puis au-dessus de la
     figure, et fusionne ses éventuelles lignes de suite (voir
-    _merge_forward_continuations). Retourne {"text": ..., "bbox": (x0,y0,x1,y1)}
-    ou None si aucune légende n'a été trouvée.
+    _merge_forward_continuations). Retourne {"text": ..., "bbox": (x0,y0,x1,y1),
+    "visually_attach": bool} ou None si aucune légende n'a été trouvée.
+
+    `visually_attach` vaut False quand la légende n'a été trouvée qu'au prix de
+    la marge élargie (CAPTION_SEARCH_MARGIN_FALLBACK_PT) : le TEXTE de la légende
+    est alors utilisé (recherche/métadonnées), mais on n'étend PAS le recadrage
+    visuel jusqu'à elle — sinon l'image engloberait tout le bloc de texte
+    intercalé (ex: définitions de variables) entre la figure et sa légende.
     """
     x0, y0, x1, y1 = region
+    others = [r for r in other_regions if r != region]
 
-    below = sorted(
-        (b for b in text_blocks
-         if y1 <= b["bbox"][1] <= y1 + CAPTION_SEARCH_MARGIN_PT
-         and b["bbox"][0] < x1 and b["bbox"][2] > x0),
-        key=lambda b: b["bbox"][1],
-    )
-    for i, b in enumerate(below):
-        if CAPTION_PATTERN.match(b["text"]):
-            return _merge_forward_continuations(below, i)
+    for margin in (CAPTION_SEARCH_MARGIN_PT, CAPTION_SEARCH_MARGIN_FALLBACK_PT):
+        below = _blocks_below_in_range(text_blocks, y1, y1 + margin, x0, x1)
+        for i, b in enumerate(below):
+            if CAPTION_PATTERN.match(b["text"]):
+                if margin > CAPTION_SEARCH_MARGIN_PT and _other_figure_between(y1, b["bbox"][1], others):
+                    continue  # légende lointaine probablement volée à une autre figure -> ignorer
+                result = _merge_forward_continuations(below, i)
+                result["visually_attach"] = margin <= CAPTION_SEARCH_MARGIN_PT
+                return result
 
     # Triés en ordre de lecture (haut->bas) pour que la fusion des lignes de
     # suite (forward) reste dans la bonne direction (vers la figure) ; on
     # parcourt ensuite depuis LA FIN pour privilégier la légende la plus
     # proche de la figure en cas de candidates multiples.
-    above = sorted(
-        (b for b in text_blocks
-         if y0 - CAPTION_SEARCH_MARGIN_PT <= b["bbox"][3] <= y0
-         and b["bbox"][0] < x1 and b["bbox"][2] > x0),
-        key=lambda b: b["bbox"][1],
-    )
-    for i in range(len(above) - 1, -1, -1):
-        if CAPTION_PATTERN.match(above[i]["text"]):
-            return _merge_forward_continuations(above, i)
+    for margin in (CAPTION_SEARCH_MARGIN_PT, CAPTION_SEARCH_MARGIN_FALLBACK_PT):
+        above = _blocks_above_in_range(text_blocks, y0 - margin, y0, x0, x1)
+        for i in range(len(above) - 1, -1, -1):
+            if CAPTION_PATTERN.match(above[i]["text"]):
+                if margin > CAPTION_SEARCH_MARGIN_PT and _other_figure_between(above[i]["bbox"][3], y0, others):
+                    continue
+                result = _merge_forward_continuations(above, i)
+                result["visually_attach"] = margin <= CAPTION_SEARCH_MARGIN_PT
+                return result
 
     return None
 
@@ -343,21 +386,25 @@ def extract_all_figures(pdf_path: str, source_name: str, dpi: int = 200) -> list
 
             padded_region = _pad_rect(region, FIGURE_PADDING_PT, page_width, page_height)
 
-            caption_info = _find_caption(page_height, region, text_blocks)
+            caption_info = _find_caption(page_height, region, text_blocks, other_regions=candidate_regions)
             caption_text = caption_info["text"] if caption_info else ""
+            attach_visually = bool(caption_info) and caption_info.get("visually_attach", True)
             merged_region = padded_region
-            if caption_info:
+            if attach_visually:
                 merged_region = _merge_rect(padded_region, caption_info["bbox"])
 
             # CORRECTIF : empêcher le padding de couper à moitié un paragraphe
             # voisin non lié à la figure (au-dessus, en-dessous, à côté).
             final_region = _clip_padding_against_paragraphs(merged_region, region, text_blocks)
 
-            # Après ce clip, la légende (si trouvée) doit rester ENTIÈREMENT
-            # incluse — on ré-étend légèrement si le clip l'a rognée par erreur,
-            # avec une petite marge respirante du côté où elle se trouve
-            # réellement (en dessous OU au-dessus de la figure).
-            if caption_info:
+            # Après ce clip, la légende (si trouvée ET visuellement proche)
+            # doit rester ENTIÈREMENT incluse — on ré-étend légèrement si le
+            # clip l'a rognée par erreur, avec une petite marge respirante du
+            # côté où elle se trouve réellement (en dessous OU au-dessus de la
+            # figure). Une légende trouvée seulement via la marge élargie
+            # (visually_attach=False) reste dans les métadonnées texte mais
+            # n'est PAS ajoutée à l'image (voir _find_caption).
+            if attach_visually:
                 final_region = _merge_rect(final_region, caption_info["bbox"])
                 if caption_info["bbox"][1] >= region[3]:  # légende SOUS la figure
                     final_region = (

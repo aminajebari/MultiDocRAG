@@ -6,8 +6,8 @@
   },
   {
     "type": "figure",
-    "question": "Quelle figure montre la height reference ?",
-    "ground_truth": "La référence de hauteur est indiquée dans la Figure C.3, page 220, du document IEC 62232."
+    "question": "Quelle figure montre le montage de validation sur site au sol ?",
+    "ground_truth": "Le montage de validation sur site au sol (ground based in-situ validation setup) est présenté dans la Figure C.3, page 590, du document IEC 62232."
   },
   {
     "type": "figure",
@@ -23,5 +23,30 @@
     "type": "table",
     "question": "Décrire le processus d'évaluation de l'exposition RF sur site selon l'IEC 62232.",
     "ground_truth": "Le processus comprend les phases suivantes, avec leurs étapes et actions : Détermination de l'objectif de l'évaluation (5.2) - conformité du produit, conformité de l'installation, ou évaluation de l'exposition RF sur site ; Processus d'évaluation de l'exposition RF (Article 6) ; Détermination de la méthode d'évaluation (7.2) - évaluation simplifiée ou méthode par mesurage/calcul ; Mesurage (8.2) ; Calcul (8.3) ; Appréciation reposant sur l'approche fondée sur la réelle maximale (8.4) ; Extrapolation (Article B.8) ; Sommation (8.5) ; Incertitude (Article 9) ; Activité de rapport (Article 10) - préparation du rapport final."
+  },
+  {
+    "type": "text",
+    "question": "What does Recommendation ITU-T K.52 provide guidance on?",
+    "ground_truth": "Recommendation ITU-T K.52 aims to help with compliance of telecommunication installations and mobile handsets, or other radiating devices used against the head, with safety limits for human exposure to electromagnetic fields (EMFs). It presents general guidance, a calculation method and an installation assessment procedure."
+  },
+  {
+    "type": "text",
+    "question": "What is the purpose of Recommendation ITU-T K.91?",
+    "ground_truth": "Recommendation ITU-T K.91 gives guidance on how to assess and monitor human exposure to radio frequency (RF) electromagnetic fields (EMFs) in areas with surrounding radiocommunication installations, based on existing exposure and compliance standards in the 8.3 kHz to 300 GHz range."
+  },
+  {
+    "type": "text",
+    "question": "What does Recommendation ITU-T K.70 define?",
+    "ground_truth": "Recommendation ITU-T K.70 defines techniques which may be used by telecommunication operators to evaluate the cumulative (total) exposure ratio in the vicinity of transmitting antennas and to identify the main source of radiation. It offers guidance on mitigation methods which allow reduction of radiation level in order to comply with exposure limits."
+  },
+  {
+    "type": "text",
+    "question": "What does Recommendation ITU-T K.100 provide information on?",
+    "ground_truth": "Recommendation ITU-T K.100 provides information on measurement techniques and procedures for assessing compliance with the general public electromagnetic field (EMF) exposure limits when a new base station (BS) is put into operation, taking into account effects of the environment and other relevant radio frequency sources present in its surroundings."
+  },
+  {
+    "type": "text",
+    "question": "What does Recommendation ITU-T K.61 help telecommunication operators do?",
+    "ground_truth": "Recommendation ITU-T K.61 helps telecommunication operators to verify compliance with radio frequency electromagnetic field exposure standards promulgated by local or national authorities. It gives guidance on measurement methods and numerical prediction that can be used to achieve a compliance assessment."
   }
 ]

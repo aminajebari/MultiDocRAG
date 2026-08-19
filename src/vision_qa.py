@@ -9,7 +9,7 @@ panne d'Ollama ne fasse planter toute l'application.
 """
 
 import base64
-from config import VISION_MODEL_NAME
+from config import VISION_MODEL_NAME, VISION_NUM_PREDICT
 from src.ollama_utils import safe_chat_with_image, OllamaUnavailableError
 
 
@@ -26,7 +26,10 @@ def ask_vision_raw(image_path: str, prompt: str) -> str:
     """
     image_b64 = _encode_image(image_path)
     try:
-        return safe_chat_with_image(model=VISION_MODEL_NAME, prompt=prompt, image_b64=image_b64)
+        return safe_chat_with_image(
+            model=VISION_MODEL_NAME, prompt=prompt, image_b64=image_b64,
+            options={"num_predict": VISION_NUM_PREDICT},
+        )
     except OllamaUnavailableError as e:
         return str(e)
 

@@ -8,7 +8,7 @@ Utilise maintenant src/ollama_utils.safe_chat pour éviter qu'une panne
 d'Ollama ne fasse planter toute l'application avec une traceback brute.
 """
 
-from config import LLM_MODEL_NAME, LLM_TEMPERATURE
+from config import LLM_MODEL_NAME, LLM_TEMPERATURE, LLM_NUM_PREDICT
 from src.ollama_utils import safe_chat, OllamaUnavailableError
 
 PROMPT_TEMPLATE = """Tu es un assistant technique spécialisé dans les documents normatifs et techniques (normes IEC, UIT-T, manuels d'équipements).
@@ -61,7 +61,7 @@ def generate_answer(question: str, retrieved_chunks: list[dict]) -> str:
         return safe_chat(
             model=LLM_MODEL_NAME,
             messages=[{"role": "user", "content": prompt}],
-            options={"temperature": LLM_TEMPERATURE},
+            options={"temperature": LLM_TEMPERATURE, "num_predict": LLM_NUM_PREDICT},
         )
     except OllamaUnavailableError as e:
         return str(e)

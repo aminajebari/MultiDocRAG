@@ -1,0 +1,854 @@
+\documentclass[11pt,a4paper]{report}
+
+% ============================================================
+% PRÉAMBULE
+% ============================================================
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit}
+\usepackage{amsmath}
+\usepackage{float}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=blue!50!black,
+    urlcolor=blue!50!black,
+    pdftitle={Système RAG Multimodal pour l'interrogation de documents techniques et normatifs},
+    pdfauthor={Prénom NOM}
+}
+
+\lstdefinestyle{code}{
+    backgroundcolor=\color{gray!8},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    commentstyle=\color{green!40!black},
+    keywordstyle=\color{blue},
+    stringstyle=\color{orange!70!black},
+    showstringspaces=false,
+}
+\lstset{style=code}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Rapport de stage — Système RAG Multimodal}
+\lhead{\leftmark}
+\cfoot{\thepage}
+
+% ------------------------------------------------------------
+% Environnement pour signaler une image à insérer sans bloquer
+% la compilation si le fichier n'existe pas encore (à activer
+% une fois vos captures faites, voir instructions dans images/).
+% ------------------------------------------------------------
+\newcommand{\figureAInserer}[3]{%
+    % #1 = chemin du fichier attendu, #2 = légende, #3 = étiquette
+    % \detokenize neutralise les caractères spéciaux (ex: "_") du chemin de
+    % fichier passé en argument, pour l'afficher tel quel sans échappement manuel.
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+            \textbf{[IMAGE À INSÉRER ICI]}\\[0.3cm]
+            \small \texttt{\detokenize{#1}}
+        \vspace{2cm}}}
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+% Une fois l'image capturée et placée dans images/, remplacez l'appel
+% \figureAInserer{...} par un \includegraphics standard, par exemple :
+%   \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.85\textwidth]{images/mon_image.png}
+%     \caption{...}
+%     \label{fig:...}
+%   \end{figure}
+
+\begin{document}
+
+% ============================================================
+% PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\large [Logo de l'établissement / de l'entreprise]}\\[2cm]
+
+    {\Huge \textbf{Système RAG Multimodal pour l'interrogation de documents techniques et normatifs}}\\[1cm]
+
+    {\Large Rapport de stage d'été}\\[0.5cm]
+    {\large CERT — Direction de Recherche et de Veille Technologique}\\[2cm]
+
+    \begin{tabular}{ll}
+        \textbf{Étudiant} & Prénom NOM \\
+        \textbf{Formation} & Élève ingénieur — Informatique / IA / Data Science \\
+        \textbf{Durée du stage} & 8 semaines (Juillet -- Août 2026) \\
+        \textbf{Encadrant} & Prénom NOM (encadrant) \\
+        \textbf{Domaine} & Intelligence Artificielle — NLP / IA Générative / RAGOps \\
+    \end{tabular}
+
+    \vfill
+    {\large Soutenance : [date]}
+\end{titlepage}
+
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+Je tiens à remercier [encadrant], pour son encadrement et sa disponibilité tout au long
+de ce stage réalisé en télétravail, ainsi que [structure d'accueil] pour m'avoir permis
+de mener à bien ce projet.
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+Les pipelines RAG (\emph{Retrieval-Augmented Generation}) classiques, fondés sur
+l'extraction de texte brut, se révèlent insuffisants face aux documents techniques
+normatifs (normes IEC, recommandations UIT-T), qui combinent texte structuré,
+tableaux et figures techniques porteuses d'information non redondante avec le texte.
+Ce rapport présente la conception, l'implémentation et l'évaluation d'un système RAG
+multimodal léger, exécuté entièrement en local (sans clé API payante, via Ollama),
+capable d'extraire, indexer et interroger en langage naturel un corpus de PDF
+techniques en restituant, selon la nature de la question, une réponse textuelle
+sourcée, l'analyse d'une figure par un modèle de vision, ou l'explication d'un
+tableau normatif. Le système a été évalué avec RAGAS (fidélité, pertinence,
+précision et rappel du contexte) sur un jeu de questions de référence couvrant les
+trois modalités, avec des scores de fidélité de 0,93 et de précision du contexte de
+1,00. Ce rapport détaille également les difficultés techniques rencontrées au cours
+du développement — en particulier autour de l'extraction fiable des légendes de
+figures — et les solutions apportées.
+
+\textbf{Mots-clés :} RAG, NLP, extraction de documents PDF, retrieval hybride,
+LLM local, modèle de vision, IEC 62232, RAGAS.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Classical Retrieval-Augmented Generation (RAG) pipelines, built on raw text
+extraction, fall short for normative technical documents (IEC standards, ITU-T
+recommendations), which combine structured text, tables, and technical figures that
+carry information not redundant with the surrounding text. This report presents the
+design, implementation, and evaluation of a lightweight multimodal RAG system,
+running entirely locally (no paid API, via Ollama), capable of extracting, indexing,
+and querying a corpus of technical PDFs in natural language, returning a sourced
+textual answer, a vision-model analysis of a figure, or an explanation of a
+normative table depending on the question's nature. The system was evaluated with
+RAGAS (faithfulness, relevancy, context precision/recall) on a reference question
+set covering all three modalities, reaching a faithfulness score of 0.93 and a
+context precision of 1.00. This report also details the technical challenges
+encountered during development — particularly around reliably extracting figure
+captions — and the solutions implemented.
+
+\tableofcontents
+\listoffigures
+
+% ============================================================
+\chapter{Introduction}
+% ============================================================
+
+\section{Contexte du stage}
+Ce stage de huit semaines, réalisé à distance au sein de [structure], s'inscrit dans
+la fiche de stage \emph{« Système RAG Multimodal pour l'interrogation de documents
+techniques et normatifs »}. Il répond à un besoin concret des équipes travaillant
+avec des normes techniques volumineuses (normes IEC, recommandations UIT-T, manuels
+d'équipements) : retrouver rapidement une information précise — une valeur
+normative, une courbe de performance, un schéma d'architecture — sans devoir
+parcourir manuellement des documents de plusieurs centaines de pages.
+
+\section{Problématique}
+Les systèmes RAG classiques indexent uniquement le texte brut extrait d'un
+document. Or, dans un document normatif tel que la norme IEC~62232 (742 pages dans
+sa version utilisée pour ce projet), une partie significative de l'information utile
+est portée par des éléments non textuels : tableaux de classes d'exposition,
+diagrammes de rayonnement, schémas de géométrie d'antenne annotés de grandeurs
+($L_{\text{eff}}$, $\beta$, $d$, $r$...). Un pipeline RAG qui ignore ces éléments, ou
+qui les traite comme du \og bruit \fg{} à filtrer, prive l'utilisateur d'une part
+importante de la réponse.
+
+\section{Objectifs du stage}
+Conformément à la fiche de stage, les objectifs poursuivis étaient les suivants :
+\begin{enumerate}[label=(\roman*)]
+    \item construire un pipeline d'extraction structurée des PDF (texte, tableaux,
+    figures) \textbf{sans recours à l'OCR}, en s'appuyant uniquement sur PyMuPDF,
+    pdfplumber et OpenCV ;
+    \item indexer ce contenu dans une base vectorielle via des embeddings
+    sémantiques ;
+    \item mettre en place un retrieval hybride (dense + BM25 sparse) couplé à un
+    LLM léger pour la génération de réponses contextuelles ;
+    \item concevoir un mécanisme d'association et de restitution des figures
+    pertinentes en complément des réponses textuelles ;
+    \item évaluer le système sur un benchmark RAGAS et livrer une interface de
+    démonstration Streamlit.
+\end{enumerate}
+
+\section{Plan du rapport}
+Le chapitre~\ref{chap:etat-art} situe le projet par rapport aux approches RAG
+existantes. Le chapitre~\ref{chap:conception} présente l'architecture générale
+retenue. Les chapitres~\ref{chap:extraction} à~\ref{chap:interface} détaillent
+chaque étage du pipeline : extraction, indexation, génération multimodale et
+interface. Le chapitre~\ref{chap:evaluation} présente la méthodologie et les
+résultats d'évaluation. Le chapitre~\ref{chap:difficultes} revient sur les
+difficultés techniques rencontrées et les corrections apportées — une part
+importante et représentative du travail réalisé durant le stage. Le rapport se
+conclut par un bilan et des perspectives d'amélioration.
+
+
+% ============================================================
+\chapter{État de l'art}
+\label{chap:etat-art}
+% ============================================================
+
+\section{Le paradigme RAG}
+Le \emph{Retrieval-Augmented Generation} consiste à augmenter un grand modèle de
+langage (LLM) avec un mécanisme de récupération d'information : au lieu de
+s'appuyer uniquement sur les connaissances mémorisées lors de son entraînement, le
+modèle reçoit, au moment de l'inférence, des extraits de documents pertinents
+(le \emph{contexte}) récupérés dynamiquement dans une base externe. Cette approche
+réduit les hallucinations et permet de citer des sources vérifiables — un critère
+essentiel dans un contexte normatif où une réponse erronée peut avoir des
+conséquences réglementaires.
+
+\section{Limites du RAG texte pur pour les documents techniques}
+La chaîne standard (découpage en \emph{chunks} de texte, embedding, recherche par
+similarité) suppose implicitement que l'intégralité de l'information utile est
+portée par le texte linéaire du document. Cette hypothèse est mise en défaut par
+les documents normatifs pour plusieurs raisons : (a) les tableaux normatifs
+perdent leur structure ligne/colonne lorsqu'ils sont aplatis en texte continu ;
+(b) les figures (courbes, schémas) ne sont représentées dans aucun texte extrait —
+seule leur légende, quand elle existe, apparaît ; (c) le découpage en chunks peut
+scinder une explication de sa figure associée, brisant le lien entre les deux.
+
+\section{Approches multimodales existantes}
+Les approches récentes de RAG multimodal se distinguent principalement par la
+manière dont elles traitent le contenu non textuel : (1) OCR systématique de la
+page entière, robuste mais lent et générateur de bruit sur du texte natif déjà
+extractible ; (2) modèles \emph{vision-langage} appliqués directement sur des
+captures de page entière, coûteux en calcul ; (3) extraction structurée ciblée
+(détection de régions figure/tableau via la structure du PDF, puis traitement
+séparé de chaque région), l'approche retenue ici, qui a l'avantage de rester légère
+et de ne faire appel à un modèle de vision que pour les régions qui en ont
+réellement besoin.
+
+\section{Positionnement du projet}
+Le système développé se situe dans la troisième catégorie : il exploite la
+structure interne du PDF (blocs de texte positionnés, objets image, tracés
+vectoriels) pour détecter et isoler chaque type de contenu \emph{avant}
+génération, puis ne fait appel à un modèle de vision (Qwen2.5-VL, via Ollama) que
+sur les figures effectivement demandées par l'utilisateur — pas systématiquement à
+l'ingestion. Ce choix, documenté au chapitre~\ref{chap:generation}, est un
+compromis assumé entre richesse d'analyse et temps d'ingestion.
+
+
+% ============================================================
+\chapter{Analyse et conception du système}
+\label{chap:conception}
+% ============================================================
+
+\section{Architecture générale}
+Le système est organisé en deux grandes phases : une phase d'\textbf{ingestion}
+(hors ligne, une fois par document) qui extrait et indexe le contenu, et une phase
+d'\textbf{interrogation} (à chaque question utilisateur) qui recherche, génère et
+restitue une réponse. La figure~\ref{fig:archi} présente l'architecture bout en
+bout.
+
+\figureAInserer{images/architecture_pipeline.png}{Architecture générale du
+    pipeline — capturer/redessiner le schéma de la Figure~\ref{fig:archi-tikz}
+    ci-dessous en plus grand format si besoin, ou l'exporter directement depuis ce
+    document.}{fig:archi}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.6cm,
+    box/.style={rectangle, draw, rounded corners, minimum width=3.2cm, minimum height=1cm, align=center, font=\small},
+    arr/.style={-Stealth, thick}
+]
+\node[box, fill=blue!10] (pdf) {PDF technique};
+\node[box, below=of pdf, fill=orange!10] (extract) {Extraction texte,\\tableaux, figures};
+\node[box, below=of extract, fill=orange!10] (chunk) {Chunking};
+\node[box, below=of chunk, fill=orange!10] (embed) {Embeddings (bge-m3)};
+\node[box, below=of embed, fill=orange!10] (chroma) {ChromaDB};
+
+\node[box, right=3.5cm of extract, fill=green!10] (question) {Question utilisateur};
+\node[box, below=of question, fill=green!10] (router) {chat\_router};
+\node[box, below=of router, fill=green!10] (hybrid) {Retrieval hybride\\(dense + BM25)};
+\node[box, below=of hybrid, fill=green!10] (llm) {LLM texte / vision\\(Ollama)};
+\node[box, below=of llm, fill=green!10] (answer) {Réponse + figure/tableau\\+ sources};
+
+\draw[arr] (pdf) -- (extract);
+\draw[arr] (extract) -- (chunk);
+\draw[arr] (chunk) -- (embed);
+\draw[arr] (embed) -- (chroma);
+\draw[arr] (question) -- (router);
+\draw[arr] (router) -- (hybrid);
+\draw[arr] (hybrid) -- (llm);
+\draw[arr] (llm) -- (answer);
+\draw[arr] (chroma.east) -- ++(0.8,0) |- (hybrid.west);
+\end{tikzpicture}
+\caption{Schéma simplifié : ingestion (gauche) et interrogation (droite).}
+\label{fig:archi-tikz}
+\end{figure}
+
+\section{Choix technologiques}
+\begin{table}[H]
+\centering
+\begin{tabular}{ll p{7cm}}
+\toprule
+\textbf{Composant} & \textbf{Choix} & \textbf{Justification} \\
+\midrule
+Extraction PDF & PyMuPDF, pdfplumber & Accès direct à la structure interne du PDF (blocs de texte positionnés, tableaux, images), sans passer par l'OCR. \\
+Détection de figures & OpenCV, PyMuPDF & Clustering des tracés vectoriels et objets image en régions candidates. \\
+Embeddings & BAAI/bge-m3 & Modèle multilingue (français/anglais), performant sur du texte technique. \\
+Base vectorielle & ChromaDB & Mode embarqué (pas de serveur/Docker requis), adapté à un prototype de stage. \\
+Recherche sparse & BM25 (rank\_bm25) & Complète la recherche dense sur les termes techniques exacts (« IEC 61850 », « S11 »...). \\
+LLM texte & Mistral 7B (Ollama) & Exécution 100\,\% locale et gratuite, quantifié (Q4\_K\_M) pour tourner sur poste de travail standard. \\
+Modèle de vision & Qwen2.5-VL (Ollama) & Analyse multimodale texte+image, également local. \\
+Interface & Streamlit & Prototypage rapide d'une interface de chat. \\
+Évaluation & RAGAS & Reconfiguré pour utiliser un juge LLM local (Mistral) plutôt qu'OpenAI. \\
+\bottomrule
+\end{tabular}
+\caption{Principaux choix technologiques et justifications.}
+\end{table}
+
+\section{Organisation du code}
+Le code est organisé en modules à responsabilité unique sous \texttt{src/} : chaque
+étape du pipeline (extraction, chunking, embeddings, indexation, retrieval,
+génération, association de figures) correspond à un fichier dédié. Un routeur
+unique, \texttt{chat\_router.py}, constitue le point d'entrée de l'interface de
+chat et décide, pour chaque message, quel sous-système doit répondre (question
+générale, question ciblée sur une figure ou un tableau, commande de suivi,
+question de comptage). Cette architecture est détaillée au
+chapitre~\ref{chap:generation}.
+
+
+% ============================================================
+\chapter{Extraction structurée des documents PDF}
+\label{chap:extraction}
+% ============================================================
+
+\section{Extraction du texte et des tableaux}
+L'extraction du texte s'appuie sur PyMuPDF (\texttt{page.get\_text("blocks")}),
+qui retourne les blocs de texte avec leurs coordonnées, préservant l'information de
+mise en page nécessaire aux étapes suivantes. Les tableaux sont détectés et
+extraits séparément avec pdfplumber (\texttt{page.find\_tables()}), qui reconstruit
+la structure ligne/colonne plutôt que de l'aplatir en texte continu.
+
+\section{Détection et extraction des figures}
+Les figures sont détectées en combinant deux sources de candidats : les objets
+image intégrés au PDF (\texttt{page.get\_images()}) et les tracés vectoriels
+(\texttt{page.get\_drawings()}), regroupés par proximité spatiale (\emph{clustering})
+pour former des régions cohérentes. Chaque région candidate est filtrée (taille
+minimale, exclusion des zones majoritairement textuelles) avant d'être découpée en
+image PNG.
+
+\figureAInserer{images/exemple_figure_extraite.png}{Exemple de figure extraite
+    automatiquement avec sa légende d'origine — utiliser
+    \texttt{outputs/figures/iec62232\{ed4.0\}b\_p89\_fig0.png} (Figure A.3,
+    géométrie d'antenne), qui illustre un recadrage propre englobant la figure et
+    sa légende complète sur deux lignes, sans empiéter sur le texte voisin.}
+    {fig:figure-extraite}
+
+\section{Association des légendes d'origine}
+\label{sec:legendes}
+Une fois la région de la figure isolée, le système recherche, dans les blocs de
+texte voisins (au-dessus puis en-dessous), une légende reconnaissable par un motif
+(\emph{« Figure X -- ... »}). Cette étape s'est révélée être la plus délicate du
+projet : la mise en page réelle des documents traités (numérotation d'annexe,
+légendes réparties sur plusieurs blocs PDF, légendes séparées de la figure par un
+paragraphe explicatif) a nécessité plusieurs itérations de correctifs, détaillées
+au chapitre~\ref{chap:difficultes}.
+
+\figureAInserer{images/legende_avant_apres.png}{Comparaison avant/après correctif
+    de recadrage : reproduire la comparaison obtenue en re-testant l'extraction de
+    la Figure A.3 (page 89 du PDF IEC 62232) avec l'ancienne heuristique de
+    légende (texte tronqué en haut et en bas) contre la version corrigée. Les deux
+    images peuvent être régénérées avec le script de test décrit en
+    section~\ref{sec:bug-legende}.}{fig:legende-avant-apres}
+
+\section{Choix concernant l'OCR}
+Conformément à la fiche de stage, le pipeline d'extraction principal (texte,
+tableaux) \textbf{n'utilise jamais l'OCR}. Un mécanisme d'OCR de secours
+(Tesseract) existe pour le texte à l'intérieur des figures scannées, mais il est
+\textbf{désactivé par défaut} (\texttt{OCR\_FALLBACK\_ENABLED = False} dans
+\texttt{config.py}) afin de respecter strictement cette contrainte. Cette
+désactivation a une conséquence mesurée et documentée en
+section~\ref{sec:limite-ocr} : certaines étiquettes visibles \emph{uniquement}
+dans les pixels d'une image intégrée (et non comme texte PDF natif) restent
+non indexables sans activer cette option.
+
+
+% ============================================================
+\chapter{Indexation et retrieval hybride}
+\label{chap:retrieval}
+% ============================================================
+
+\section{Chunking}
+Le texte extrait est découpé en segments de taille contrôlée (800 caractères, 150
+de recouvrement) pour respecter la fenêtre de contexte du modèle d'embedding tout
+en conservant assez de contexte local par segment.
+
+\section{Embeddings sémantiques}
+Chaque chunk (texte, légende de figure, ligne de tableau) est transformé en vecteur
+par le modèle \texttt{BAAI/bge-m3} (sentence-transformers), multilingue, chargé une
+seule fois par processus et réutilisé pour toutes les requêtes.
+
+\section{Base vectorielle}
+Les vecteurs sont stockés dans ChromaDB (mode persistant embarqué), avec une
+distance cosinus configurée explicitement (\texttt{hnsw:space = cosine}) pour que
+les scores de similarité restent interprétables entre 0 et 1.
+
+\section{Recherche hybride dense + BM25}
+La recherche combine une recherche dense (similarité vectorielle) et une recherche
+sparse BM25 (correspondance de mots-clés), fusionnées par une moyenne pondérée
+après normalisation min-max de chaque classement :
+\[
+    \text{score}_{\text{final}} = \alpha \cdot \text{score}_{\text{dense}} + (1-\alpha)\cdot\text{score}_{\text{sparse}}, \quad \alpha = 0{,}5 \text{ par défaut.}
+\]
+Ce compromis permet de retrouver aussi bien des questions formulées en langage
+naturel (recherche dense) que des questions citant un terme technique exact
+(recherche sparse), ce que la seule recherche dense a tendance à \og diluer \fg{}.
+
+\figureAInserer{images/schema_fusion_hybride.png}{Schéma de la fusion dense +
+    BM25 — un simple diagramme à deux branches convergeant vers un score final
+    suffit ; peut être produit directement en TikZ si une version vectorielle est
+    préférée pour le rapport imprimé.}{fig:fusion}
+
+
+% ============================================================
+\chapter{Génération de réponses multimodales}
+\label{chap:generation}
+% ============================================================
+
+\section{Génération de texte (LLM Mistral)}
+Pour une question générale, les chunks les plus pertinents sont assemblés en un
+contexte, inséré dans un gabarit de prompt qui impose : la citation systématique
+de la source et de la page, la concision (pas de développement non sollicité), et
+l'absence de notation LaTeX brute dans la réponse (contrainte de lisibilité,
+détaillée en section~\ref{sec:bug-latex}).
+
+\section{Analyse visuelle des figures (Qwen2.5-VL)}
+Lorsqu'une question porte explicitement sur une figure, celle-ci est d'abord
+retrouvée par recherche sémantique parmi les légendes indexées, puis son image est
+transmise avec la question à un modèle de vision (Qwen2.5-VL), accompagnée du texte
+réel extrait de sa zone (axes, unités) pour ancrer la réponse sur des valeurs
+garanties exactes plutôt que devinées par le modèle — limitant les hallucinations
+numériques, un risque connu des modèles vision-langage.
+
+\section{Le routeur de conversation (chat\_router)}
+\texttt{chat\_router.py} centralise la décision de routage pour chaque message
+utilisateur, dans cet ordre de priorité : commande de suivi (traduire/résumer),
+question sur l'assistant lui-même, question de comptage/listage (répondue
+directement depuis les métadonnées, sans LLM), question à intention visuelle
+explicite avec figure ou tableau trouvé, puis question générale par défaut.
+
+\figureAInserer{images/diagramme_chat_router.png}{Diagramme de décision du
+    chat\_router — un organigramme simple listant les 5 branches dans l'ordre de
+    priorité décrit ci-dessus, avec une flèche de repli vers la branche
+    « question générale » lorsque aucune des branches précédentes ne s'applique.}
+    {fig:router}
+
+\section{Robustesse}
+Tous les appels à Ollama passent par un point central
+(\texttt{src/ollama\_utils.py}) qui (1)~convertit toute erreur réseau/modèle en
+message utilisateur clair plutôt que de laisser planter l'application, et
+(2)~nettoie systématiquement la notation LaTeX mal formée que le modèle produit
+parfois malgré la consigne de format (voir section~\ref{sec:bug-latex}).
+
+
+% ============================================================
+\chapter{Interface de démonstration}
+\label{chap:interface}
+% ============================================================
+
+L'interface, développée avec Streamlit, permet de déposer des PDF, de suivre leur
+traitement (extraction, indexation, légendage enrichi optionnel), puis de dialoguer
+en langage naturel avec le corpus indexé. Chaque réponse affiche, selon le cas,
+l'image de la figure concernée, le tableau markdown, et un encart dépliable listant
+les sources (document + page) utilisées.
+
+\figureAInserer{images/capture_interface_chat.png}{Capture d'écran de l'interface
+    de chat — inclure un échange représentatif montrant une question texte
+    générale AVEC ses sources citées visibles dans l'encart « Sources ».}
+    {fig:interface-1}
+
+\figureAInserer{images/capture_interface_figure.png}{Capture d'écran d'une
+    réponse sur une figure — inclure un échange où l'image de la figure et son
+    analyse par le modèle de vision sont visibles côte à côte.}{fig:interface-2}
+
+
+% ============================================================
+\chapter{Évaluation du système}
+\label{chap:evaluation}
+% ============================================================
+
+\section{Méthodologie}
+Le système est évalué avec RAGAS, reconfiguré pour utiliser exclusivement des
+modèles locaux : Mistral (via Ollama) comme LLM \og juge \fg{} interne aux
+métriques, et le modèle d'embedding \texttt{bge-m3} déjà utilisé par le pipeline —
+afin de conserver une évaluation 100\,\% gratuite et locale, sans dépendance à une
+clé API OpenAI. Quatre métriques sont calculées : \emph{faithfulness} (fidélité de
+la réponse au contexte fourni), \emph{answer\_relevancy} (pertinence de la réponse
+par rapport à la question), \emph{context\_precision} et \emph{context\_recall}
+(qualité du retrieval). La latence de bout en bout (recherche + génération) est
+également mesurée pour chaque question et moyennée par type.
+
+\section{Jeu de questions de référence}
+Le jeu de référence (\texttt{data/questions\_reference.json}) comporte 10 questions
+vérifiées manuellement contre le contenu réel des documents, réparties en 3 types
+et couvrant les 6 documents du corpus de test : 3 questions de type
+\emph{figure}, 2 de type \emph{tableau}, et 5 de type \emph{texte général} (une par
+recommandation UIT-T du corpus, en complément des questions IEC 62232).
+
+\section{Résultats}
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Métrique} & \textbf{Score} \\
+\midrule
+Faithfulness (fidélité) & 0,93 \\
+Answer relevancy (pertinence) & 0,77 \\
+Context precision & 1,00 \\
+Context recall & 0,96 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats RAGAS moyens sur les 10 questions de référence (moyenne des
+    valeurs numériques valides ; 2 cellules \emph{context\_recall} sur 40 ont
+    renvoyé \texttt{NaN}, voir section~\ref{sec:limite-ragas}).}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Type de question} & \textbf{Latence moyenne} & \textbf{Nombre de questions} \\
+\midrule
+Texte général & 21,7 s & 5 \\
+Figure & 35,8 s & 3 \\
+Tableau & 40,4 s & 2 \\
+\midrule
+\textbf{Moyenne globale} & \textbf{29,6 s} & 10 \\
+\bottomrule
+\end{tabular}
+\caption{Latence de bout en bout par type de question.}
+\end{table}
+
+\figureAInserer{images/graphique_latence.png}{Graphique en barres de la latence
+    moyenne par type de question — peut être généré directement à partir de
+    \texttt{outputs/evaluation\_results.json} (champ \texttt{latency\_s}) avec
+    matplotlib, ou reconstruit à la main à partir du tableau ci-dessus.}
+    {fig:latence}
+
+\section{Analyse critique des résultats}
+
+\subsection{Un compromis délibéré : pas d'OCR}
+\label{sec:limite-ocr}
+Au cours des tests, une question de référence portant sur un terme (\emph{« height
+reference »}) visible uniquement dans les pixels d'une figure intégrée — et non
+comme texte PDF natif — a échoué systématiquement (scores nuls sur les 4
+métriques). L'investigation a montré que ce terme n'apparaît nulle part dans le
+texte extractible de la page : seul l'OCR, désactivé par défaut par choix de
+conformité au cahier des charges (section~\ref{sec:legendes}), aurait permis de le
+retrouver. Cette question a été remplacée par une question de référence équivalente
+mais atteignable sans OCR ; le cas d'origine reste un exemple représentatif et
+assumé du compromis \og pas d'OCR \fg{} : gain en simplicité et en fidélité au
+cahier des charges, contre une perte de rappel sur le sous-ensemble de contenu
+exclusivement pixelisé.
+
+\subsection{Fiabilité du juge RAGAS local}
+\label{sec:limite-ragas}
+Utiliser un modèle local de taille modeste (Mistral 7B) comme juge RAGAS — plutôt
+que GPT-4, utilisé par défaut par la bibliothèque — introduit une limite connue :
+le format de sortie attendu par les \emph{parsers} internes de RAGAS n'est pas
+toujours respecté par un modèle plus petit, ce qui se traduit occasionnellement par
+des valeurs \texttt{NaN} plutôt que par une valeur numérique (2 cas sur 40 mesures
+dans notre évaluation). Il s'agit d'une limite de l'évaluation \emph{gratuite et
+locale}, pas d'un défaut du pipeline RAG évalué.
+
+\subsection{Latence}
+La latence est dominée par le temps d'inférence du LLM local, exécuté en partage
+CPU/GPU (mesuré à 54\,\%/46\,\% sur le GPU disponible pendant les tests, un GPU
+d'entrée de gamme à 4\,Go de VRAM insuffisant pour charger Mistral~7B
+intégralement). Deux inefficacités logicielles ont été identifiées et corrigées en
+cours de projet (double appel de reformulation de requête, reconstruction de
+l'index BM25 à chaque question — voir section~\ref{sec:optim-latence}) ; la latence
+résiduelle reste néanmoins majoritairement contrainte par le matériel disponible.
+
+
+% ============================================================
+\chapter{Difficultés rencontrées et débogage}
+\label{chap:difficultes}
+% ============================================================
+
+Cette section documente les principales anomalies identifiées et corrigées durant
+le stage. Elle est incluse à dessein dans ce rapport : le débogage méthodique
+(reproduction, isolement de la cause racine, correction vérifiée) a représenté une
+part substantielle et formatrice du travail réalisé, au-delà de l'implémentation
+initiale des fonctionnalités.
+
+\section{Extraction des figures}
+
+\subsection{Légendes d'annexe non reconnues}
+Le motif de reconnaissance des légendes (\emph{regex}) ne recherchait qu'une
+numérotation purement numérique (\emph{« Figure 3 »}), alors que les figures situées
+en annexe des normes IEC/UIT sont numérotées avec une lettre d'annexe
+(\emph{« Figure A.3 »}). Conséquence : la légende de toute figure d'annexe était
+silencieusement ignorée. Corrigé en étendant le motif pour accepter un préfixe
+alphabétique optionnel avant le numéro.
+
+\subsection{Légendes réparties sur plusieurs blocs PDF}
+\label{sec:bug-legende}
+PyMuPDF segmente parfois une légende centrée sur deux lignes en deux blocs de texte
+distincts ; seul le premier (\emph{« Figure X -- ... »}) correspondait au motif de
+reconnaissance, la ligne de suite étant ignorée et parfois coupée à moitié dans le
+recadrage final de l'image. Corrigé par une fusion des lignes de suite
+immédiatement contiguës à la ligne d'accroche.
+
+\subsection{Légendes distantes de la figure}
+Certaines figures sont suivies d'un long bloc de texte explicatif (définitions de
+variables d'une formule) \emph{avant} la ligne de légende elle-même, largement
+au-delà de la marge de recherche par défaut (70~points). Corrigé par une recherche
+de secours à marge élargie, protégée contre le risque de \og voler \fg{} la légende
+d'une autre figure présente sur la même page, et sans étendre le recadrage visuel de
+l'image jusqu'à cette légende lointaine (qui resterait indexée comme métadonnée
+texte, sans alourdir l'image).
+
+\section{Génération de texte}
+
+\subsection{Notation LaTeX brute dans les réponses}
+\label{sec:bug-latex}
+Le modèle de vision produisait parfois des expressions mal formées telles que
+\texttt{( L\_\{\textbackslash text\{eff\}\} )} au lieu d'un texte lisible,
+illisibles hors d'un moteur de rendu LaTeX. Un nettoyage systématique
+(\texttt{clean\_math\_notation}) a été ajouté après chaque appel au modèle ; une
+version initiale de ce nettoyage échouait sur les expressions imbriquées (ex.
+\texttt{\textbackslash frac\{L\_\{\textbackslash text\{eff\}\}\}\{2\}} produisait
+\texttt{fracL\_eff2} au lieu de \texttt{L\_eff/2}), corrigée en rendant le
+nettoyage itératif jusqu'à stabilisation.
+
+\subsection{Erreur de formatage de \emph{prompt}}
+Un gabarit de prompt contenait des accolades littérales non échappées (destinées à
+illustrer la syntaxe LaTeX à éviter), interprétées à tort par \texttt{str.format()}
+comme des emplacements de substitution, provoquant un plantage systématique sur
+toute question générale (\texttt{IndexError}). Corrigé par un échappement correct
+des accolades littérales (\texttt{\{\{\}\}}).
+
+\subsection{Réponses dans la mauvaise langue}
+Aucune consigne n'imposait explicitement au modèle de répondre dans la langue de la
+question posée ; une question en anglais recevait systématiquement une réponse en
+français. Corrigé par l'ajout d'une consigne explicite de correspondance de langue
+dans chaque gabarit de prompt générant une réponse finale.
+
+\section{Routage conversationnel}
+
+\subsection{Détection d'intention visuelle limitée au français}
+Le motif de détection d'une demande visuelle (\emph{« montre-moi »},
+\emph{« figure »}...) ne couvrait que des mots-clés français ; une demande en
+anglais (\emph{« give me the picture of... »}) n'était donc jamais reconnue comme
+une intention visuelle et retombait, à tort, sur le circuit de question générale
+sans image associée. Corrigé par l'ajout des équivalents anglais courants.
+
+\subsection{Perte de contexte sur une question de suivi vague}
+Une question de suivi sans sujet explicite (\emph{« I want to see the picture and
+its explanation »}) doit être combinée au message précédent pour retrouver le
+sujet réel (l'antenne, dans notre cas de test). L'heuristique de détection de
+vague, fondée sur un décompte de mots \og significatifs \fg{} après filtrage des
+mots-outils, ne couvrait que des mots-outils français ; la question de suivi était
+donc comptée comme suffisamment précise et cherchée seule, sans le contexte de la
+question précédente, aboutissant à l'association d'une figure sans rapport.
+Corrigé en étendant la liste de mots-outils filtrés à leurs équivalents anglais.
+
+\section{Optimisation de la latence}
+\label{sec:optim-latence}
+Deux inefficacités ont été identifiées lors de l'analyse de la latence : (1)~la
+reformulation de la question (un appel LLM) était effectuée deux fois de suite pour
+toute question générale posée depuis l'interface de chat — une fois dans le
+routeur, une seconde fois, redondante, dans le pipeline texte appelé ensuite ; (2)~
+l'index BM25 était reconstruit intégralement (récupération de l'ensemble du corpus
+et recalcul des fréquences de termes) à chaque question, alors que le corpus ne
+change qu'à l'ingestion. Les deux ont été corrigés (paramètre explicite évitant la
+double reformulation ; mise en cache de l'index BM25, invalidée explicitement après
+toute nouvelle ingestion dans le même processus).
+
+\section{Robustesse d'environnement}
+Deux anomalies liées à l'environnement Windows ont également été corrigées : un
+plantage (\texttt{UnicodeEncodeError}) lors de l'affichage d'émojis ou de
+caractères accentués dans la console, causé par l'encodage \texttt{cp1252} par
+défaut de la console Windows, corrigé en forçant l'encodage UTF-8 des flux de
+sortie standard dès le chargement de la configuration ; et une incohérence de
+signature de fonction (\texttt{describe\_figure}) introduite lors d'un
+refactoring, qui rendait le script de légendage enrichi
+(\texttt{scripts/caption\_figures.py}) inutilisable.
+
+
+% ============================================================
+\chapter{Conclusion et perspectives}
+% ============================================================
+
+\section{Bilan}
+Le système développé répond aux objectifs fixés par la fiche de stage : extraction
+structurée sans OCR, indexation vectorielle, retrieval hybride, génération
+contextuelle sourcée, association et analyse multimodale des figures, interface de
+démonstration, et évaluation RAGAS locale. L'essentiel des écarts identifiés en
+cours de projet par rapport au cahier des charges (recours ponctuel à l'OCR,
+couverture d'évaluation initialement limitée à un seul type de question, absence de
+mesure de latence) a été corrigé ; ceux qui subsistent (fiabilité du juge RAGAS
+local, latence contrainte par le matériel) sont documentés comme des compromis
+assumés plutôt que des lacunes non identifiées.
+
+\section{Perspectives}
+Plusieurs pistes d'amélioration ont été identifiées mais n'ont pas pu être
+explorées dans le temps imparti :
+\begin{itemize}
+    \item évaluer un modèle de langage local plus petit (3--4 milliards de
+    paramètres) pour réduire la latence sur un GPU d'entrée de gamme, au prix
+    d'une qualité de réponse à revalider ;
+    \item élargir le jeu de questions de référence RAGAS au-delà de 10 questions
+    pour renforcer la significativité statistique des métriques ;
+    \item explorer une reconnaissance de légende plus robuste face aux mises en
+    page complexes, par exemple via un modèle de détection de mise en page de
+    document plutôt qu'une heuristique fondée sur des règles ;
+    \item étendre le légendage enrichi par modèle de vision (actuellement
+    optionnel car lent) à l'ensemble du corpus pour améliorer la recherche de
+    figures en langage naturel.
+\end{itemize}
+
+
+% ============================================================
+\begin{thebibliography}{99}
+% ============================================================
+% NOTE : vérifier les références exactes (année, numéro arXiv) avant soumission finale.
+
+\bibitem{ragas}
+Es, S., James, J., Espinosa-Anke, L., \& Schockaert, S. (2023).
+\emph{RAGAS: Automated Evaluation of Retrieval Augmented Generation}. arXiv:2309.15217.
+
+\bibitem{bm25}
+Robertson, S., \& Zaragoza, H. (2009).
+\emph{The Probabilistic Relevance Framework: BM25 and Beyond}.
+Foundations and Trends in Information Retrieval, 3(4), 333--389.
+
+\bibitem{bgem3}
+Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., \& Liu, Z. (2024).
+\emph{BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation}. arXiv:2402.03216.
+
+\bibitem{mistral}
+Jiang, A. Q., et al. (2023). \emph{Mistral 7B}. arXiv:2310.06825.
+
+\bibitem{qwenvl}
+Bai, S., et al. (2025). \emph{Qwen2.5-VL Technical Report}. arXiv:2502.13923.
+
+\bibitem{iec62232}
+IEC 62232:2025. \emph{Determination of RF field strength, power density and SAR
+in the vicinity of radiocommunication base stations for the purpose of evaluating
+human exposure}. International Electrotechnical Commission.
+
+\bibitem{ituk52}
+Recommandation UIT-T K.52 (08/2024). \emph{Guidance on complying with limits for
+human exposure to electromagnetic fields}.
+
+\bibitem{ituk91}
+Recommandation UIT-T K.91 (01/2024). \emph{Guidance for assessment, evaluation and
+monitoring of human exposure to radio frequency electromagnetic fields}.
+
+\bibitem{ituk70}
+Recommandation UIT-T K.70 (12/2020). \emph{Mitigation techniques to limit human
+exposure to EMFs in the vicinity of radiocommunication stations}.
+
+\bibitem{ituk100}
+Recommandation UIT-T K.100 (08/2024). \emph{Measurement of radio frequency
+electromagnetic fields to determine compliance with human exposure limits when a
+base station is put into operation}.
+
+\bibitem{ituk61}
+Recommandation UIT-T K.61 (10/2025). \emph{Guidance on measurement and numerical
+prediction of electromagnetic fields for compliance with human exposure limits for
+telecommunication installations}.
+
+\bibitem{chromadb}
+ChromaDB. \emph{The AI-native open-source embedding database}.
+\url{https://www.trychroma.com}
+
+\bibitem{ollama}
+Ollama. \emph{Get up and running with large language models locally}.
+\url{https://ollama.com}
+
+\end{thebibliography}
+
+
+% ============================================================
+\appendix
+\chapter{Annexes}
+% ============================================================
+
+\section{Structure du dépôt de code}
+\begin{lstlisting}[language=bash]
+MultiDocRAG/
+  config.py                 # Configuration centrale du projet
+  app.py                    # Interface Streamlit
+  evaluate.py                # Evaluation RAGAS
+  src/
+    extraction.py            # Extraction texte + tableaux
+    figure_extraction.py     # Extraction des figures + legendes
+    chunking.py
+    embeddings.py
+    indexing.py
+    retrieval.py              # Recherche hybride dense + BM25
+    query_rewrite.py
+    generation.py             # Generation de reponse (LLM texte)
+    vision_qa.py               # Analyse visuelle (modele de vision)
+    figure_search.py
+    table_search.py
+    structured_queries.py
+    meta_handling.py
+    chat_router.py             # Point d'entree unique du chat
+    pipeline.py                 # RAG texte bout en bout
+    ollama_utils.py              # Wrapper Ollama centralise
+  scripts/
+    ingest.py                    # Ingestion CLI
+    caption_figures.py            # Legendage enrichi (optionnel)
+\end{lstlisting}
+
+\section{Extrait : correctif du motif de reconnaissance de légende}
+\begin{lstlisting}[language=Python]
+CAPTION_PATTERN = re.compile(
+    # Numerotation simple ("Figure 3") ET numerotation d'annexe
+    # ("Figure A.3", "Fig. B-1")
+    r"^\s*(figure|fig\.?|abbildung|abb\.?)\s*[A-Za-z]{0,3}[\.\-]?\s*\d+",
+    re.IGNORECASE,
+)
+\end{lstlisting}
+
+\section{Extrait : résultats RAGAS détaillés}
+\begin{footnotesize}
+\begin{longtable}{p{4.2cm}cccc}
+\toprule
+\textbf{Question} & \textbf{Faith.} & \textbf{Rel.} & \textbf{Prec.} & \textbf{Rec.} \\
+\midrule
+\endhead
+Diagramme de rayonnement horizontal & 0,45 & 0,55 & 1,00 & N/A \\
+Montage de validation site au sol & 1,00 & 0,87 & 1,00 & 1,00 \\
+Exemple d'isosurface conformité & 1,00 & 0,92 & 1,00 & 1,00 \\
+Exposure metrics validity (tableau) & 0,86 & 0,73 & 1,00 & N/A \\
+Processus évaluation exposition RF (tableau) & 1,00 & 0,82 & 1,00 & 1,00 \\
+K.52 -- objet de la recommandation & 1,00 & 0,68 & 1,00 & 1,00 \\
+K.91 -- objet de la recommandation & 1,00 & 0,80 & 1,00 & 1,00 \\
+K.70 -- objet de la recommandation & 1,00 & 0,74 & 1,00 & 1,00 \\
+K.100 -- objet de la recommandation & 1,00 & 0,78 & 1,00 & 0,67 \\
+K.61 -- objet de la recommandation & 1,00 & 0,83 & 1,00 & 1,00 \\
+\bottomrule
+\caption{Détail par question — source : \texttt{outputs/evaluation\_results.json}.}
+\end{longtable}
+\end{footnotesize}
+
+\end{document}

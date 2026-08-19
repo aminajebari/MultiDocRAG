@@ -19,9 +19,15 @@ from src.figure_matching import match_figures_to_chunks
 from src.query_rewrite import rewrite_query
 
 
-def answer_question(question: str) -> dict:
+def answer_question(question: str, already_rewritten: bool = False) -> dict:
     """
     Fonction "tout-en-un" : pose une question, retourne une réponse complète.
+
+    `already_rewritten` : mettre à True si l'appelant a DÉJÀ passé `question`
+    par rewrite_query() (c'est le cas de chat_router.py, qui doit de toute façon
+    réécrire la question en amont pour détecter l'intention visuelle) — évite
+    de payer un 2e appel LLM complet (~10-15s) pour réécrire une question déjà
+    réécrite.
 
     Retourne :
         {
@@ -33,7 +39,7 @@ def answer_question(question: str) -> dict:
     """
     # 0. Corriger/clarifier la question (fautes d'orthographe, formulation maladroite)
     #    avant de chercher — améliore la pertinence du retrieval sans changer le sens.
-    corrected_question = rewrite_query(question)
+    corrected_question = question if already_rewritten else rewrite_query(question)
 
     # 1. Retrouver les chunks les plus pertinents
     retrieved_chunks = hybrid_search(corrected_question)

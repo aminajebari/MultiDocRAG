@@ -64,6 +64,12 @@ HYBRID_ALPHA = 0.5
 LLM_PROVIDER = "ollama"
 LLM_MODEL_NAME = "mistral"
 LLM_TEMPERATURE = 0.2
+# CORRECTIF (latence) : sans plafond, le modèle génère parfois des réponses
+# bien plus longues que nécessaire (le temps de génération est ~proportionnel
+# au nombre de tokens produits, le facteur dominant de la latence totale sur
+# un LLM local CPU/GPU limité). Sert de garde-fou dur en complément des
+# consignes de concision déjà données dans les prompts.
+LLM_NUM_PREDICT = 500
 
 # ------------------------------------------------------------------
 # 7. FIGURES
@@ -77,13 +83,38 @@ CAPTION_SEARCH_MARGIN_PT = 70
 # 8. MODÈLE DE VISION (pour interroger le CONTENU des figures/images)
 # ------------------------------------------------------------------
 VISION_MODEL_NAME = "qwen2.5vl"
+VISION_NUM_PREDICT = 400  # voir LLM_NUM_PREDICT — les réponses sur figure doivent rester ciblées
 
 FIGURE_MATCH_THRESHOLD = 0.15
+# CORRECTIF (routage tableau/figure) : chat_router.py ne tentait la recherche
+# de figure/tableau QUE si le message contenait un mot-clé visuel explicite
+# ("figure", "tableau", "montre"...). Or une vraie question sur le CONTENU
+# d'un tableau ("Décrire le processus de l'Exposure metrics validity...") n'a
+# aucune raison de contenir un tel mot — elle ne déclenchait donc jamais la
+# recherche, et aucun tableau n'était jamais affiché. On tente maintenant
+# TOUJOURS la recherche figure/tableau, avec un seuil plus strict que
+# FIGURE_MATCH_THRESHOLD quand aucune intention visuelle explicite n'a été
+# détectée, pour éviter d'attacher une figure/tableau à une question générale
+# qui n'y est que vaguement apparentée.
+# Calibré empiriquement : sur ce corpus (dominé à 95% par un seul document,
+# IEC 62232), une question générale SANS AUCUN rapport avec une figure/tableau
+# obtient quand même un score de 0,41 à 0,50 contre le meilleur figure/tableau
+# du corpus (simple proximité thématique de surface) ; les vraies
+# correspondances observées se situent entre 0,53 et 0,74. 0,55 reste
+# au-dessus du "bruit" mesuré tout en gardant une marge de sécurité.
+FIGURE_MATCH_THRESHOLD_STRICT = 0.55
 
 # ------------------------------------------------------------------
 # 9. OCR DE SECOURS (uniquement pour les figures, PAS pour le document entier)
 # ------------------------------------------------------------------
-OCR_FALLBACK_ENABLED = True
+# CORRECTIF (conformité fiche de stage) : la fiche de stage demande un pipeline
+# d'extraction "sans recours à l'OCR" (PyMuPDF/pdfplumber/OpenCV uniquement).
+# L'extraction PRINCIPALE (texte, tableaux — voir extraction.py) n'a jamais
+# utilisé l'OCR. Ce flag ne concerne QUE le texte à l'intérieur des figures/
+# schémas (axes, étiquettes) quand il n'est pas nativement extractible du PDF —
+# c'était activé par défaut, ce qui contredisait la fiche. Désactivé par défaut
+# désormais ; reste disponible en secours optionnel si besoin (PDF scanné).
+OCR_FALLBACK_ENABLED = False
 OCR_MIN_REAL_TEXT_LENGTH = 30
 TESSERACT_CMD_PATH = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 

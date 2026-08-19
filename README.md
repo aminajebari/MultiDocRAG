@@ -120,13 +120,18 @@ utilisable mais renvoie un message d'erreur clair au lieu de planter (voir
 en arrière-plan (icône dans la barre système) ; dans ce cas `ollama serve` répondra
 que le port est déjà utilisé — c'est normal, le serveur tourne déjà.
 
-### 2.5. (Optionnel) Installer Tesseract OCR
-Sert uniquement de SECOURS pour les figures dont le texte (axes, légendes) n'est pas
-extractible nativement du PDF (ex: figure scannée). Sans Tesseract, tout le reste
-fonctionne normalement — seul ce secours est désactivé silencieusement.
+### 2.5. (Optionnel, DÉSACTIVÉ par défaut) Installer Tesseract OCR
+Conformément à la fiche de stage ("pipeline d'extraction structurée... sans recours à
+l'OCR"), le pipeline d'extraction principal (texte, tableaux) n'utilise JAMAIS l'OCR.
+Ce paramètre (`OCR_FALLBACK_ENABLED` dans `config.py`, `False` par défaut) ne
+concerne QUE le texte à l'intérieur d'une figure/schéma (axes, étiquettes) quand il
+n'est pas nativement extractible du PDF (ex: figure scannée) — et il reste désactivé
+par défaut. Ne l'activez que si vous ingérez des PDF contenant des figures scannées et
+que vous acceptez cette dérogation ponctuelle à la contrainte "sans OCR".
 
-- Windows : installez depuis https://github.com/UB-Mannheim/tesseract/wiki (chemin par
-  défaut attendu : `C:\Program Files\Tesseract-OCR\tesseract.exe`, modifiable via
+Si vous l'activez, installez Tesseract :
+- Windows : depuis https://github.com/UB-Mannheim/tesseract/wiki (chemin par défaut
+  attendu : `C:\Program Files\Tesseract-OCR\tesseract.exe`, modifiable via
   `TESSERACT_CMD_PATH` dans `config.py`).
 - Linux : `sudo apt install tesseract-ocr tesseract-ocr-fra`
 - macOS : `brew install tesseract tesseract-lang`
@@ -218,9 +223,28 @@ python -m scripts.ask_image outputs/figures/mon_fichier_p12_fig0.png "que montre
 ```bash
 python evaluate.py
 ```
-Au premier lancement, un fichier `data/questions_reference.json` est généré
-avec un exemple. Complétez-le avec vos propres questions/réponses de référence,
-puis relancez le script pour obtenir les métriques (fidélité, pertinence, etc.).
+Lit `data/questions_reference.json` (déjà fourni avec 10 questions de référence
+couvrant les 3 types — `"text"`, `"figure"`, `"table"` — et les 6 PDF du corpus de
+test) et calcule, pour chacune, la réponse réelle du système ainsi que 4 métriques
+RAGAS (faithfulness, answer_relevancy, context_precision, context_recall), calculées
+localement via Mistral (pas d'appel OpenAI). La latence de bout en bout de chaque
+question est aussi mesurée et moyennée par type. Résultats détaillés sauvegardés dans
+`outputs/evaluation_results.json`.
+
+Ajoutez vos propres questions en respectant ce format (`"type"` doit valoir `"text"`,
+`"figure"` ou `"table"` selon le module qui doit répondre) :
+```json
+{ "type": "text", "question": "...", "ground_truth": "..." }
+```
+Une question dont le texte commence par `TODO` ou `NON VÉRIFIÉ` est ignorée par
+l'évaluation (pratique pour préparer une question sans avoir encore vérifié sa
+réponse de référence).
+
+⚠️ Avec un LLM local de taille modeste (Mistral-7B) comme "juge" RAGAS (au lieu de
+GPT-4 habituellement utilisé), certaines métriques peuvent occasionnellement renvoyer
+`NaN` — le format de sortie du modèle ne correspond pas toujours à ce que RAGAS
+attend en interne. C'est une limite connue de l'évaluation 100% locale/gratuite, pas
+un bug du pipeline RAG lui-même.
 
 ---
 

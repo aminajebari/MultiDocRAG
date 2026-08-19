@@ -27,9 +27,18 @@ REWRITE_PROMPT_TEMPLATE = """Tu corriges et clarifies une question technique, sa
 
 Tâche :
 1. Corrige les fautes d'orthographe et de frappe.
-2. Clarifie la formulation si elle est maladroite (garde le français ou l'anglais tel quel, ne traduis pas).
+2. Clarifie la formulation si elle est maladroite.
 3. Garde TOUTE l'intention originale (ce qui est demandé, les conditions, les instructions de format).
 4. Ne réponds PAS à la question, ne l'invente pas, ne l'étoffe pas avec des informations que tu ne connais pas.
+
+Règle stricte de langue : NE TRADUIS JAMAIS un mot ou groupe de mots d'une langue vers une autre, même si le
+reste de la question est dans une autre langue — un mélange français/anglais dans la question originale
+(ex: un terme technique laissé en anglais) doit être conservé TEL QUEL, sans le traduire.
+
+Règle stricte d'ordre des mots : ne change JAMAIS l'ordre nom/adjectif d'un groupe nominal, cela peut en
+inverser le sens. Exemple concret : "Antenna variables" signifie "les variables DE l'antenne" (ce que
+l'antenne a comme variables/paramètres) — ne JAMAIS le reformuler en "antennes variables" (des antennes qui
+varient), qui décrit une chose complètement différente.
 
 Réponds UNIQUEMENT avec la question corrigée, sans préambule ni explication.
 
@@ -49,7 +58,9 @@ def rewrite_query(raw_question: str) -> str:
         response = ollama.chat(
             model=LLM_MODEL_NAME,
             messages=[{"role": "user", "content": prompt}],
-            options={"temperature": 0.0},  # déterministe : on veut une correction, pas de créativité
+            # déterministe (une correction, pas de créativité) + plafond de tokens serré :
+            # la sortie attendue est une simple question reformulée, pas un essai.
+            options={"temperature": 0.0, "num_predict": 200},
         )
         rewritten = response["message"]["content"].strip()
         # Garde-fou : si la réponse est vide ou anormalement différente (ex: le

@@ -19,6 +19,7 @@ from src.figure_extraction import extract_all_figures
 from src.chunking import chunk_document
 from src.indexing import index_chunks
 from src.chat_router import route_message
+from src.retrieval import invalidate_bm25_cache
 import json
 
 st.set_page_config(page_title="Assistant Documents Techniques", layout="wide", page_icon="🔧")
@@ -82,6 +83,11 @@ with st.sidebar:
         progress.progress(1.0, text="Indexation légère des figures...")
         from scripts.ingest import index_figures_lightweight
         index_figures_lightweight(all_figures_metadata)
+
+        # Les nouveaux chunks (texte + figures) doivent être visibles par la
+        # recherche BM25 dès la prochaine question, sans redémarrer l'app —
+        # voir src/retrieval.py::invalidate_bm25_cache.
+        invalidate_bm25_cache()
 
         if include_vision_captioning:
             progress.progress(1.0, text="Légendage enrichi (modèle de vision)...")

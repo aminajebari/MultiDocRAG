@@ -108,12 +108,13 @@ def safe_chat(model: str, messages: list[dict], options: dict | None = None) -> 
         raise _translate_error(e, model) from e
 
 
-def safe_chat_with_image(model: str, prompt: str, image_b64: str) -> str:
+def safe_chat_with_image(model: str, prompt: str, image_b64: str, options: dict | None = None) -> str:
     """Variante de safe_chat pour les appels au modèle de vision (avec image en base64)."""
     try:
         response = ollama.chat(
             model=model,
             messages=[{"role": "user", "content": prompt, "images": [image_b64]}],
+            options=options or {},
         )
         return clean_math_notation(response["message"]["content"])
     except Exception as e:

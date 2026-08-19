@@ -55,11 +55,13 @@ est visible dans l'image. N'invente aucun chiffre absent du texte réel fourni.
 """
 
 
-def find_matching_figure(description: str, top_k: int = 3) -> dict | None:
+def find_matching_figure(description: str, top_k: int = 3, threshold: float | None = None) -> dict | None:
     """
     Cherche, parmi les légendes de figures indexées, celle qui correspond le
     mieux à `description`. Retourne None si le meilleur score ne dépasse pas
-    le seuil absolu de confiance (FIGURE_MATCH_THRESHOLD).
+    le seuil de confiance (FIGURE_MATCH_THRESHOLD par défaut, personnalisable
+    via `threshold` — voir chat_router.py qui utilise un seuil plus strict
+    quand la question ne contient aucun mot-clé visuel explicite).
     """
     hits = dense_search_filtered(description, chunk_type="figure_caption", top_k=top_k)
 
@@ -67,7 +69,7 @@ def find_matching_figure(description: str, top_k: int = 3) -> dict | None:
         return None
 
     best = hits[0]
-    if best["dense_score"] < FIGURE_MATCH_THRESHOLD:
+    if best["dense_score"] < (threshold if threshold is not None else FIGURE_MATCH_THRESHOLD):
         return None
 
     meta = best["metadata"]

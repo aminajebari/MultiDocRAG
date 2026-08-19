@@ -23,6 +23,28 @@ from config import TOP_K_DENSE, TOP_K_SPARSE, TOP_K_FINAL, HYBRID_ALPHA
 from src.embeddings import embed_query
 from src.indexing import get_collection, get_all_documents_for_bm25
 
+# CORRECTIF (latence) : sparse_search() reconstruisait l'index BM25 EN ENTIER
+# (récupération de tous les chunks + tokenisation + calcul des fréquences) à
+# CHAQUE question — coûteux et strictement redondant tant que le corpus n'a
+# pas changé. On le construit une seule fois par processus et on le réutilise.
+# invalidate_bm25_cache() doit être appelée après toute nouvelle indexation
+# dans le MÊME processus (ex: upload de PDF depuis l'app Streamlit) pour que
+# les nouveaux chunks soient pris en compte par la recherche sparse.
+_bm25_cache: dict = {"bm25": None, "ids": None, "docs": None, "metas": None}
+
+
+def invalidate_bm25_cache() -> None:
+    """Force la reconstruction de l'index BM25 en mémoire au prochain appel."""
+    _bm25_cache["bm25"] = None
+
+
+def _get_bm25_index() -> tuple:
+    if _bm25_cache["bm25"] is None:
+        ids, docs, metas = get_all_documents_for_bm25()
+        bm25 = BM25Okapi([doc.lower().split() for doc in docs]) if docs else None
+        _bm25_cache.update(bm25=bm25, ids=ids, docs=docs, metas=metas)
+    return _bm25_cache["bm25"], _bm25_cache["ids"], _bm25_cache["docs"], _bm25_cache["metas"]
+
 
 def dense_search(query: str, top_k: int = TOP_K_DENSE) -> list[dict]:
     """Recherche vectorielle (sémantique) dans ChromaDB."""
@@ -74,12 +96,9 @@ def dense_search_filtered(query: str, chunk_type: str, top_k: int = TOP_K_DENSE)
 
 def sparse_search(query: str, top_k: int = TOP_K_SPARSE) -> list[dict]:
     """Recherche par mots-clés (BM25) sur l'ensemble des chunks indexés."""
-    ids, docs, metas = get_all_documents_for_bm25()
-    if not docs:
+    bm25, ids, docs, metas = _get_bm25_index()
+    if not docs or bm25 is None:
         return []
-
-    tokenized_corpus = [doc.lower().split() for doc in docs]
-    bm25 = BM25Okapi(tokenized_corpus)
 
     tokenized_query = query.lower().split()
     scores = bm25.get_scores(tokenized_query)

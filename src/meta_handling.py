@@ -6,7 +6,7 @@ sur l'assistant lui-même. Utilise maintenant src/ollama_utils.safe_chat.
 """
 
 import re
-from config import LLM_MODEL_NAME, LLM_TEMPERATURE
+from config import LLM_MODEL_NAME, LLM_TEMPERATURE, LLM_NUM_PREDICT
 from src.ollama_utils import safe_chat, OllamaUnavailableError
 
 _META_TRANSFORM_PATTERN = re.compile(
@@ -56,7 +56,7 @@ def handle_meta_transform(message: str, previous_answer: str) -> str:
         return safe_chat(
             model=LLM_MODEL_NAME,
             messages=[{"role": "user", "content": prompt}],
-            options={"temperature": LLM_TEMPERATURE},
+            options={"temperature": LLM_TEMPERATURE, "num_predict": LLM_NUM_PREDICT},
         )
     except OllamaUnavailableError as e:
         return str(e)
