@@ -161,7 +161,7 @@ def route_message(user_message: str, history: list[dict] | None = None) -> dict:
             fig_match = None
 
     if fig_match is not None:
-        result = generate_figure_answer(fig_match, corrected_message)
+        result = generate_figure_answer(fig_match, corrected_message, history=history)
         if result["found"]:
             return {
                 "type": "figure",
@@ -176,7 +176,7 @@ def route_message(user_message: str, history: list[dict] | None = None) -> dict:
             }
 
     if table_match is not None:
-        result = generate_table_answer(table_match, corrected_message)
+        result = generate_table_answer(table_match, corrected_message, history=history)
         if result["found"]:
             return {
                 "type": "table",
@@ -192,7 +192,7 @@ def route_message(user_message: str, history: list[dict] | None = None) -> dict:
     # Question générale -> RAG texte, sans image imposée par défaut
     # (corrected_message a déjà été réécrit ci-dessus -> already_rewritten=True
     # pour éviter un 2e appel LLM redondant à rewrite_query dans pipeline.py)
-    text_result = answer_question_text(corrected_message, already_rewritten=True)
+    text_result = answer_question_text(corrected_message, already_rewritten=True, history=history)
 
     figure_path = None
     if explicit_visual_request and text_result["figures"]:

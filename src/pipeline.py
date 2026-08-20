@@ -19,7 +19,7 @@ from src.figure_matching import match_figures_to_chunks
 from src.query_rewrite import rewrite_query
 
 
-def answer_question(question: str, already_rewritten: bool = False) -> dict:
+def answer_question(question: str, already_rewritten: bool = False, history: list[dict] | None = None) -> dict:
     """
     Fonction "tout-en-un" : pose une question, retourne une réponse complète.
 
@@ -28,6 +28,10 @@ def answer_question(question: str, already_rewritten: bool = False) -> dict:
     réécrire la question en amont pour détecter l'intention visuelle) — évite
     de payer un 2e appel LLM complet (~10-15s) pour réécrire une question déjà
     réécrite.
+
+    `history` : derniers échanges de la conversation ([{"role", "content"}, ...],
+    le plus récent en dernier), transmis au LLM pour qu'il comprenne les
+    questions de suivi qui font référence à ce qui précède.
 
     Retourne :
         {
@@ -54,7 +58,7 @@ def answer_question(question: str, already_rewritten: bool = False) -> dict:
         }
 
     # 2. Générer la réponse avec le LLM à partir de ces chunks
-    answer = generate_answer(corrected_question, retrieved_chunks)
+    answer = generate_answer(corrected_question, retrieved_chunks, history=history)
 
     # 3. Trouver les figures associées aux mêmes pages/documents
     figures = match_figures_to_chunks(retrieved_chunks)

@@ -10,9 +10,11 @@ d'Ollama ne fasse planter toute l'application avec une traceback brute.
 
 from config import LLM_MODEL_NAME, LLM_TEMPERATURE, LLM_NUM_PREDICT
 from src.ollama_utils import safe_chat, OllamaUnavailableError
+from src.conversation_context import format_history_block
 
 PROMPT_TEMPLATE = """Tu es un assistant technique spécialisé dans les documents normatifs et techniques (normes IEC, UIT-T, manuels d'équipements).
 
+{history_block}
 Réponds à la question UNIQUEMENT à partir du contexte fourni ci-dessous.
 Si le contexte ne permet pas de répondre, dis clairement que l'information n'est pas disponible dans les documents fournis.
 Cite systématiquement le document source et le numéro de page entre parenthèses, par exemple (source: norme_IEC61850.pdf, page 12).
@@ -49,13 +51,16 @@ def build_context(chunks: list[dict]) -> str:
     return "\n\n---\n\n".join(blocks)
 
 
-def generate_answer(question: str, retrieved_chunks: list[dict]) -> str:
+def generate_answer(question: str, retrieved_chunks: list[dict], history: list[dict] | None = None) -> str:
     """
-    Appelle le LLM (via Ollama) avec le contexte + la question, retourne la réponse texte.
-    Si Ollama est indisponible, retourne un message d'erreur clair au lieu de planter.
+    Appelle le LLM (via Ollama) avec l'historique + le contexte + la question, retourne
+    la réponse texte. Si Ollama est indisponible, retourne un message d'erreur clair
+    au lieu de planter.
     """
     context = build_context(retrieved_chunks)
-    prompt = PROMPT_TEMPLATE.format(context=context, question=question)
+    prompt = PROMPT_TEMPLATE.format(
+        history_block=format_history_block(history), context=context, question=question
+    )
 
     try:
         return safe_chat(

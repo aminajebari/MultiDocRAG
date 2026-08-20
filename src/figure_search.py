@@ -13,10 +13,13 @@ from config import FIGURE_MATCH_THRESHOLD
 from src.retrieval import dense_search_filtered
 from src.vision_qa import ask_vision_raw
 from src.query_rewrite import rewrite_query
+from src.conversation_context import format_history_block
 
 NO_ANSWER = "Je n'ai pas de réponse."
 
 STRICT_ANALYSIS_PROMPT_TEMPLATE = """Tu analyses UNE figure technique extraite d'un document normatif/technique.
+
+{history_block}
 
 Règle stricte : base ta réponse UNIQUEMENT sur ce qui est visible dans cette courbe/figure
 et sur le texte réel fourni ci-dessous. N'invente JAMAIS de valeur numérique, d'unité ou
@@ -86,9 +89,10 @@ def find_matching_figure(description: str, top_k: int = 3, threshold: float | No
     }
 
 
-def generate_figure_answer(match: dict, question: str) -> dict:
+def generate_figure_answer(match: dict, question: str, history: list[dict] | None = None) -> dict:
     """Construit la réponse finale (analyse + image) à partir d'une figure déjà trouvée."""
     prompt = STRICT_ANALYSIS_PROMPT_TEMPLATE.format(
+        history_block=format_history_block(history),
         no_answer=NO_ANSWER,
         caption=match["caption"] or "(aucune légende d'origine trouvée)",
         text_in_figure=match["text_in_figure"] or "(aucun texte extrait pour cette figure)",

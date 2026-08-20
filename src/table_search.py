@@ -11,10 +11,12 @@ from config import FIGURE_MATCH_THRESHOLD, LLM_MODEL_NAME, LLM_TEMPERATURE, LLM_
 from src.retrieval import dense_search_filtered
 from src.query_rewrite import rewrite_query
 from src.ollama_utils import safe_chat, OllamaUnavailableError
+from src.conversation_context import format_history_block
 
 NO_ANSWER = "Je n'ai pas de réponse."
 
-TABLE_EXPLAIN_PROMPT = """Voici un tableau extrait d'un document technique/normatif (issu de {source}, page {page}) :
+TABLE_EXPLAIN_PROMPT = """{history_block}
+Voici un tableau extrait d'un document technique/normatif (issu de {source}, page {page}) :
 
 {table_markdown}
 
@@ -59,9 +61,10 @@ def find_matching_table(description: str, top_k: int = 3, threshold: float | Non
     }
 
 
-def generate_table_answer(match: dict, question: str) -> dict:
+def generate_table_answer(match: dict, question: str, history: list[dict] | None = None) -> dict:
     """Construit la réponse finale (explication du tableau) à partir d'un tableau déjà trouvé."""
     prompt = TABLE_EXPLAIN_PROMPT.format(
+        history_block=format_history_block(history),
         source=match["source"],
         page=match["page_number"],
         table_markdown=match["table_markdown"],
