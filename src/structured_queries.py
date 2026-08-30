@@ -26,21 +26,24 @@ from config import FIGURES_DIR
 from src.indexing import get_collection
 
 _COUNT_PATTERN = re.compile(
-    r"\b(combien|quel est le nombre|nombre de|how many|number of|count)\b",
+    r"\b(combien|quel est le nombre|nombre de|how many|number of|count)\b"
+    r"|كم\s|عدد|ما\s*عدد",
     re.IGNORECASE,
 )
 
 _LIST_TRIGGER_PATTERN = re.compile(
     r"\b(liste[zr]?|donne[- ]?moi (la liste|tous|toutes|ces)|"
-    r"montre[- ]?moi (tous|toutes|ces)|show me all|\blist\b|énumère)\b",
+    r"montre[- ]?moi (tous|toutes|ces)|show me all|\blist\b|énumère)\b"
+    r"|اذكر|اعرض|أعرض|قائمة|كل\s|جميع|كافة",
     re.IGNORECASE,
 )
 
 _FIGURE_KEYWORDS = re.compile(
-    r"\b(images?|photos?|figures?|diagrammes?|sch[ée]mas?|courbes?|pictures?|graphiques?)\b",
+    r"\b(images?|photos?|figures?|diagrammes?|sch[ée]mas?|courbes?|pictures?|graphiques?)\b"
+    r"|صور|صورة|شكل|أشكال|اشكال|رسم|رسوم|مخطط|مخططات|منحنى|منحنيات",
     re.IGNORECASE,
 )
-_TABLE_KEYWORDS = re.compile(r"\b(tableaux?|tables?)\b", re.IGNORECASE)
+_TABLE_KEYWORDS = re.compile(r"\b(tableaux?|tables?)\b|جدول|جداول|الجدول|الجداول", re.IGNORECASE)
 
 # Mots à retirer du message avant de juger s'il reste un descripteur précis
 _GENERIC_STOPWORDS = {
@@ -50,6 +53,10 @@ _GENERIC_STOPWORDS = {
     "photos", "photo", "diagrammes", "diagramme", "schémas", "schéma",
     "courbes", "courbe", "pictures", "picture", "graphiques", "graphique",
     "s'il", "vous", "plait", "plaît", "svp",
+    # Mots génériques arabes (demande de liste : « اذكر كل الجداول »).
+    "اذكر", "اعرض", "أعرض", "قائمة", "كل", "جميع", "كافة", "لي", "من", "فضلك",
+    "الصور", "صور", "صورة", "الأشكال", "أشكال", "اشكال", "الشكل", "شكل",
+    "الجداول", "جداول", "الجدول", "جدول", "الرسوم", "المخططات", "المنحنيات",
 }
 
 

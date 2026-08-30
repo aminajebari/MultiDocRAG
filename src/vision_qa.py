@@ -9,13 +9,30 @@ panne d'Ollama ne fasse planter toute l'application.
 """
 
 import base64
-from config import VISION_MODEL_NAME, VISION_NUM_PREDICT
+from pathlib import Path
+from config import VISION_MODEL_NAME, VISION_NUM_PREDICT, FIGURES_DIR
 from src.ollama_utils import safe_chat_with_image, OllamaUnavailableError
+from src.lang_utils import detect_question_language, language_name
+
+
+def resolve_figure_path(stored_path: str) -> Path:
+    """
+    Les chemins de figures indexés en base sont des chemins absolus figés au
+    moment de l'extraction (voir figure_extraction.py), donc valables
+    uniquement sur l'OS/la machine d'origine (ex: chemin Windows avec des
+    "\\", invalide tel quel sous WSL/Linux). Si le chemin littéral n'existe
+    pas, on retombe sur FIGURES_DIR + nom de fichier.
+    """
+    path = Path(stored_path)
+    if path.exists():
+        return path
+    filename = stored_path.replace("\\", "/").rsplit("/", 1)[-1]
+    return FIGURES_DIR / filename
 
 
 def _encode_image(image_path: str) -> str:
     """Encode une image en base64, format attendu par l'API Ollama pour les modèles multimodaux."""
-    with open(image_path, "rb") as f:
+    with open(resolve_figure_path(image_path), "rb") as f:
         return base64.b64encode(f.read()).decode("utf-8")
 
 
@@ -82,10 +99,14 @@ def ask_about_figure(image_path: str, question: str, caption: str = "", text_in_
         "\\text{...}, \\frac{...}, accolades {}) — texte simple et lisible uniquement.\n\n"
         "Règle de langue : réponds TOUJOURS dans la même langue que la question posée "
         "ci-dessous (question en anglais -> réponse en anglais ; question en français -> "
-        "réponse en français), même si la légende ou le texte extrait sont dans une autre langue."
+        "réponse en français ; question en arabe -> réponse en arabe), même si la légende "
+        "ou le texte extrait sont dans une autre langue."
         + _build_caption_context(caption)
         + _build_real_text_context(text_in_figure)
         + f"\n\nQuestion : {question}"
+        + f"\n\nConsigne finale, prioritaire sur toute autre consigne : rédige ta réponse "
+          f"ENTIÈREMENT en {language_name(detect_question_language(question))}, même si la "
+          f"légende ou le texte extrait ci-dessus sont dans une autre langue."
     )
     return ask_vision_raw(image_path, prompt)
 

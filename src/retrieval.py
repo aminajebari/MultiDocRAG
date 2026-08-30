@@ -17,6 +17,8 @@ des deux mondes : précision sur les termes techniques + compréhension
 du sens général.
 """
 
+import re
+
 from rank_bm25 import BM25Okapi
 
 from config import TOP_K_DENSE, TOP_K_SPARSE, TOP_K_FINAL, HYBRID_ALPHA
@@ -32,6 +34,25 @@ from src.indexing import get_collection, get_all_documents_for_bm25
 # les nouveaux chunks soient pris en compte par la recherche sparse.
 _bm25_cache: dict = {"bm25": None, "ids": None, "docs": None, "metas": None}
 
+# Diacritiques arabes (tashkîl) + tatwîl (ـ, allongement purement graphique).
+_ARABIC_DIACRITICS = re.compile(r"[ًٌٍَُِّْٰـ]")
+
+
+def _tokenize(text: str) -> list[str]:
+    """
+    Tokenisation partagée entre la construction de l'index BM25 et la requête
+    (elles DOIVENT être identiques, sinon les termes ne correspondent plus).
+
+    Pour l'arabe : on retire les diacritiques et le tatwîl, et on normalise
+    les variantes d'une même lettre (أ إ آ -> ا, ى -> ي, ة -> ه) — les textes
+    et les questions ne les écrivent pas de façon cohérente, sans quoi
+    « الهوائي » et « الهوائى » seraient traités comme deux mots différents.
+    Sans effet sur le français/anglais.
+    """
+    text = _ARABIC_DIACRITICS.sub("", text.lower())
+    text = text.translate(str.maketrans("أإآىة", "ااايه"))
+    return text.split()
+
 
 def invalidate_bm25_cache() -> None:
     """Force la reconstruction de l'index BM25 en mémoire au prochain appel."""
@@ -41,7 +62,7 @@ def invalidate_bm25_cache() -> None:
 def _get_bm25_index() -> tuple:
     if _bm25_cache["bm25"] is None:
         ids, docs, metas = get_all_documents_for_bm25()
-        bm25 = BM25Okapi([doc.lower().split() for doc in docs]) if docs else None
+        bm25 = BM25Okapi([_tokenize(doc) for doc in docs]) if docs else None
         _bm25_cache.update(bm25=bm25, ids=ids, docs=docs, metas=metas)
     return _bm25_cache["bm25"], _bm25_cache["ids"], _bm25_cache["docs"], _bm25_cache["metas"]
 
@@ -100,7 +121,7 @@ def sparse_search(query: str, top_k: int = TOP_K_SPARSE) -> list[dict]:
     if not docs or bm25 is None:
         return []
 
-    tokenized_query = query.lower().split()
+    tokenized_query = _tokenize(query)
     scores = bm25.get_scores(tokenized_query)
 
     # trier par score décroissant et garder les top_k

@@ -22,6 +22,7 @@ pas le modèle de vision, car c'est une tâche purement textuelle et rapide.
 
 import ollama
 from config import LLM_MODEL_NAME
+from src.lang_utils import is_arabic
 
 REWRITE_PROMPT_TEMPLATE = """Tu corriges et clarifies une question technique, sans changer son sens ni ajouter d'information.
 
@@ -53,6 +54,15 @@ def rewrite_query(raw_question: str) -> str:
     En cas d'échec (Ollama indisponible, erreur), retourne la question originale
     telle quelle plutôt que de faire planter le pipeline.
     """
+    # Le prompt de réécriture est entièrement en français et demande de
+    # "corriger les fautes" : sur une question en écriture arabe, un modèle
+    # léger (mistral 7B) la traduit ou la déforme systématiquement, ce qui
+    # pollue ensuite la recherche vectorielle. La recherche dense (bge-m3,
+    # multilingue) tolère très bien une question brute non réécrite — on
+    # renvoie donc la question telle quelle pour l'arabe.
+    if is_arabic(raw_question):
+        return raw_question
+
     prompt = REWRITE_PROMPT_TEMPLATE.format(raw_question=raw_question)
     try:
         response = ollama.chat(

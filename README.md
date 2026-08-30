@@ -157,6 +157,19 @@ Placez vos fichiers PDF (normes, manuels, rapports) dans le dossier :
 data/pdfs/
 ```
 
+**Langues acceptées : français, anglais et arabe.** Le modèle d'embedding
+(`BAAI/bge-m3`) est multilingue : un PDF arabe est extrait, indexé et
+interrogeable comme les autres, y compris avec une question posée en arabe
+(la réponse est alors rédigée en arabe). La détection de langue de la
+question (`src/lang_utils.py`) reconnaît l'écriture arabe et l'impose comme
+langue de réponse ; la question arabe n'est pas réécrite par le petit LLM
+(qui la déformerait) mais envoyée telle quelle au retrieval ; la recherche
+par mots-clés (BM25) normalise les diacritiques/variantes de lettres
+arabes. **Réserve : un PDF arabe SCANNÉ (image, texte non encodé) reste
+illisible sans OCR** — activez alors `OCR_FALLBACK_ENABLED` (voir §2.5) et
+installez le pack de langue `tesseract-ocr-ara`, et ajoutez `ara` à
+`OCR_LANGUAGES` dans `config.py` (ex: `"eng+fra+ara"`).
+
 ### 3.3. Lancer l'ingestion (extraction + indexation)
 ```bash
 python scripts/ingest.py
@@ -241,10 +254,12 @@ l'évaluation (pratique pour préparer une question sans avoir encore vérifié 
 réponse de référence).
 
 ⚠️ Avec un LLM local de taille modeste (Mistral-7B) comme "juge" RAGAS (au lieu de
-GPT-4 habituellement utilisé), certaines métriques peuvent occasionnellement renvoyer
-`NaN` — le format de sortie du modèle ne correspond pas toujours à ce que RAGAS
-attend en interne. C'est une limite connue de l'évaluation 100% locale/gratuite, pas
-un bug du pipeline RAG lui-même.
+GPT-4 habituellement utilisé), certaines métriques peuvent occasionnellement échouer
+— le format de sortie du modèle ne correspond pas toujours à ce que RAGAS attend en
+interne. Ces scores sont enregistrés comme `null` (JSON valide) et exclus des
+moyennes dans `metrics_summary`. C'est une limite connue de l'évaluation 100%
+locale/gratuite, pas un bug du pipeline RAG lui-même. Si Ollama n'est pas démarré,
+l'évaluation s'arrête sans écraser `outputs/evaluation_results.json`.
 
 ---
 

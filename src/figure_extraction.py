@@ -32,6 +32,7 @@ from config import (
     CAPTION_SEARCH_MARGIN_PT,
     OCR_FALLBACK_ENABLED,
     TESSERACT_CMD_PATH,
+    OCR_LANGUAGES,
 )
 
 _OCR_AVAILABLE = False
@@ -338,7 +339,7 @@ def _ocr_fallback(crop_image: np.ndarray) -> str:
         return ""
     try:
         rgb = cv2.cvtColor(crop_image, cv2.COLOR_BGR2RGB)
-        text = pytesseract.image_to_string(rgb, lang="eng+fra")
+        text = pytesseract.image_to_string(rgb, lang=OCR_LANGUAGES)
         lines = [line.strip() for line in text.splitlines() if line.strip()]
         return "\n".join(lines)
     except Exception as e:

@@ -21,6 +21,17 @@ for _stream in (sys.stdout, sys.stderr):
     if _stream is not None and hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
+# CORRECTIF (Windows « Application Control ») : sur certaines machines, Smart
+# App Control / WDAC bloque la DLL native de grpc, et `import chromadb`
+# plante car ChromaDB importe sans condition l'exporteur OpenTelemetry
+# OTLP/gRPC. config.py étant importé en tout premier, on installe ici (avant
+# tout import de chromadb) un stub inoffensif — sans aucun effet si grpc se
+# charge normalement. Détail : src/_grpc_shim.py.
+try:
+    from src import _grpc_shim  # noqa: F401
+except Exception:
+    pass
+
 # ------------------------------------------------------------------
 # 1. CHEMINS DU PROJET
 # ------------------------------------------------------------------
@@ -117,6 +128,11 @@ FIGURE_MATCH_THRESHOLD_STRICT = 0.55
 OCR_FALLBACK_ENABLED = False
 OCR_MIN_REAL_TEXT_LENGTH = 30
 TESSERACT_CMD_PATH = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+# Langues passées à Tesseract (format "xxx+yyy"). Chaque code doit avoir son
+# pack installé (ex: tesseract-ocr-ara pour "ara"). Ajoutez "ara" si vous
+# ingérez des figures/schémas arabes SCANNÉS dont le texte n'est pas
+# nativement extractible du PDF.
+OCR_LANGUAGES = "eng+fra"
 
 # ------------------------------------------------------------------
 # 10. LÉGENDAGE AUTOMATIQUE DES FIGURES À L'INGESTION (NOUVEAU)

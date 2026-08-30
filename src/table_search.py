@@ -12,6 +12,7 @@ from src.retrieval import dense_search_filtered
 from src.query_rewrite import rewrite_query
 from src.ollama_utils import safe_chat, OllamaUnavailableError
 from src.conversation_context import format_history_block
+from src.lang_utils import detect_question_language, language_name
 
 NO_ANSWER = "Je n'ai pas de réponse."
 
@@ -32,12 +33,17 @@ texte simple et lisible uniquement.
 
 Règle de langue : réponds TOUJOURS dans la même langue que la question de
 l'utilisateur (question en anglais -> réponse en anglais ; question en
-français -> réponse en français), même si le tableau ci-dessus est dans une
-autre langue.
+français -> réponse en français ; question en arabe -> réponse en arabe),
+même si le tableau ci-dessus est dans une autre langue.
 
 Si l'information demandée n'y figure pas, dis-le simplement dans la langue de la
-question (l'équivalent de « {no_answer} » en français, ou "I don't have an answer."
-en anglais) — ne réponds JAMAIS en français si la question était posée en anglais.
+question (l'équivalent de « {no_answer} » en français, "I don't have an answer."
+en anglais, « لا أملك إجابة. » en arabe) — ne réponds JAMAIS dans une autre
+langue que celle de la question.
+
+Consigne finale, prioritaire sur toute autre consigne : rédige ta réponse
+ENTIÈREMENT en {answer_language}, même si le tableau ci-dessus est dans une
+autre langue.
 """
 
 
@@ -70,6 +76,7 @@ def generate_table_answer(match: dict, question: str, history: list[dict] | None
         table_markdown=match["table_markdown"],
         question=question,
         no_answer=NO_ANSWER,
+        answer_language=language_name(detect_question_language(question)),
     )
 
     try:

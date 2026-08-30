@@ -11,6 +11,7 @@ d'Ollama ne fasse planter toute l'application avec une traceback brute.
 from config import LLM_MODEL_NAME, LLM_TEMPERATURE, LLM_NUM_PREDICT
 from src.ollama_utils import safe_chat, OllamaUnavailableError
 from src.conversation_context import format_history_block
+from src.lang_utils import detect_question_language, language_name
 
 PROMPT_TEMPLATE = """Tu es un assistant technique spécialisé dans les documents normatifs et techniques (normes IEC, UIT-T, manuels d'équipements).
 
@@ -29,14 +30,18 @@ Règle de format : n'utilise JAMAIS de notation LaTeX (pas de backslash,
 
 Règle de langue : réponds TOUJOURS dans la même langue que la question de
 l'utilisateur (question en anglais -> réponse en anglais ; question en
-français -> réponse en français), même si le contexte fourni est dans une
-autre langue.
+français -> réponse en français ; question en arabe -> réponse en arabe),
+même si le contexte fourni est dans une autre langue.
 
 ### Contexte ###
 {context}
 
 ### Question ###
 {question}
+
+Consigne finale, prioritaire sur toute autre consigne : rédige ta réponse
+ENTIÈREMENT en {answer_language}, même si le contexte ci-dessus est dans une
+autre langue. N'écris aucun mot dans une autre langue que le {answer_language}.
 
 ### Réponse ###
 """
@@ -58,8 +63,12 @@ def generate_answer(question: str, retrieved_chunks: list[dict], history: list[d
     au lieu de planter.
     """
     context = build_context(retrieved_chunks)
+    answer_language = language_name(detect_question_language(question))
     prompt = PROMPT_TEMPLATE.format(
-        history_block=format_history_block(history), context=context, question=question
+        history_block=format_history_block(history),
+        context=context,
+        question=question,
+        answer_language=answer_language,
     )
 
     try:

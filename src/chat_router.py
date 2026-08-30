@@ -36,7 +36,10 @@ from src.meta_handling import (
     handle_self_referential_question,
 )
 
-_TABLE_INTENT_PATTERN = re.compile(r"\b(tableau|tableaux|table|tables)\b", re.IGNORECASE)
+_TABLE_INTENT_PATTERN = re.compile(
+    r"\b(tableau|tableaux|table|tables)\b|جدول|جداول|الجدول|الجداول",
+    re.IGNORECASE,
+)
 
 _FIGURE_INTENT_PATTERN = re.compile(
     r"\b("
@@ -44,7 +47,8 @@ _FIGURE_INTENT_PATTERN = re.compile(
     r"diagramme?|graphique|photo|dessin|illustration|plan|"
     r"show|see|picture|pictures|display|drawing|diagram|chart|plot|graph|curve|"
     r"view|look"
-    r")\b",
+    r")\b"
+    r"|صورة|صور|شكل|أشكال|اشكال|رسم|رسوم|مخطط|مخططات|منحنى|منحنيات|أظهر|اظهر|أعرض|اعرض",
     re.IGNORECASE,
 )
 

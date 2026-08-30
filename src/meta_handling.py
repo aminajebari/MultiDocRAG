@@ -8,6 +8,7 @@ sur l'assistant lui-même. Utilise maintenant src/ollama_utils.safe_chat.
 import re
 from config import LLM_MODEL_NAME, LLM_TEMPERATURE, LLM_NUM_PREDICT
 from src.ollama_utils import safe_chat, OllamaUnavailableError
+from src.lang_utils import detect_question_language
 
 _META_TRANSFORM_PATTERN = re.compile(
     r"\b("
@@ -17,7 +18,9 @@ _META_TRANSFORM_PATTERN = re.compile(
     r"explique autrement|explain differently|explain again|"
     r"plus simple|plus court|plus clair|"
     r"en anglais|in english|en fran[çc]ais|in french"
-    r")\b",
+    r")\b"
+    r"|ترجم|ترجمة|لخّص|لخص|تلخيص|أعد صياغة|اعد صياغة|صِغ|بشكل أبسط|"
+    r"بالعربية|بالعربي|بالإنجليزية|بالانجليزية|بالفرنسية",
     re.IGNORECASE,
 )
 
@@ -27,7 +30,8 @@ _SELF_REFERENTIAL_PATTERN = re.compile(
     r"are you (accurate|reliable|sure|precise)|call yourself|"
     r"what model|quel mod[èe]le|es[- ]tu claude|are you claude|"
     r"comment tu fonctionnes|how do you work|ton avis|your opinion"
-    r")\b",
+    r")\b"
+    r"|من أنت|من انت|ما هو النموذج|أي نموذج|هل أنت claude|كيف تعمل",
     re.IGNORECASE,
 )
 
@@ -62,15 +66,28 @@ def handle_meta_transform(message: str, previous_answer: str) -> str:
         return str(e)
 
 
+_SELF_ANSWER_AR = (
+    "أنا مساعد محلي (لستُ Claude) يعتمد على نماذج مفتوحة المصدر تعمل عبر Ollama — "
+    "نموذج لغوي نصي (Mistral) للأسئلة العامة، ونموذج رؤية (Qwen2.5-VL) لتحليل الأشكال. "
+    "ليس لديّ حكم على مدى موثوقيتي: إجاباتي مبنية لتبقى مرتبطة تمامًا بالمحتوى المُستخرَج "
+    "فعليًا من المستندات المفهرسة، وأصرّح بوضوح بأنني لا أعرف بدلًا من تأليف معلومة عندما "
+    "لا ترد في المستندات. هذا السؤال لا يخص محتوى مستند، لذلك لا أجيب عنه بالاستشهاد بمصدر."
+)
+
+_SELF_ANSWER_FR = (
+    "Je suis un assistant local (pas Claude) qui s'appuie sur des modèles open-source "
+    "exécutés via Ollama — un LLM texte (Mistral) pour les questions générales, et un "
+    "modèle de vision (Qwen2.5-VL) pour analyser les figures. Je n'ai pas de jugement "
+    "sur ma propre fiabilité : mes réponses sont construites pour rester strictement "
+    "ancrées sur le contenu réellement extrait des documents indexés, et je réponds "
+    "explicitement que je ne sais pas plutôt que d'inventer quand l'information n'y "
+    "figure pas. Cette question ne concerne pas le contenu d'un document, donc je n'y "
+    "réponds pas en citant une source."
+)
+
+
 def handle_self_referential_question(message: str) -> str:
     """Réponse honnête et directe à une question sur l'assistant lui-même."""
-    return (
-        "Je suis un assistant local (pas Claude) qui s'appuie sur des modèles open-source "
-        "exécutés via Ollama — un LLM texte (Mistral) pour les questions générales, et un "
-        "modèle de vision (Qwen2.5-VL) pour analyser les figures. Je n'ai pas de jugement "
-        "sur ma propre fiabilité : mes réponses sont construites pour rester strictement "
-        "ancrées sur le contenu réellement extrait des documents indexés, et je réponds "
-        "explicitement que je ne sais pas plutôt que d'inventer quand l'information n'y "
-        "figure pas. Cette question ne concerne pas le contenu d'un document, donc je n'y "
-        "réponds pas en citant une source."
-    )
+    if detect_question_language(message) == "ar":
+        return _SELF_ANSWER_AR
+    return _SELF_ANSWER_FR

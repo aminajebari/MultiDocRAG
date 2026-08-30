@@ -38,9 +38,19 @@ def split_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVE
     while start < text_length:
         end = min(start + chunk_size, text_length)
 
-        # Chercher le point de coupure "propre" le plus proche (dernier '.' ou '\n')
+        # Chercher le point de coupure "propre" le plus proche : fin de phrase
+        # (point latin, mais aussi ponctuation de fin de phrase arabe : « ؟ »
+        # point d'interrogation, « ؛ » point-virgule, « ۔ » point) ou saut de
+        # ligne. Sans les variantes arabes, un texte arabe (sans « . » latin)
+        # n'aurait aucun point de coupure propre et serait tranché en plein mot.
         if end < text_length:
-            cut_candidates = [text.rfind(".", start, end), text.rfind("\n", start, end)]
+            cut_candidates = [
+                text.rfind(".", start, end),
+                text.rfind("\n", start, end),
+                text.rfind("؟", start, end),
+                text.rfind("؛", start, end),
+                text.rfind("۔", start, end),
+            ]
             best_cut = max(cut_candidates)
             if best_cut > start + int(chunk_size * 0.5):  # éviter des chunks trop courts
                 end = best_cut + 1

@@ -19,6 +19,7 @@ Usage :
 """
 
 import json
+import math
 import time
 from pathlib import Path
 
@@ -36,10 +37,61 @@ from src.pipeline import answer_question as answer_question_text
 from src.figure_search import find_matching_figure, generate_figure_answer
 from src.table_search import find_matching_table, generate_table_answer
 from src.embeddings import embed_texts, embed_query
+from src.ollama_utils import OllamaUnavailableError, safe_chat
 from config import BASE_DIR, LLM_MODEL_NAME
 
 QUESTIONS_FILE = BASE_DIR / "data" / "questions_reference.json"
 NO_ANSWER = "Je n'ai pas de réponse."
+METRIC_KEYS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
+
+
+def _to_json_safe(value):
+    """Convertit numpy / NaN / Inf en types JSON valides (NaN et Inf -> null)."""
+    if isinstance(value, dict):
+        return {k: _to_json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_to_json_safe(v) for v in value]
+    if hasattr(value, "item") and not isinstance(value, (bytes, str)):
+        try:
+            value = value.item()
+        except (ValueError, AttributeError):
+            pass
+    if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
+        return None
+    return value
+
+
+def _metrics_summary(records: list[dict]) -> dict:
+    """Moyennes RAGAS en ignorant les scores absents (null / NaN)."""
+    summary = {}
+    for key in METRIC_KEYS:
+        values = []
+        for record in records:
+            value = record.get(key)
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                continue
+            if isinstance(value, float) and math.isnan(value):
+                continue
+            values.append(value)
+        summary[key] = {
+            "avg": (sum(values) / len(values)) if values else None,
+            "count": len(values),
+        }
+    return summary
+
+
+def _ensure_ollama_available() -> bool:
+    """Évite d'écraser les résultats existants si Ollama est à l'arrêt."""
+    try:
+        safe_chat(
+            model=LLM_MODEL_NAME,
+            messages=[{"role": "user", "content": "ping"}],
+            options={"temperature": 0.0, "num_predict": 1},
+        )
+        return True
+    except OllamaUnavailableError as e:
+        print(str(e))
+        return False
 
 
 class LocalEmbeddings(LangchainEmbeddingsBase):
@@ -99,6 +151,11 @@ def answer_and_get_context(item: dict) -> tuple[str, list[str]]:
 def run_evaluation():
     questions_data = load_questions()
     if not questions_data:
+        return
+
+    if not _ensure_ollama_available():
+        print("❌ Évaluation annulée : Ollama n'est pas accessible. "
+              "Les résultats existants n'ont pas été écrasés.")
         return
 
     todo_items = [q for q in questions_data if q["question"].strip().startswith("TODO")
@@ -168,15 +225,27 @@ def run_evaluation():
         print(f"  - {q_type} : {type_avg:.1f}s (n={len(values)})")
         latency_summary["by_type"][q_type] = {"avg_s": type_avg, "count": len(values)}
 
-    records_with_latency = scores.to_pandas().to_dict(orient="records")
+    records_with_latency = _to_json_safe(scores.to_pandas().to_dict(orient="records"))
     for record, elapsed in zip(records_with_latency, latencies_s):
         record["latency_s"] = round(elapsed, 2)
+
+    metrics_summary = _metrics_summary(records_with_latency)
+    latency_summary = _to_json_safe(latency_summary)
+
+    print("\n=== Moyennes RAGAS (scores nuls/NaN ignorés) ===")
+    for key, info in metrics_summary.items():
+        avg_str = f"{info['avg']:.4f}" if info["avg"] is not None else "n/a"
+        print(f"  - {key} : {avg_str} (n={info['count']})")
 
     output_path = BASE_DIR / "outputs" / "evaluation_results.json"
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(
-            {"per_question": records_with_latency, "latency_summary": latency_summary},
-            f, indent=2, ensure_ascii=False,
+            {
+                "per_question": records_with_latency,
+                "metrics_summary": metrics_summary,
+                "latency_summary": latency_summary,
+            },
+            f, indent=2, ensure_ascii=False, allow_nan=False,
         )
     print(f"\nRésultats détaillés (métriques RAGAS + latence) sauvegardés dans {output_path}")
 

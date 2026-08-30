@@ -11,9 +11,10 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from config import FIGURE_MATCH_THRESHOLD
 from src.retrieval import dense_search_filtered
-from src.vision_qa import ask_vision_raw
+from src.vision_qa import ask_vision_raw, resolve_figure_path
 from src.query_rewrite import rewrite_query
 from src.conversation_context import format_history_block
+from src.lang_utils import detect_question_language, language_name
 
 NO_ANSWER = "Je n'ai pas de réponse."
 
@@ -25,8 +26,8 @@ Règle stricte : base ta réponse UNIQUEMENT sur ce qui est visible dans cette c
 et sur le texte réel fourni ci-dessous. N'invente JAMAIS de valeur numérique, d'unité ou
 d'étiquette qui n'y figure pas explicitement. Si l'information demandée n'apparaît pas
 clairement, dis-le simplement dans la langue de la question (l'équivalent de « {no_answer} »
-en français, ou "I don't have an answer." en anglais) — ne réponds JAMAIS en français si
-la question était posée en anglais.
+en français, "I don't have an answer." en anglais, « لا أملك إجابة. » en arabe) — ne
+réponds JAMAIS dans une autre langue que celle de la question.
 
 Règle de format : n'utilise JAMAIS de notation LaTeX ou de code mathématique brut
 (pas de backslash, pas de \\text{{...}}, \\frac{{...}}, accolades {{}}). Écris les
@@ -35,8 +36,9 @@ ou "β" — jamais "\\beta" ou "\\text{{eff}}").
 
 Règle de langue : réponds TOUJOURS dans la même langue que la question de
 l'utilisateur (question en anglais -> réponse en anglais ; question en
-français -> réponse en français), même si la légende d'origine ou le texte
-extrait ci-dessous sont dans une autre langue.
+français -> réponse en français ; question en arabe -> réponse en arabe),
+même si la légende d'origine ou le texte extrait ci-dessous sont dans une
+autre langue.
 
 Règle de pertinence : réponds D'ABORD et STRICTEMENT à la question posée. N'ajoute
 des détails supplémentaires (tendance générale, comparaison, contexte normatif...)
@@ -55,6 +57,10 @@ Question de l'utilisateur : {question}
 
 Réponds à cette question précise, en restant fidèle aux valeurs ci-dessus et à ce qui
 est visible dans l'image. N'invente aucun chiffre absent du texte réel fourni.
+
+Consigne finale, prioritaire sur toute autre consigne : rédige ta réponse
+ENTIÈREMENT en {answer_language}, même si la légende ou le texte extrait
+ci-dessus sont dans une autre langue.
 """
 
 
@@ -97,6 +103,7 @@ def generate_figure_answer(match: dict, question: str, history: list[dict] | Non
         caption=match["caption"] or "(aucune légende d'origine trouvée)",
         text_in_figure=match["text_in_figure"] or "(aucun texte extrait pour cette figure)",
         question=question,
+        answer_language=language_name(detect_question_language(question)),
     )
 
     answer = ask_vision_raw(match["figure_path"], prompt)
@@ -128,7 +135,7 @@ def answer_question_about_figure_structured(user_message: str) -> dict:
     corrected_message = rewrite_query(user_message)
     match = find_matching_figure(corrected_message)
 
-    if match is None or not Path(match["figure_path"]).exists():
+    if match is None or not resolve_figure_path(match["figure_path"]).exists():
         return {
             "found": False,
             "answer": NO_ANSWER,
