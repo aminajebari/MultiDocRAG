@@ -1,0 +1,116 @@
+# ============================================================================
+# Déploiement complet, 100 % local, sur n'importe quelle machine avec Docker.
+#
+#   docker compose up -d --build
+#   -> http://localhost:8501
+#
+# 3 services :
+#   ollama       : sert le LLM texte + le modèle de vision (API sur :11434)
+#   ollama-init  : one-shot, télécharge les 2 modèles puis s'arrête
+#   app          : l'application RAG (Streamlit) — extraction, index, chat
+#
+# Aucune clé API, aucune donnée ne sort de la machine.
+# Sous Windows, Docker exécute des conteneurs Linux dans une VM : cela
+# contourne aussi « Smart App Control / Application Control » qui bloquait
+# les DLL natives (torch, grpc) en exécution Windows native.
+# ============================================================================
+
+services:
+  # --------------------------------------------------------------------------
+  # Serveur de modèles (Mistral + Qwen2.5-VL)
+  # --------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: multidocrag-ollama
+    volumes:
+      - ollama_models:/root/.ollama          # modèles persistés hors conteneur
+    ports:
+      - "11434:11434"                        # exposé pour debug/CLI depuis l'hôte (optionnel)
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    restart: unless-stopped
+    # --- GPU NVIDIA (optionnel) -------------------------------------------------
+    # Décommentez si la machine hôte a un GPU NVIDIA + le nvidia-container-toolkit.
+    # Sans ça, Ollama tourne sur CPU (fonctionne, mais plus lent).
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # --------------------------------------------------------------------------
+  # Téléchargement one-shot des modèles requis, puis sortie.
+  # `app` attend que ce service se termine avec succès.
+  # --------------------------------------------------------------------------
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: multidocrag-ollama-init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-mistral}
+      VISION_MODEL_NAME: ${VISION_MODEL_NAME:-qwen2.5vl}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        for m in "$$LLM_MODEL_NAME" "$$VISION_MODEL_NAME"; do
+          echo ">> Ollama pull : $$m"
+          # Tolère l'absence de réseau si le modèle est déjà présent localement.
+          ollama pull "$$m" || ollama show "$$m" > /dev/null 2>&1 || {
+            echo "!! Impossible de récupérer $$m (ni en ligne, ni en cache)."; exit 1;
+          }
+        done
+        echo ">> Modèles Ollama prêts."
+    # Un `ollama pull` interrompu (coupure réseau, machine en veille, Docker
+    # redémarré -> code 137) reprend automatiquement là où il s'était arrêté.
+    restart: on-failure
+
+  # --------------------------------------------------------------------------
+  # Application RAG (Streamlit)
+  # --------------------------------------------------------------------------
+  app:
+    build: .
+    container_name: multidocrag-app
+    # NB : l'app ne BLOQUE PAS sur le téléchargement des modèles (`ollama-init`).
+    # Elle démarre dès qu'Ollama répond ; si un modèle manque encore, l'app
+    # renvoie un message clair ("lancez ollama pull ...") au lieu de planter
+    # (voir src/ollama_utils.py). `ollama-init` continue de tourner en fond et
+    # peut être relancé sans impact : `docker compose up -d ollama-init`, ou
+    # directement `docker compose exec ollama ollama pull <modele>` (reprend le
+    # téléchargement là où il s'était arrêté).
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-mistral}
+      VISION_MODEL_NAME: ${VISION_MODEL_NAME:-qwen2.5vl}
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-BAAI/bge-m3}
+      # "eng+fra+ara" par défaut : l'image contient déjà les 3 packs Tesseract.
+      # (l'OCR reste désactivé tant que OCR_FALLBACK_ENABLED=False dans config.py)
+      OCR_LANGUAGES: ${OCR_LANGUAGES:-eng+fra+ara}
+    ports:
+      # Lié à la loopback IPv4 : évite un blocage connu de la redirection de
+      # port IPv6 de Docker Desktop sous Windows (http://localhost qui « timeout »
+      # alors que http://127.0.0.1 répond). Pour exposer l'app sur le réseau
+      # local, remplacer par "8501:8501".
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./data/pdfs:/app/data/pdfs           # déposez vos PDF ici (hôte <-> conteneur)
+      - ./outputs:/app/outputs               # figures extraites + métadonnées
+      - ./vector_store:/app/vector_store     # base ChromaDB persistée
+      - hf_cache:/root/.cache/huggingface    # cache du modèle d'embedding (bge-m3)
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  hf_cache:

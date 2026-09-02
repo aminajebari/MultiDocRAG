@@ -14,8 +14,12 @@ pertinents — texte, figures ET tableaux sont cherchables en langage naturel,
 
 ```
 MultiDocRAG/
+├── Dockerfile                # Image de l'app RAG (voir §2)
+├── docker-compose.yml        # Déploiement complet : app + Ollama + pull des modèles
+├── .dockerignore             # Fichiers exclus du contexte de build
+├── .env.example              # Modèles / langues OCR surchargeables (copier en .env)
 ├── requirements.txt          # Liste de tous les packages Python à installer
-├── config.py                 # TOUS les paramètres réglables du projet
+├── config.py                 # TOUS les paramètres réglables du projet (lit aussi l'environnement)
 ├── app.py                    # Interface de démonstration Streamlit (point d'entrée principal)
 ├── evaluate.py                # Script d'évaluation RAGAS
 ├── data/
@@ -28,8 +32,10 @@ MultiDocRAG/
 ├── src/
 │   ├── extraction.py          # Étape 1 : extraction texte + tableaux (PyMuPDF, pdfplumber)
 │   ├── figure_extraction.py   # Étape 2 : extraction des figures, avec légende d'origine (OpenCV, PyMuPDF)
-│   ├── chunking.py            # Étape 3 : découpage du texte en chunks
+│   ├── chunking.py            # Étape 3 : découpage du texte en chunks (gère aussi la ponctuation arabe)
 │   ├── embeddings.py          # Étape 4 : génération des embeddings (sentence-transformers)
+│   ├── lang_utils.py          # Détection de langue de la question (FR / EN / arabe) → langue de réponse
+│   ├── _grpc_shim.py          # Contourne le blocage de la DLL grpc par Windows Smart App Control
 │   ├── indexing.py            # Étape 5 : indexation dans ChromaDB
 │   ├── query_rewrite.py       # Étape 6 : correction/clarification de la question (LLM léger)
 │   ├── retrieval.py           # Étape 7 : recherche hybride dense + BM25
@@ -53,15 +59,86 @@ MultiDocRAG/
 
 ---
 
-## 2. Installation — étape par étape
+## 2. Déploiement Docker (recommandé — fonctionne sur n'importe quelle machine)
 
-### 2.1. Prérequis système
+C'est la méthode la plus simple et la plus portable : tout tourne dans des
+conteneurs Linux (l'app RAG **et** les modèles Ollama), sans rien installer
+d'autre que Docker. Aucune clé API, aucune donnée ne quitte la machine.
+
+> **Windows :** Docker exécute les conteneurs dans une VM Linux — cela
+> contourne aussi *Smart App Control / Application Control*, qui peut bloquer
+> les DLL natives (`torch`, `grpc`) en exécution Python native sur Windows.
+
+### 2.1. Prérequis
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS)
+  ou Docker Engine + plugin Compose (Linux)
+- ~15 Go d'espace disque libre (image + 2 modèles Ollama + modèle d'embedding)
+- (Optionnel) GPU NVIDIA + `nvidia-container-toolkit` : décommentez le bloc
+  `deploy:` du service `ollama` dans `docker-compose.yml`. Sans GPU, tout
+  fonctionne sur CPU (plus lent).
+
+### 2.2. Démarrer
+```bash
+docker compose up -d --build
+```
+Au **premier** lancement, le service `ollama-init` télécharge les deux modèles
+(`mistral` ~4 Go, `qwen2.5vl` ~6 Go) puis s'arrête ; l'app télécharge ensuite
+le modèle d'embedding `BAAI/bge-m3` (~2,3 Go) au premier usage. Comptez un bon
+moment selon la connexion. Suivre l'avancement :
+```bash
+docker compose logs -f ollama-init   # progression des téléchargements de modèles
+docker compose logs -f app           # démarrage de l'app
+```
+Quand l'app est prête : **http://localhost:8501**
+
+### 2.3. Ajouter des documents et lancer l'ingestion
+Deux façons :
+- **Via l'interface** : barre latérale → *Ajouter des PDF* → *Traiter ces documents*.
+- **Via le dossier partagé** : déposez vos PDF (FR, EN ou **arabe**) dans
+  `data/pdfs/` sur la machine hôte (dossier monté dans le conteneur), puis :
+  ```bash
+  docker compose exec app python scripts/ingest.py
+  # + descriptions de figures par le modèle de vision (plus lent) :
+  docker compose exec app python scripts/ingest.py --caption
+  ```
+
+### 2.4. Autres commandes utiles
+```bash
+docker compose exec app python -m src.chat_router "ما هو تعريف المعامل S11؟"
+docker compose exec app python evaluate.py
+docker compose down          # arrêter (les volumes (modèles, base, cache) sont conservés)
+docker compose down -v       # tout supprimer, y compris les modèles téléchargés
+```
+
+### 2.5. Persistance
+Monté / persisté hors des conteneurs :
+
+| Chemin hôte / volume        | Contenu                                    |
+|-----------------------------|--------------------------------------------|
+| `./data/pdfs/`              | vos PDF sources                            |
+| `./outputs/`               | figures extraites + `figures_metadata.json` |
+| `./vector_store/`           | base ChromaDB (index)                      |
+| volume `ollama_models`      | modèles LLM + vision téléchargés          |
+| volume `hf_cache`           | modèle d'embedding `bge-m3`                |
+
+### 2.6. Réglages sans éditer le code
+`docker compose` lit automatiquement un fichier `.env` à la racine. Copiez
+`.env.example` en `.env` pour changer les modèles ou les langues OCR
+(`LLM_MODEL_NAME`, `VISION_MODEL_NAME`, `EMBEDDING_MODEL_NAME`,
+`OCR_LANGUAGES`). `config.py` lit ces variables d'environnement en priorité,
+avec les mêmes valeurs par défaut qu'en installation manuelle.
+
+---
+
+## 3. Installation manuelle (sans Docker) — étape par étape
+
+### 3.1. Prérequis système
 - Python 3.10+ (testé avec 3.13)
 - Git
 - Environ 8 Go d'espace disque libre (modèle d'embedding + 2 modèles Ollama)
-- (Optionnel) [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki), pour l'OCR de secours sur les figures dont le texte n'est pas nativement extractible du PDF — voir §2.5
+- (Optionnel) [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki), pour l'OCR de secours sur les figures dont le texte n'est pas nativement extractible du PDF — voir §3.5
 
-### 2.2. Créer un environnement virtuel Python
+### 3.2. Créer un environnement virtuel Python
 Cela évite que les packages du projet interfèrent avec d'autres projets Python sur votre machine.
 
 ```bash
@@ -73,7 +150,7 @@ source venv/bin/activate        # Linux / macOS
 venv\Scripts\activate           # Windows (cmd/PowerShell)
 ```
 
-### 2.3. Installer tous les packages Python
+### 3.3. Installer tous les packages Python
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
@@ -84,7 +161,7 @@ streamlit, ragas, datasets, python-dotenv.
 
 ⚠️ `torch` peut prendre du temps à s'installer (plusieurs centaines de Mo).
 
-### 2.4. Installer Ollama et TÉLÉCHARGER LES 2 MODÈLES nécessaires
+### 3.4. Installer Ollama et TÉLÉCHARGER LES 2 MODÈLES nécessaires
 Ollama est un petit serveur qui fait tourner des LLM open-source sur votre machine.
 Le projet utilise **deux modèles** distincts :
 - `mistral` : LLM texte, pour rédiger les réponses générales, corriger les questions, etc.
@@ -120,7 +197,7 @@ utilisable mais renvoie un message d'erreur clair au lieu de planter (voir
 en arrière-plan (icône dans la barre système) ; dans ce cas `ollama serve` répondra
 que le port est déjà utilisé — c'est normal, le serveur tourne déjà.
 
-### 2.5. (Optionnel, DÉSACTIVÉ par défaut) Installer Tesseract OCR
+### 3.5. (Optionnel, DÉSACTIVÉ par défaut) Installer Tesseract OCR
 Conformément à la fiche de stage ("pipeline d'extraction structurée... sans recours à
 l'OCR"), le pipeline d'extraction principal (texte, tableaux) n'utilise JAMAIS l'OCR.
 Ce paramètre (`OCR_FALLBACK_ENABLED` dans `config.py`, `False` par défaut) ne
@@ -138,9 +215,9 @@ Si vous l'activez, installez Tesseract :
 
 ---
 
-## 3. Utilisation
+## 4. Utilisation (installation manuelle — avec Docker, voir §2.3-2.4)
 
-### 3.1. Démarrer Ollama (à faire à CHAQUE session, en premier)
+### 4.1. Démarrer Ollama (à faire à CHAQUE session, en premier)
 Avant toute autre commande — ingestion, chat, CLI — ouvrez un terminal dédié et lancez :
 ```bash
 ollama serve
@@ -151,7 +228,7 @@ src...`) supposent qu'Ollama tourne déjà. Si le port est déjà utilisé, c'es
 qu'Ollama tourne déjà en arrière-plan (ex: démarré automatiquement au démarrage de
 Windows) — rien à faire de plus.
 
-### 3.2. Ajouter vos documents
+### 4.2. Ajouter vos documents
 Placez vos fichiers PDF (normes, manuels, rapports) dans le dossier :
 ```
 data/pdfs/
@@ -166,11 +243,12 @@ langue de réponse ; la question arabe n'est pas réécrite par le petit LLM
 (qui la déformerait) mais envoyée telle quelle au retrieval ; la recherche
 par mots-clés (BM25) normalise les diacritiques/variantes de lettres
 arabes. **Réserve : un PDF arabe SCANNÉ (image, texte non encodé) reste
-illisible sans OCR** — activez alors `OCR_FALLBACK_ENABLED` (voir §2.5) et
-installez le pack de langue `tesseract-ocr-ara`, et ajoutez `ara` à
-`OCR_LANGUAGES` dans `config.py` (ex: `"eng+fra+ara"`).
+illisible sans OCR** — activez alors `OCR_FALLBACK_ENABLED` (voir §3.5) et
+installez le pack de langue `tesseract-ocr-ara`, puis mettez `OCR_LANGUAGES`
+à `eng+fra+ara` (variable d'environnement ou `config.py`). L'image Docker
+fournie contient déjà les 3 packs Tesseract.
 
-### 3.3. Lancer l'ingestion (extraction + indexation)
+### 4.3. Lancer l'ingestion (extraction + indexation)
 ```bash
 python scripts/ingest.py
 ```
@@ -198,7 +276,7 @@ ou lancez-le séparément plus tard, une fois l'ingestion de base terminée :
 python scripts/caption_figures.py
 ```
 
-### 3.4. Lancer l'interface graphique (recommandé)
+### 4.4. Lancer l'interface graphique (recommandé)
 ```bash
 streamlit run app.py
 ```
@@ -216,7 +294,7 @@ rechargement automatique — celui-ci ne recharge pas toujours fiablement toutes
 dépendances. Videz aussi la conversation ("🗑️ Effacer la conversation") pour ne pas
 revoir d'anciennes réponses générées avec l'ancien code.
 
-### 3.5. Tester en ligne de commande
+### 4.5. Tester en ligne de commande
 ```bash
 # Question générale (RAG texte classique)
 python -m src.pipeline "Quelle est la définition du paramètre S11 ?"
@@ -232,7 +310,7 @@ python -m src.table_search "tableau des classes d'installation"
 python -m scripts.ask_image outputs/figures/mon_fichier_p12_fig0.png "que montre cette courbe ?"
 ```
 
-### 3.6. Évaluer le système avec RAGAS
+### 4.6. Évaluer le système avec RAGAS
 ```bash
 python evaluate.py
 ```
@@ -263,7 +341,7 @@ l'évaluation s'arrête sans écraser `outputs/evaluation_results.json`.
 
 ---
 
-## 4. Ordre logique du pipeline (pour bien comprendre le code)
+## 5. Ordre logique du pipeline (pour bien comprendre le code)
 
 Le chat (`app.py`) ne passe PAS directement par `pipeline.py` : chaque message
 utilisateur est d'abord examiné par `chat_router.py`, qui décide quel module doit
@@ -306,17 +384,21 @@ app.py (Streamlit) → affiche la réponse, l'image/le tableau et les sources à
 
 ---
 
-## 5. Réglages utiles (`config.py`)
+## 6. Réglages utiles (`config.py`)
 
 - `AUTO_CAPTION_ON_INGEST` : si `True`, lance le légendage enrichi par modèle de
   vision automatiquement à chaque `python scripts/ingest.py` (désactivé par défaut
-  car lent — voir §3.2).
-- `OCR_FALLBACK_ENABLED` / `TESSERACT_CMD_PATH` : active/configure l'OCR de secours
-  sur les figures (voir §2.5).
+  car lent — voir §4.3).
+- `OCR_FALLBACK_ENABLED` / `TESSERACT_CMD_PATH` / `OCR_LANGUAGES` : active/configure
+  l'OCR de secours sur les figures (voir §3.5). `OCR_LANGUAGES` (défaut `eng+fra`)
+  est aussi surchargeable par variable d'environnement — mettez `eng+fra+ara` pour
+  les figures arabes scannées.
 - `FIGURE_MATCH_THRESHOLD` : score minimal de similarité pour qu'une figure/tableau
   soit considéré comme "trouvé" par une description en langage naturel.
-- `VISION_MODEL_NAME` / `LLM_MODEL_NAME` : noms des modèles Ollama utilisés (doivent
-  correspondre à ce que vous avez téléchargé avec `ollama pull`).
+- `VISION_MODEL_NAME` / `LLM_MODEL_NAME` / `EMBEDDING_MODEL_NAME` : noms des modèles
+  utilisés. Surchargeables par variable d'environnement (c'est ce que fait
+  `docker-compose.yml` / `.env`). Les noms Ollama doivent correspondre à ce qui a
+  été téléchargé avec `ollama pull`.
 - `FIGURE_PADDING_PT`, `CAPTION_SEARCH_MARGIN_PT` : marges utilisées lors du
   recadrage des figures et de la recherche de leur légende d'origine.
 

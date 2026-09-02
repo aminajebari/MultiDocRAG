@@ -1,0 +1,45 @@
+# Contexte de build minimal : on ne copie QUE le code + requirements.
+# Tout le reste est soit recréé, soit monté en volume par docker-compose.
+
+# Environnement Python local (jamais dans l'image)
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Données / sorties / base vectorielle : montées en volume, pas dans l'image
+vector_store/
+outputs/figures/*
+outputs/chunks/*
+data/pdfs/*.pdf
+data/pdfs/*.PDF
+
+# Caches de modèles éventuels traînant dans le repo
+*.bin
+*.safetensors
+.cache/
+hf_cache/
+
+# Git / IDE / OS
+.git/
+.gitignore
+.github/
+.idea/
+.vscode/
+.DS_Store
+.claude/
+
+# Docker lui-même
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.*.yml
+
+# Divers
+.env
+*.md
+!README.md
+multi.png
+rag.png

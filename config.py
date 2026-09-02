@@ -54,7 +54,10 @@ CHUNK_OVERLAP = 150
 # ------------------------------------------------------------------
 # 3. MODÈLE D'EMBEDDING
 # ------------------------------------------------------------------
-EMBEDDING_MODEL_NAME = "BAAI/bge-m3"
+# Surchargeable par variable d'environnement (utile en conteneur Docker :
+# la valeur est alors pilotée depuis docker-compose.yml / .env, sans éditer
+# ce fichier). Le défaut reste BAAI/bge-m3 (multilingue : FR / EN / arabe).
+EMBEDDING_MODEL_NAME = os.environ.get("EMBEDDING_MODEL_NAME", "BAAI/bge-m3")
 
 # ------------------------------------------------------------------
 # 4. BASE VECTORIELLE (ChromaDB)
@@ -73,7 +76,10 @@ HYBRID_ALPHA = 0.5
 # 6. LLM DE GÉNÉRATION
 # ------------------------------------------------------------------
 LLM_PROVIDER = "ollama"
-LLM_MODEL_NAME = "mistral"
+# Surchargeable par variable d'environnement (piloté depuis docker-compose.yml
+# en conteneur). Doit correspondre à un modèle réellement téléchargé côté
+# Ollama (`ollama pull <nom>`).
+LLM_MODEL_NAME = os.environ.get("LLM_MODEL_NAME", "mistral")
 LLM_TEMPERATURE = 0.2
 # CORRECTIF (latence) : sans plafond, le modèle génère parfois des réponses
 # bien plus longues que nécessaire (le temps de génération est ~proportionnel
@@ -93,7 +99,7 @@ CAPTION_SEARCH_MARGIN_PT = 70
 # ------------------------------------------------------------------
 # 8. MODÈLE DE VISION (pour interroger le CONTENU des figures/images)
 # ------------------------------------------------------------------
-VISION_MODEL_NAME = "qwen2.5vl"
+VISION_MODEL_NAME = os.environ.get("VISION_MODEL_NAME", "qwen2.5vl")  # surchargeable (Docker)
 VISION_NUM_PREDICT = 400  # voir LLM_NUM_PREDICT — les réponses sur figure doivent rester ciblées
 
 FIGURE_MATCH_THRESHOLD = 0.15
@@ -131,8 +137,9 @@ TESSERACT_CMD_PATH = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 # Langues passées à Tesseract (format "xxx+yyy"). Chaque code doit avoir son
 # pack installé (ex: tesseract-ocr-ara pour "ara"). Ajoutez "ara" si vous
 # ingérez des figures/schémas arabes SCANNÉS dont le texte n'est pas
-# nativement extractible du PDF.
-OCR_LANGUAGES = "eng+fra"
+# nativement extractible du PDF. Surchargeable par variable d'environnement
+# (l'image Docker fournie installe déjà les packs eng+fra+ara).
+OCR_LANGUAGES = os.environ.get("OCR_LANGUAGES", "eng+fra")
 
 # ------------------------------------------------------------------
 # 10. LÉGENDAGE AUTOMATIQUE DES FIGURES À L'INGESTION (NOUVEAU)
